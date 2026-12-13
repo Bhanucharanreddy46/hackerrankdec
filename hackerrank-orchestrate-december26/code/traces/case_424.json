@@ -1,0 +1,55 @@
+{
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "started_at": "2026-12-13T11:54:18.915204+00:00",
+  "completed_at": "2026-12-13T11:55:09.197798+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-22",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_157",
+        "ad_46"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2168.7,
+      "apportioned_output_tokens": 206.4,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2168.7,
+    "apportioned_output_tokens": 206.4,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_424",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.04,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":7.07,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":396}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":336}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_157\",\"element\":\"ad_copy\",\"proposed_change\":\"Keep the opening line 'Start here if you are planning AI factory infrastructure.' before the main caption.\",\"reference\":\"Added an opening line to the existing ad copy.\",\"reason\":\"Adding this opening line successfully halved the cost per outcome from $10.47 to $5.04 and doubled qualifying outcomes from 52 to 108.\",\"source_id\":\"ad_157\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_424\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The NVIDIA control ran on Facebook feed in Northeast on 2026-03-28.\"],\"finding\":\"Arm 2 (ad_157) with the opening line achieved 108 outcomes at $5.04 per outcome (7.07% secondary rate), significantly outperforming Arm 1 (ad_46) which yielded 52 outcomes at $10.47 per outcome (7.14% secondary rate).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_424\",\"detail\":\"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-08-22.\"},{\"source_id\":\"scope_165\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Infrastructure leads planning their first AI factory build); spend cap $120.\"},{\"source_id\":\"outcome-report_1220\",\"detail\":\"ad_157 in scope_165: 108 unique_confirmed_ai_factory_guide_download on $544.24 spend (cost_per_outcome=5.04).\"},{\"source_id\":\"secondary-report_673\",\"detail\":\"ad_157 in scope_165: failed_guide_delivery_rate 7.07% (28/396), meets <= 8%.\"},{\"source_id\":\"outcome-report_1218\",\"detail\":\"ad_46 in scope_165: 52 unique_confirmed_ai_factory_guide_download on $544.24 spend (cost_per_outcome=10.47).\"},{\"source_id\":\"secondary-report_672\",\"detail\":\"ad_46 in scope_165: failed_guide_delivery_rate 7.14% (24/336), meets <= 8%.\"},{\"source_id\":\"ab-test_424\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-04-06).\"}]",
+    "rationale": "The single creative edit introducing an opening line to the ad copy in ad_157 drastically improved performance compared to the control ad_46, lowering the cost per outcome from $10.47 to $5.04 while maintaining a passing secondary failed guide delivery rate of 7.07%. We can claim this efficiency gain and repeat this winning copy structure across eligible future Northeast placements."
+  }
+}

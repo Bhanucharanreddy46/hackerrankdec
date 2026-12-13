@@ -1,0 +1,55 @@
+{
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "started_at": "2026-12-13T11:51:17.843285+00:00",
+  "completed_at": "2026-12-13T11:51:32.787550+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-09-25",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_218",
+        "ad_219"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2589.9,
+      "apportioned_output_tokens": 332.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2589.9,
+    "apportioned_output_tokens": 332.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_78",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_218\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":23,\"denominator\":322}},{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.02,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":399}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_219\",\"element\":\"caption\",\"proposed_change\":\"Test a follow-up caption variant highlighting everyday comfort for walking and errands while preserving the white SKU presentation.\",\"reference\":\"See available sizes for the Nike Air Monarch IV before ordering.\",\"reason\":\"To further optimize performance while maintaining the approved light upper and contrasting Swoosh visual cue.\",\"source_id\":\"ad_219\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_78\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Shoe SKU presentation and associated media asset\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"],\"finding\":\"Arm_01 (ad_218, all-black SKU) resulted in $7.51 per outcome with a 7.14% return rate. Arm_02 (ad_219, white and navy SKU) outperformed with $5.57 per outcome and a 7.02% return rate.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Current rollout-ready ad_219 with white/navy SKU presentation and standard CTA\",\"Arm B: Ad_219 with a revised benefit-focused caption while keeping the white/navy visual cue fixed\"],\"varied\":[\"Ad caption text\"],\"held_fixed\":[\"White/navy SKU media asset, California audience, Google Display placement, offer, destination, and Shop Now CTA\",\"Total arm spend\"],\"decision_rule\":\"Adopt Arm B if it lowers cost per retained order while keeping the return rate at or below 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_78\",\"detail\":\"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25.\"},{\"source_id\":\"scope_1104\",\"detail\":\"Eligible California Google Ads google_display (Shoppers comparing everyday trainers for walking and errands); spend cap $125.\"},{\"source_id\":\"outcome-report_5271\",\"detail\":\"ad_218 in scope_1104: 69 retained_eligible_air_monarch_iv_order on $518.14 spend (cost_per_outcome=7.51).\"},{\"source_id\":\"secondary-report_2057\",\"detail\":\"ad_218 in scope_1104: eligible_air_monarch_iv_return_rate 7.14% (23/322), meets <= 10%.\"},{\"source_id\":\"ad-limit_928\",\"detail\":\"ad_218 in scope_1104: effective 2026-09-24, max spend $125. Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"outcome-report_5270\",\"detail\":\"ad_219 in scope_1104: 93 retained_eligible_air_monarch_iv_order on $518.14 spend (cost_per_outcome=5.57).\"},{\"source_id\":\"secondary-report_2056\",\"detail\":\"ad_219 in scope_1104: eligible_air_monarch_iv_return_rate 7.02% (28/399), meets <= 10%.\"},{\"source_id\":\"ad-limit_927\",\"detail\":\"ad_219 in scope_1104: effective 2026-09-24, max spend $125. Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"ab-test_78\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-09-24).\"},{\"source_id\":\"ad_219\",\"detail\":\"Still visibly shows a light upper and contrasting Swoosh, satisfying the approved presentation requirement.\"}]",
+    "rationale": "The completed A/B test shows that ad_219 (white and navy SKU) achieved a superior cost per retained order ($5.57 vs $7.51) while keeping returns at 7.02% (passing the <= 10% limit). Ad_219 can go live today as it matches the signed trafficking handoff requiring a light upper and contrasting Swoosh. One follow-up A/B test is proposed on the rollout-ready creative keeping audience, placement, and destination fixed."
+  }
+}

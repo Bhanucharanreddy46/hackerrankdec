@@ -1,0 +1,55 @@
+{
+  "case_id": "case_515",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "started_at": "2026-12-13T11:55:26.301480+00:00",
+  "completed_at": "2026-12-13T11:55:33.771428+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-19",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_71",
+        "ad_72"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2162.5,
+      "apportioned_output_tokens": 183.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2162.5,
+    "apportioned_output_tokens": 183.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_515",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"spend_usd\":531.88,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.11,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":300}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"spend_usd\":531.88,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.65,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":132}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: ad_72 with current copy\",\"Arm B: ad_72 variant showing the correct parlour name first\"],\"varied\":[\"Parlour name position in ad copy\"],\"held_fixed\":[\"Targeting region\",\"Platform\",\"Channel\",\"Budget allocation\"],\"decision_rule\":\"Select the variant yielding a lower cost per verified in-store purchase while maintaining an invalid campaign code rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_515\",\"detail\":\"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, cutoff 2026-05-19.\"},{\"source_id\":\"scope_1437\",\"detail\":\"Eligible Parbhani Google Ads google_display (People searching for directions to a participating parlour); no scope cap.\"},{\"source_id\":\"scope_1438\",\"detail\":\"Eligible Nashik Google Ads google_display (People searching for directions to a participating parlour); spend cap $150.\"},{\"source_id\":\"outcome-report_5126\",\"detail\":\"ad_72 in scope_1437: 104 verified_eligible_in_store_purchase on $531.88 spend (cost_per_outcome=5.11).\"},{\"source_id\":\"secondary-report_2456\",\"detail\":\"ad_72 in scope_1437: invalid_campaign_code_rate 8% (24/300), meets <= 10%.\"},{\"source_id\":\"ad-limit_598\",\"detail\":\"ad_72 in scope_1437: effective 2026-05-18, max spend $85. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5128\",\"detail\":\"ad_71 in scope_1438: 80 verified_eligible_in_store_purchase on $531.88 spend (cost_per_outcome=6.65).\"},{\"source_id\":\"secondary-report_2457\",\"detail\":\"ad_71 in scope_1438: invalid_campaign_code_rate 9.09% (12/132), meets <= 10%.\"},{\"source_id\":\"ad-limit_599\",\"detail\":\"ad_71 in scope_1438: effective 2026-05-18, max spend $65. Current signed spend clearance for this placement.\"}]",
+    "rationale": "With the shared cap updated to $150 on 2026-05-18, the client has $150 remaining in total for the current rollout allocation ($85 for ad_72 and $65 for ad_71), meaning $0 unallocated budget can roll over into next week's budget. The draft creative question regarding showing the correct parlour name first can be tested by comparing ad_72 against a new variant under an approved A/armless test. Both placements currently meet their secondary limit of an invalid campaign code rate under 10%."
+  }
+}

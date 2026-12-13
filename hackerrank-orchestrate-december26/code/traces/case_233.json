@@ -1,0 +1,55 @@
+{
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "started_at": "2026-12-13T11:52:29.018631+00:00",
+  "completed_at": "2026-12-13T11:53:11.556968+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-11",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 44,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_28",
+        "ad_29"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2594.1,
+      "apportioned_output_tokens": 285.4,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2594.1,
+    "apportioned_output_tokens": 285.4,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_233",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":96},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": "44",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":93,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":53}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":93,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.82,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":13.11,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":8,\"denominator\":61}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":93,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.84,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":51}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Standard four-line offer messaging (ad_28)\",\"Arm B: Flexible multi-line or partial household eligibility messaging\"],\"varied\":[\"Eligibility threshold messaging for households with fewer than four lines\"],\"held_fixed\":[\"Same audience, placement, platform, and pricing terms\"],\"decision_rule\":\"Select the arm that lowers the acquisition cost while maintaining valid transfer rates.\",\"estimated_cost_usd\":64,\"available_for_test_usd\":44,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_233\",\"detail\":\"Budget $215, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, secondary limit number_transfer_failure_rate <= 10%, cutoff 2026-03-11.\"},{\"source_id\":\"scope_301\",\"detail\":\"Eligible Dallas–Fort Worth Facebook facebook_feed (eligible four-line households); spend cap $114.\"},{\"source_id\":\"scope_302\",\"detail\":\"Eligible Houston Facebook facebook_feed (eligible four-line households); spend cap $75.\"},{\"source_id\":\"outcome-report_1541\",\"detail\":\"ad_28 in scope_301: 26 four_distinct_lines_active_and_ports_complete on $93 spend (cost_per_outcome=3.58).\"},{\"source_id\":\"secondary-report_840\",\"detail\":\"ad_28 in scope_301: number_transfer_failure_rate 7.55% (4/53), meets <= 10%.\"},{\"source_id\":\"ad-limit_31\",\"detail\":\"ad_28 in scope_301: effective 2026-03-10, max spend $96. Signed placement clearance for the current rollout.\"},{\"source_id\":\"outcome-report_1545\",\"detail\":\"ad_29 in scope_301: 33 four_distinct_lines_active_and_ports_complete on $93 spend (cost_per_outcome=2.82).\"},{\"source_id\":\"secondary-report_842\",\"detail\":\"ad_29 in scope_301: number_transfer_failure_rate 13.11% (8/61), misses <= 10%.\"},{\"source_id\":\"outcome-report_1543\",\"detail\":\"ad_29 in scope_302: 21 four_distinct_lines_active_and_ports_complete on $93 spend (cost_per_outcome=4.43).\"},{\"source_id\":\"secondary-report_841\",\"detail\":\"ad_29 in scope_302: number_transfer_failure_rate 7.84% (4/51), meets <= 10%.\"},{\"source_id\":\"ad_28\",\"detail\":\"Dallas-Fort Worth allocation funded up to cap with 7.55% transfer failure rate.\"}]",
+    "rationale": "We fund the approved rollout placements in Dallas-Fort Worth (ad_28) and Houston (ad_29) up to their applicable caps using mature evidence. After funding these rollout allocations, exactly $44 of unallocated budget remains. Because a useful comparison requires at least $32 of media per arm ($64 total for two arms), the remaining $44 balance is insufficient to fund a valid test slot under the budget constraint."
+  }
+}

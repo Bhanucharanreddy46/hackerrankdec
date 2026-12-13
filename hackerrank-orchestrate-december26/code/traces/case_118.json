@@ -1,0 +1,48 @@
+{
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "started_at": "2026-12-13T11:51:32.790462+00:00",
+  "completed_at": "2026-12-13T11:51:42.504862+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-04",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 78,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2556.2,
+      "apportioned_output_tokens": 369.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2556.2,
+    "apportioned_output_tokens": 369.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_118",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":6.19,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":97}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.39,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":5.49,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":5,\"denominator\":91}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_118\",\"detail\":\"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, secondary limit invalid_estimate_rate <= 8%, cutoff 2026-11-04.\"},{\"source_id\":\"scope_376\",\"detail\":\"Eligible California Google Ads google_display (iPhone shoppers who opened a trade-in quote); no scope cap.\"},{\"source_id\":\"outcome-report_1793\",\"detail\":\"ad_37 in scope_376: outcome pending (settles 2026-11-09).\"},{\"source_id\":\"secondary-report_954\",\"detail\":\"ad_37 in scope_376: invalid_estimate_rate 6.19% (6/97), meets <= 8%.\"},{\"source_id\":\"outcome-report_1792\",\"detail\":\"ad_38 in scope_376: 10 first_completed_eligible_trade_in_estimate on $103.95 spend (cost_per_outcome=10.39).\"},{\"source_id\":\"secondary-report_955\",\"detail\":\"ad_38 in scope_376: invalid_estimate_rate 5.49% (5/91), meets <= 8%.\"},{\"source_id\":\"ad-limit_81\",\"detail\":\"ad_38 in scope_376: effective 2026-11-03, max spend $77. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "Yes, we can commit the last USD 78 unallocated budget today (the remaining portion of the requested USD 155 up to verified unallocated limits). Ad 38 has 10 confirmed qualifying outcomes (exceeding the threshold of 8) at a cost of USD 10.39 per estimate, while ad_37 is pending with zero outcomes. Therefore, funding ad_38 satisfies all criteria before the booking deadline."
+  }
+}

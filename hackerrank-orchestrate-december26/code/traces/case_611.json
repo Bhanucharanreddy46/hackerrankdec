@@ -1,0 +1,48 @@
+{
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "started_at": "2026-12-13T11:56:14.377126+00:00",
+  "completed_at": "2026-12-13T11:56:25.555469+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-09",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 6,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2606.7,
+      "apportioned_output_tokens": 294.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2606.7,
+    "apportioned_output_tokens": 294.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_611",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1058\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1058\"},\"spend_usd\":297.16,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.71,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":10.34,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":12,\"denominator\":116}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1058\"},\"spend_usd\":297.16,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":9.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":32,\"denominator\":336}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1059\"},\"spend_usd\":297.16,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":9.84,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":244}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1059\"},\"spend_usd\":297.16,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":9.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":32,\"denominator\":340}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_611\",\"detail\":\"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, cutoff 2026-10-09.\"},{\"source_id\":\"scope_1058\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Developers who cloned the starter repo and opened setup); spend cap $125.\"},{\"source_id\":\"scope_1059\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Developers who cloned the starter repo and opened setup); spend cap $0.\"},{\"source_id\":\"outcome-report_4049\",\"detail\":\"ad_135 in scope_1058: 80 first_submitted_review_of_passing_agent_change on $297.16 spend (cost_per_outcome=3.71).\"},{\"source_id\":\"secondary-report_1995\",\"detail\":\"ad_135 in scope_1058: first_exercise_test_failure_rate 10.34% (12/116), meets <= 12%.\"},{\"source_id\":\"outcome-report_4051\",\"detail\":\"ad_136 in scope_1058: 48 first_submitted_review_of_passing_agent_change on $297.16 spend (cost_per_outcome=6.19).\"},{\"source_id\":\"secondary-report_1996\",\"detail\":\"ad_136 in scope_1058: first_exercise_test_failure_rate 9.52% (32/336), meets <= 12%.\"},{\"source_id\":\"outcome-report_4053\",\"detail\":\"ad_135 in scope_1059: 44 first_submitted_review_of_passing_agent_change on $297.16 spend (cost_per_outcome=6.75).\"},{\"source_id\":\"secondary-report_1997\",\"detail\":\"ad_135 in scope_1059: first_exercise_test_failure_rate 9.84% (24/244), meets <= 12%.\"},{\"source_id\":\"outcome-report_4055\",\"detail\":\"ad_136 in scope_1059: 96 first_submitted_review_of_passing_agent_change on $297.16 spend (cost_per_outcome=3.1).\"},{\"source_id\":\"secondary-report_1998\",\"detail\":\"ad_136 in scope_1059: first_exercise_test_failure_rate 9.41% (32/340), meets <= 12%.\"}]",
+    "rationale": "The breakdown that matters is the cross-tabulation of ad variant and OS/scope delivery. The next spend should be directed to ad_136 on scope_1059 (web channel in the Northeast), which achieved the most efficient qualified delivery with a cost per outcome of $3.10 and a first exercise test failure rate of 9.41% (passing the <= 12% secondary limit)."
+  }
+}

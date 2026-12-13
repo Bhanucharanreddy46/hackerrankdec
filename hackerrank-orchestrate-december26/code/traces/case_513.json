@@ -1,0 +1,54 @@
+{
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "started_at": "2026-12-13T11:55:25.257692+00:00",
+  "completed_at": "2026-12-13T11:55:31.152812+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-24",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_102"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2416.9,
+      "apportioned_output_tokens": 196.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2416.9,
+    "apportioned_output_tokens": 196.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_513",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1323\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1323\"},\"spend_usd\":736.08,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":8.91,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":31,\"denominator\":348}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1323\"},\"spend_usd\":736.08,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":306}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_101\",\"element\":\"product card imagery\",\"proposed_change\":\"Update the pickup card artwork to show both matcha presentations together, including the green-topped cup.\",\"reference\":\"Single-serve oolong artwork vs. green-topped cup and matcha presentations\",\"reason\":\"Single-serve oolong artwork is excluded from this placement per operations sign-off.\",\"source_id\":\"ad-limit_656\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_513\",\"detail\":\"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, secondary limit paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24.\"},{\"source_id\":\"scope_1323\",\"detail\":\"Eligible Los Angeles Facebook facebook_feed (Local tea shoppers checking what they can order for pickup); spend cap $135.\"},{\"source_id\":\"outcome-report_4823\",\"detail\":\"ad_101 in scope_1323: 138 fulfilled_paid_featured_tiramisu_drink_order on $736.08 spend (cost_per_outcome=5.33).\"},{\"source_id\":\"secondary-report_2499\",\"detail\":\"ad_101 in scope_1323: paid_pickup_cancellation_rate 8.91% (31/348), misses <= 8%.\"},{\"source_id\":\"ad-limit_656\",\"detail\":\"ad_101 in scope_1323: effective 2026-07-23, max spend $135. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.\"},{\"source_id\":\"outcome-report_4821\",\"detail\":\"ad_102 in scope_1323: 138 fulfilled_paid_featured_tiramisu_drink_order on $736.08 spend (cost_per_outcome=5.33).\"},{\"source_id\":\"secondary-report_2314\",\"detail\":\"ad_102 in scope_1323: paid_pickup_cancellation_rate 5.88% (18/306), meets <= 8%.\"},{\"source_id\":\"ad-limit_659\",\"detail\":\"ad_102 in scope_1323: effective 2026-07-23, max spend $135. Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.\"}]",
+    "rationale": "We can reserve delivery for ad_102 in Los Angeles today using the $135 allocation, as it is fully inventory-approved and satisfies the paid pickup cancellation rate at 5.88% (passing the <= 8% limit). Ad_101 is currently blocked by placement restrictions requiring both matcha presentations and the green-topped cup together. The designer must preserve the approved multi-presentation visual card for future runs while single-serve oolong artwork remains excluded."
+  }
+}

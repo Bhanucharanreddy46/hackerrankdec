@@ -1,0 +1,55 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "started_at": "2026-12-13T11:56:14.377126+00:00",
+  "completed_at": "2026-12-13T11:56:25.556306+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-07",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_113",
+        "ad_180"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2606.7,
+      "apportioned_output_tokens": 294.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2606.7,
+    "apportioned_output_tokens": 294.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_613",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":77,\"denominator\":875}},{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.48,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":9.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":84,\"denominator\":896}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_180\",\"element\":\"ad_copy\",\"proposed_change\":\"Keep the added opening instructional line and the 'Learn More' CTA label in future rollouts.\",\"reference\":\"Added opening line: 'Run the required workflow before publishing your first project.'\",\"reason\":\"Directly contributed to lowering the cost per verified published project from $10.17 to $4.48.\",\"source_id\":\"ad_180\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_613\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy and changed CTA from no label to 'Learn More'.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"],\"finding\":\"arm_01 [ad_113]: $10.17/outcome ($783.37 spend, 77 outcomes), 8.8% failure rate; arm_02 [ad_180]: $4.48/outcome ($783.37 spend, 175 outcomes), 9.38% failure rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_613\",\"detail\":\"Budget $145, objective cost_per_outcome on verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07.\"},{\"source_id\":\"scope_225\",\"detail\":\"Eligible Northeast YouTube youtube_in_feed (New builders working from the supplied Lovable brief); spend cap $145.\"},{\"source_id\":\"outcome-report_1400\",\"detail\":\"ad_113 in scope_225: 77 verified_first_published_working_project on $783.37 spend (cost_per_outcome=10.17).\"},{\"source_id\":\"secondary-report_767\",\"detail\":\"ad_113 in scope_225: post_publish_verification_failure_rate 8.8% (77/875), meets <= 10%.\"},{\"source_id\":\"outcome-report_1402\",\"detail\":\"ad_180 in scope_225: 175 verified_first_published_working_project on $783.37 spend (cost_per_outcome=4.48).\"},{\"source_id\":\"secondary-report_768\",\"detail\":\"ad_180 in scope_225: post_publish_verification_failure_rate 9.38% (84/896), meets <= 10%.\"},{\"source_id\":\"ab-test_613\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2025-12-20).\"}]",
+    "rationale": "We can claim that adding the specific introductory copy and 'Learn More' CTA (tested in ad_180) drove a substantial improvement in verified published projects, cutting cost per outcome from $10.17 to $4.48 while keeping post-publish failure within the 10% secondary limit. This winning creative edit can be repeated across similar builder acquisition segments in the Northeast and West Coast."
+  }
+}

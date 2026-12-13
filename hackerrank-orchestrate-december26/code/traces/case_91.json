@@ -1,0 +1,48 @@
+{
+  "case_id": "case_91",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "started_at": "2026-12-13T11:51:25.375605+00:00",
+  "completed_at": "2026-12-13T11:51:33.530969+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-07",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 27,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2297.9,
+      "apportioned_output_tokens": 261.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2297.9,
+    "apportioned_output_tokens": 261.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_91",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_313\"},\"allocation_usd\":83},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_314\"},\"allocation_usd\":64}]",
+    "unallocated_budget_usd": "27",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_313\"},\"spend_usd\":109,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":9.43,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":53}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_313\"},\"spend_usd\":109,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":14.75,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false,\"numerator\":9,\"denominator\":61}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_314\"},\"spend_usd\":109,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":10,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":50}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: ad_58 text prompt variant\",\"Arm B: ad_61 text prompt variant\"],\"varied\":[\"Workspace prompt text and checklist elements\"],\"held_fixed\":[\"Platform, channel, language, OS, and audience\"],\"decision_rule\":\"Select the variant with lower cost per confirmed cross-post provided failure rate <= 12%\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_91\",\"detail\":\"Budget $174, objective cost_per_outcome on first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12%, cutoff 2026-04-07.\"},{\"source_id\":\"scope_313\",\"detail\":\"Eligible US Eastern Fanout workspace_prompt (eligible small marketing workspaces); spend cap $101.\"},{\"source_id\":\"scope_314\",\"detail\":\"Eligible US Pacific Fanout workspace_prompt (eligible small marketing workspaces); spend cap $64.\"},{\"source_id\":\"outcome-report_1577\",\"detail\":\"ad_58 in scope_313: 26 first_confirmed_two_channel_cross_post on $109 spend (cost_per_outcome=4.19).\"},{\"source_id\":\"secondary-report_858\",\"detail\":\"ad_58 in scope_313: two_channel_publication_failure_rate 9.43% (5/53), meets <= 12%.\"},{\"source_id\":\"ad-limit_49\",\"detail\":\"ad_58 in scope_313: effective 2026-04-06, max spend $83. Signed placement clearance for the current rollout.\"},{\"source_id\":\"outcome-report_1581\",\"detail\":\"ad_61 in scope_313: 33 first_confirmed_two_channel_cross_post on $109 spend (cost_per_outcome=3.3).\"},{\"source_id\":\"secondary-report_860\",\"detail\":\"ad_61 in scope_313: two_channel_publication_failure_rate 14.75% (9/61), misses <= 12%.\"},{\"source_id\":\"outcome-report_1579\",\"detail\":\"ad_61 in scope_314: 20 first_confirmed_two_channel_cross_post on $109 spend (cost_per_outcome=5.45).\"},{\"source_id\":\"secondary-report_859\",\"detail\":\"ad_61 in scope_314: two_channel_publication_failure_rate 10% (5/50), meets <= 12%.\"}]",
+    "rationale": "Approved rollout placements in US Eastern (scope_313) and US Pacific (scope_314) should be funded up to their applicable caps using mature evidence. The remaining unallocated budget of $27 allows for a separate test slot in US Eastern meeting the $24 minimum per arm requirement."
+  }
+}

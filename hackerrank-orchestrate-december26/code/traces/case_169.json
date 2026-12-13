@@ -1,0 +1,48 @@
+{
+  "case_id": "case_169",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "started_at": "2026-12-13T11:51:43.103329+00:00",
+  "completed_at": "2026-12-13T11:51:51.691848+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-22",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 6,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2422.3,
+      "apportioned_output_tokens": 253.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2422.3,
+    "apportioned_output_tokens": 253.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_169",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_733\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_732\"},\"spend_usd\":231.81,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":9,\"denominator\":189}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_732\"},\"spend_usd\":231.81,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.59,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":9,\"denominator\":144}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_733\"},\"spend_usd\":231.81,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.66,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.63,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":426}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_733\"},\"spend_usd\":231.81,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":429}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_169\",\"detail\":\"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-08-22.\"},{\"source_id\":\"scope_732\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Infrastructure teams pricing their first DGX deployment); spend cap $0.\"},{\"source_id\":\"scope_733\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Infrastructure teams pricing their first DGX deployment); spend cap $120.\"},{\"source_id\":\"outcome-report_3007\",\"detail\":\"ad_46 in scope_732: 51 unique_confirmed_ai_factory_guide_download on $231.81 spend (cost_per_outcome=4.55).\"},{\"source_id\":\"secondary-report_1497\",\"detail\":\"ad_46 in scope_732: failed_guide_delivery_rate 4.76% (9/189), meets <= 8%.\"},{\"source_id\":\"outcome-report_3009\",\"detail\":\"ad_47 in scope_732: 27 unique_confirmed_ai_factory_guide_download on $231.81 spend (cost_per_outcome=8.59).\"},{\"source_id\":\"secondary-report_1498\",\"detail\":\"ad_47 in scope_732: failed_guide_delivery_rate 6.25% (9/144), meets <= 8%.\"},{\"source_id\":\"outcome-report_3011\",\"detail\":\"ad_46 in scope_733: 24 unique_confirmed_ai_factory_guide_download on $231.81 spend (cost_per_outcome=9.66).\"},{\"source_id\":\"secondary-report_1499\",\"detail\":\"ad_46 in scope_733: failed_guide_delivery_rate 5.63% (24/426), meets <= 8%.\"},{\"source_id\":\"outcome-report_3013\",\"detail\":\"ad_47 in scope_733: 63 unique_confirmed_ai_factory_guide_download on $231.81 spend (cost_per_outcome=3.68).\"},{\"source_id\":\"secondary-report_1500\",\"detail\":\"ad_47 in scope_733: failed_guide_delivery_rate 6.29% (27/429), meets <= 8%.\"}]",
+    "rationale": "Next spend should be backed by ad_47 on web (scope_733), which delivered 63 qualifying outcomes at $3.68 per outcome with a 6.29% failed guide delivery rate. The OS breakdown matters because web delivery significantly outperforms iOS and Android for this audience and creative. The verified unallocated budget of USD 0 remains held back."
+  }
+}

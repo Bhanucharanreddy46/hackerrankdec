@@ -1,0 +1,48 @@
+{
+  "case_id": "case_473",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-05",
+  "started_at": "2026-12-13T11:55:13.950933+00:00",
+  "completed_at": "2026-12-13T11:55:20.127869+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-05",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 78,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2104.1,
+      "apportioned_output_tokens": 134.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2104.1,
+    "apportioned_output_tokens": 134.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_473",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_952\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_951\"},\"spend_usd\":789.53,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.06,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":4.6,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":609}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_952\"},\"spend_usd\":789.53,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":14.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":34,\"denominator\":646}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_473\",\"detail\":\"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, secondary limit invalid_estimate_rate <= 8%, cutoff 2026-11-05.\"},{\"source_id\":\"scope_951\",\"detail\":\"Eligible California Instagram instagram_feed (Phone owners comparing the upgrade price after trade-in); spend cap $70.\"},{\"source_id\":\"scope_952\",\"detail\":\"Eligible New York Instagram instagram_feed (Phone owners comparing the upgrade price after trade-in); no scope cap.\"},{\"source_id\":\"outcome-report_3718\",\"detail\":\"ad_37 in scope_951: 98 first_completed_eligible_trade_in_estimate on $789.53 spend (cost_per_outcome=8.06).\"},{\"source_id\":\"secondary-report_1838\",\"detail\":\"ad_37 in scope_951: invalid_estimate_rate 4.6% (28/609), meets <= 8%.\"},{\"source_id\":\"ad-limit_371\",\"detail\":\"ad_37 in scope_951: effective 2026-11-04, max spend $0. Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3720\",\"detail\":\"ad_38 in scope_952: 56 first_completed_eligible_trade_in_estimate on $789.53 spend (cost_per_outcome=14.1).\"},{\"source_id\":\"secondary-report_1839\",\"detail\":\"ad_38 in scope_952: invalid_estimate_rate 5.26% (34/646), meets <= 8%.\"},{\"source_id\":\"ad-limit_373\",\"detail\":\"ad_38 in scope_952: effective 2026-11-04, max spend $77. Approved local backup capacity.\"}]",
+    "rationale": "We can use $77 of additional spend in New York via ad_38 (scope_952) leveraging approved local backup capacity. California (ad_37 on scope_951) has $0 remaining capacity due to updated operations approval, leaving $78 unallocated from the testing allowance."
+  }
+}

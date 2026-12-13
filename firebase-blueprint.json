@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated profile for a Proof & Pace user. Strictly owner-readable and owner-writable.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "User display name from Google profile."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Verified Google account email address (PII, owner-only)."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional avatar URL from Google profile."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile sync."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "WorkItem": {
+      "title": "WorkItem",
+      "description": "Cloud-synced AI Workroom task owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable Firebase Auth UID of the task owner."
+        },
+        "localWorkId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Corresponding Proof & Pace local workroom task ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Short work item title."
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000,
+          "description": "Primary task goal and guardrail instructions."
+        },
+        "context": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "Optional supporting notes and definitions."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ready", "running", "completed", "failed"],
+          "description": "Current work item lifecycle state. 'completed' is terminal."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Concise evidence or AI verdict summary."
+        },
+        "sourceCaseId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Optional linked Proof & Pace portfolio case ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "localWorkId",
+        "title",
+        "goal",
+        "context",
+        "status",
+        "summary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DecisionRun": {
+      "title": "DecisionRun",
+      "description": "Cloud-saved calibrated Gemini Decision Engine evaluation owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable Firebase Auth UID of the run owner."
+        },
+        "caseId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Case identifier or 'custom' for manual evidence."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Gemini model identifier used for scoring."
+        },
+        "inputPreview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Truncated evidence snippet that was scored."
+        },
+        "verdictSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Human-readable calibrated probability summary."
+        },
+        "questionCount": {
+          "type": "number",
+          "description": "Number of batched decision questions evaluated (1 to 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "caseId",
+        "model",
+        "inputPreview",
+        "verdictSummary",
+        "questionCount",
+        "createdAt"
+      ]
+    },
+    "ChatNote": {
+      "title": "ChatNote",
+      "description": "Cloud-saved Gemini Chat strategist Q&A bookmark owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable Firebase Auth UID of the note owner."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Gemini model used for the response."
+        },
+        "persona": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Analyst persona preset key."
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "User question saved from the chat thread."
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000,
+          "description": "Strategist response saved from the chat thread."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        }
+      },
+      "required": ["ownerId", "model", "persona", "prompt", "response", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document storing verified Google identity and PII."
+    },
+    "/work_items/{workItemId}": {
+      "schema": { "$ref": "#/entities/WorkItem" },
+      "description": "User-owned cloud-synced AI Workroom tasks."
+    },
+    "/decision_runs/{runId}": {
+      "schema": { "$ref": "#/entities/DecisionRun" },
+      "description": "User-owned saved Gemini Decision Engine evaluation snapshots."
+    },
+    "/chat_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/ChatNote" },
+      "description": "User-owned saved Gemini Chat strategist insights."
+    }
+  }
+}

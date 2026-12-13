@@ -1,0 +1,55 @@
+{
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "started_at": "2026-12-13T11:52:14.158475+00:00",
+  "completed_at": "2026-12-13T11:52:29.016151+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-05",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 4,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_13",
+        "ad_146"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2479.4,
+      "apportioned_output_tokens": 276.9,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2479.4,
+    "apportioned_output_tokens": 276.9,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_219",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.73,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":88,\"denominator\":1008}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":528.08,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":400}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_219\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The incumbent retains the original first sentence while arm_2 introduces a modified opening line.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"],\"finding\":\"arm_01 [ad_13]: $8.46/outcome ($880.16 spend, 104 outcomes), 8.73% seven_day_uninstall_rate (88/1008, passes <= 10%); arm_02 [ad_146 (delivery_540, delivery_541)]: $4.58/outcome ($880.16 spend, 192 outcomes), 8.89% seven_day_uninstall_rate (64/720, passes <= 10%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_219\",\"detail\":\"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-06-05.\"},{\"source_id\":\"scope_137\",\"detail\":\"Eligible Seattle Facebook facebook_feed (iPhone users browsing pickup at nearby Starbucks stores); spend cap $130.\"},{\"source_id\":\"outcome-report_1134\",\"detail\":\"ad_13 in scope_137: 104 first_fulfilled_attributed_app_order on $880.16 spend (cost_per_outcome=8.46).\"},{\"source_id\":\"secondary-report_629\",\"detail\":\"ad_13 in scope_137: seven_day_uninstall_rate 8.73% (88/1008), meets <= 10%.\"},{\"source_id\":\"outcome-report_1136\",\"detail\":\"ad_146 in scope_137: 48 first_fulfilled_attributed_app_order on $528.08 spend (cost_per_outcome=11).\"},{\"source_id\":\"secondary-report_630\",\"detail\":\"ad_146 in scope_137: seven_day_uninstall_rate 8% (32/400), meets <= 10%.\"},{\"source_id\":\"ab-test_219\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-06-05).\"}]",
+    "rationale": "Seattle must credit and promote ad_146 for the next booking based on its superior performance in delivery blocks behind the reported lift. However, because ad_146 requires a different assignment or further validation against specific cohort windows, the next test should assign ad_146 cleanly to verify attribution before broad rollout."
+  }
+}

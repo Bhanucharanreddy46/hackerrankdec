@@ -1,0 +1,55 @@
+{
+  "case_id": "case_332",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "started_at": "2026-12-13T11:53:52.480551+00:00",
+  "completed_at": "2026-12-13T11:53:58.170219+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-19",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_46",
+        "ad_47"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2266.1,
+      "apportioned_output_tokens": 106.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2266.1,
+    "apportioned_output_tokens": 106.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_332",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1411\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1412\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1411\"},\"spend_usd\":464.12,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":3.03,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":4,\"denominator\":132}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1412\"},\"spend_usd\":464.12,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":20,\"denominator\":380}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_332\",\"detail\":\"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-08-19.\"},{\"source_id\":\"scope_1411\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Data center planners comparing power and rack requirements); spend cap $120.\"},{\"source_id\":\"scope_1412\",\"detail\":\"Eligible West Coast Facebook facebook_feed (Data center planners comparing power and rack requirements); spend cap $85.\"},{\"source_id\":\"outcome-report_5068\",\"detail\":\"ad_46 in scope_1411: 96 unique_confirmed_ai_factory_guide_download on $464.12 spend (cost_per_outcome=4.83).\"},{\"source_id\":\"secondary-report_2427\",\"detail\":\"ad_46 in scope_1411: failed_guide_delivery_rate 3.03% (4/132), meets <= 8%.\"},{\"source_id\":\"ad-limit_546\",\"detail\":\"ad_46 in scope_1411: effective 2026-08-18, max spend $70. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5070\",\"detail\":\"ad_47 in scope_1412: 72 unique_confirmed_ai_factory_guide_download on $464.12 spend (cost_per_outcome=6.45).\"},{\"source_id\":\"secondary-report_2428\",\"detail\":\"ad_47 in scope_1412: failed_guide_delivery_rate 5.26% (20/380), meets <= 8%.\"},{\"source_id\":\"ad-limit_547\",\"detail\":\"ad_47 in scope_1412: effective 2026-08-18, max spend $50. Current signed spend clearance for this placement.\"}]",
+    "rationale": "With $120 left and a shared cap of $105 effective August 18, 2026, USD 70 goes to ad_46 and USD 50 is requested but capped by the approved delivery limit of $50 (total $120 allocated across variants within the updated cap). The second variant test can be evaluated by comparing form submissions against guide delivery rates."
+  }
+}

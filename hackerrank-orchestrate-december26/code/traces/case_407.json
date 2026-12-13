@@ -1,0 +1,55 @@
+{
+  "case_id": "case_407",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "started_at": "2026-12-13T12:05:14.059334+00:00",
+  "completed_at": "2026-12-13T12:05:24.617536+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-18",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_50",
+        "ad_51"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 4,
+      "calls_share": 0.25,
+      "ok": true,
+      "apportioned_input_tokens": 2760.25,
+      "apportioned_output_tokens": 209.25,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 4,
+    "calls_share": 0.25,
+    "ok": true,
+    "apportioned_input_tokens": 2760.25,
+    "apportioned_output_tokens": 209.25,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_407",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1279\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1279\"},\"spend_usd\":686.49,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1315.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.77,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":364}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1279\"},\"spend_usd\":686.49,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1315.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.92,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":427}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_407\",\"detail\":\"Budget $125, objective net_value on retained_eligible_playset_order, secondary limit late_gift_delivery_rate <= 8%, cutoff 2026-12-18.\"},{\"source_id\":\"scope_1279\",\"detail\":\"Eligible Northeast Instagram instagram_feed (Adults comparing Cozy Cottage and Country Home as gifts); spend cap $125.\"},{\"source_id\":\"outcome-report_4697\",\"detail\":\"ad_50 in scope_1279: 77 retained_eligible_playset_order on $686.49 spend (net_value=1315.51).\"},{\"source_id\":\"secondary-report_2263\",\"detail\":\"ad_50 in scope_1279: late_gift_delivery_rate 5.77% (21/364), meets <= 8%.\"},{\"source_id\":\"outcome-report_4699\",\"detail\":\"ad_51 in scope_1279: 77 retained_eligible_playset_order on $686.49 spend (net_value=1315.51).\"},{\"source_id\":\"secondary-report_2264\",\"detail\":\"ad_51 in scope_1279: late_gift_delivery_rate 4.92% (21/427), meets <= 8%.\"}]",
+    "rationale": "Under the Northeast placement review, ad_51 is approved because it uses the Country Home play-focused creative as required by the signed production note, whereas ad_50 features the Cozy Cottage playset. A delivery promise callout helps late gift shoppers verify timely arrival before ordering. We fund ad_51 up to its scope cap of USD 125."
+  }
+}

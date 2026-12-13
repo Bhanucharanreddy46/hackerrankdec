@@ -1,0 +1,55 @@
+{
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "started_at": "2026-12-13T11:51:32.790462+00:00",
+  "completed_at": "2026-12-13T11:51:42.507784+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-13",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_196",
+        "ad_197"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2556.2,
+      "apportioned_output_tokens": 369.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2556.2,
+    "apportioned_output_tokens": 369.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_127",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":31.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":25,\"denominator\":340}},{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":23.07,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":6.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":372}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_197\",\"element\":\"visual_inspection\",\"proposed_change\":\"Retain the 'Same phones. New plan.' text overlay and smartphone visuals in the opening segment.\",\"reference\":\"media/att/bring-your-phone-video-1001434886017838.mp4 at timestamp 00:01-00:03\",\"reason\":\"Segment playback reports and completed test results confirm ad_197 achieves a lower cost per outcome ($23.07 vs $31.57) with this creative execution.\",\"source_id\":\"video-segment_535\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_127\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Presentation timing of the 'Same phones. New plan.' proposition and CTA differences.\"],\"held_fixed\":[\"Eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"],\"finding\":\"Arm 1 [ad_196]: $31.57/outcome ($599.76 spend, 19 outcomes, 7.35% transfer failure rate); Arm 2 [ad_197]: $23.07/outcome ($599.76 spend, 26 outcomes, 6.45% transfer failure rate).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Rollout ad_197 unpriced bring-your-own-phone creative with 'Shop Now' CTA\",\"Arm B: Test variant featuring explicit pricing callout in opening hook\"],\"varied\":[\"Call to action and pricing visibility in opening seconds\"],\"held_fixed\":[\"Audience, placement, offer, destination, and bring-your-own-phone proposition\"],\"decision_rule\":\"Select arm with lower cost per household switch and transfer failure rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_127\",\"detail\":\"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, secondary limit number_transfer_failure_rate <= 10%, cutoff 2026-03-13.\"},{\"source_id\":\"scope_1122\",\"detail\":\"Eligible Dallas–Fort Worth Instagram instagram_feed (Households pricing a switch while keeping their four phones); spend cap $145.\"},{\"source_id\":\"outcome-report_5226\",\"detail\":\"ad_196 in scope_1122: 19 four_distinct_lines_active_and_ports_complete on $599.76 spend (cost_per_outcome=31.57).\"},{\"source_id\":\"secondary-report_2080\",\"detail\":\"ad_196 in scope_1122: number_transfer_failure_rate 7.35% (25/340), meets <= 10%.\"},{\"source_id\":\"ad-limit_795\",\"detail\":\"ad_196 in scope_1122: effective 2026-03-12, max spend $145. Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5227\",\"detail\":\"ad_197 in scope_1122: 26 four_distinct_lines_active_and_ports_complete on $599.76 spend (cost_per_outcome=23.07).\"},{\"source_id\":\"secondary-report_2081\",\"detail\":\"ad_197 in scope_1122: number_transfer_failure_rate 6.45% (24/372), meets <= 10%.\"},{\"source_id\":\"ad-limit_796\",\"detail\":\"ad_197 in scope_1122: effective 2026-03-12, max spend $145. Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_127\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-03-12).\"}]",
+    "rationale": "We can reserve ad_197 for the Dallas–Fort Worth four-line placement today, as it delivered a superior cost per outcome ($23.07) compared to ad_196 ($31.57) while meeting the transfer failure rate limit. Reconciling account terms, rate-card renewal is pending, so we reserve the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible. A follow-up test is proposed to evaluate pricing callouts."
+  }
+}

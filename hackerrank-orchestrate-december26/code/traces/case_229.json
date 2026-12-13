@@ -1,0 +1,55 @@
+{
+  "case_id": "case_229",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "started_at": "2026-12-13T11:52:29.018631+00:00",
+  "completed_at": "2026-12-13T11:53:11.555723+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-13",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_20",
+        "ad_21"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2594.1,
+      "apportioned_output_tokens": 285.4,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2594.1,
+    "apportioned_output_tokens": 285.4,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_229",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1177\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1177\"},\"spend_usd\":1011.24,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.03,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":4,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":400}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1177\"},\"spend_usd\":1011.24,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":5.77,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":468}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"visual\",\"proposed_change\":\"Incorporate festive gift-wrapped box imagery and holiday decoration elements around the Cadbury postal service booth.\",\"reference\":\"Lindt peer ad visual inspection\",\"reason\":\"Peer creative benchmarking from Lindt demonstrates strong visual appeal centered around wrapped holiday gift delivery.\",\"source_id\":\"ad_20\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_229\",\"detail\":\"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-13.\"},{\"source_id\":\"scope_1177\",\"detail\":\"Eligible Greater London Facebook facebook_feed (Christmas gift shoppers checking how to claim a bar); spend cap $135.\"},{\"source_id\":\"outcome-report_4397\",\"detail\":\"ad_21 in scope_1177: 126 confirmed_eligible_gift_claim on $1011.24 spend (cost_per_outcome=8.03).\"},{\"source_id\":\"secondary-report_2143\",\"detail\":\"ad_21 in scope_1177: rejected_eligible_area_claim_rate 4% (16/400), meets <= 8%.\"},{\"source_id\":\"outcome-report_4399\",\"detail\":\"ad_23 in scope_1177: 90 confirmed_eligible_gift_claim on $1011.24 spend (cost_per_outcome=11.24).\"},{\"source_id\":\"secondary-report_2144\",\"detail\":\"ad_23 in scope_1177: rejected_eligible_area_claim_rate 5.77% (27/468), meets <= 8%.\"},{\"source_id\":\"ad_21\",\"detail\":\"Confirmed cost per outcome of $8.03 with a 4% rejected eligible area claim rate, well below the 8% limit.\"}]",
+    "rationale": "Lindt engagement tactics and gift-delivery visuals can be leveraged to set an engagement target for future creative tests. For confirmed free-gift claims, ad_21 remains highly efficient with a cost per outcome of $8.03 and a rejected eligible area claim rate of 4%, making continued spend fully justified within the 135 USD allocation."
+  }
+}

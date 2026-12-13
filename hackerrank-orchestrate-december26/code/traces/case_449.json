@@ -1,0 +1,55 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "started_at": "2026-12-13T11:55:06.801809+00:00",
+  "completed_at": "2026-12-13T11:55:13.948947+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-09-26",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_173",
+        "ad_92"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2222.9,
+      "apportioned_output_tokens": 173.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2222.9,
+    "apportioned_output_tokens": 173.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_449",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":9.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":545}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":9.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":535}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_449\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The incumbent retains the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"arm_01 [ad_92]: $9.83/outcome ($638.85 spend, 65 outcomes), 9.35% eligible_air_monarch_iv_return_rate (50/535, passes <= 10%); arm_02 [ad_173]: $5.32/outcome ($638.85 spend, 120 outcomes), 9.17% eligible_air_monarch_iv_return_rate (50/545, passes <= 10%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_449\",\"detail\":\"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-26.\"},{\"source_id\":\"scope_206\",\"detail\":\"Eligible California Instagram instagram_feed (People shopping for Air Monarch IV everyday trainers); spend cap $125.\"},{\"source_id\":\"outcome-report_1344\",\"detail\":\"ad_173 in scope_206: 120 retained_eligible_air_monarch_iv_order on $638.85 spend (cost_per_outcome=5.32).\"},{\"source_id\":\"outcome-report_1346\",\"detail\":\"ad_173 in scope_206: 120 retained_eligible_air_monarch_iv_order on $638.85 spend (cost_per_outcome=5.32).\"},{\"source_id\":\"secondary-report_738\",\"detail\":\"ad_173 in scope_206: eligible_air_monarch_iv_return_rate 9.17% (50/545), meets <= 10%.\"},{\"source_id\":\"secondary-report_739\",\"detail\":\"ad_173 in scope_206: eligible_air_monarch_iv_return_rate 9.17% (50/545), meets <= 10%.\"},{\"source_id\":\"outcome-report_1342\",\"detail\":\"ad_92 in scope_206: 65 retained_eligible_air_monarch_iv_order on $638.85 spend (cost_per_outcome=9.83).\"},{\"source_id\":\"secondary-report_737\",\"detail\":\"ad_92 in scope_206: eligible_air_monarch_iv_return_rate 9.35% (50/535), meets <= 10%.\"},{\"source_id\":\"ab-test_449\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-09-26).\"}]",
+    "rationale": "Ad_173 (arm_02) should go live in California because it achieved a superior cost per outcome of USD 5.32 compared to ad_92's USD 9.83 while maintaining a safe return rate of 9.17%. The test supports updating the size check messaging. To reduce return risk in a follow-up test, we can incorporate clearer fit or sizing guides directly into the ad copy."
+  }
+}

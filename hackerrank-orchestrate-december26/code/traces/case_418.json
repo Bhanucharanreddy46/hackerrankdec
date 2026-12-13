@@ -1,0 +1,48 @@
+{
+  "case_id": "case_418",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "started_at": "2026-12-13T11:54:13.533172+00:00",
+  "completed_at": "2026-12-13T11:55:15.685347+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-19",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2476.5,
+      "apportioned_output_tokens": 394.7,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2476.5,
+    "apportioned_output_tokens": 394.7,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_418",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_542\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_542\"},\"spend_usd\":71.84,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":7.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":119}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_543\"},\"spend_usd\":71.84,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":7.96,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":113}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_418\",\"detail\":\"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, cutoff 2026-05-19.\"},{\"source_id\":\"scope_542\",\"detail\":\"Eligible Parbhani Google Ads google_display (Nearby customers who opened the Amul parlour menu); spend cap $150.\"},{\"source_id\":\"scope_543\",\"detail\":\"Eligible Nashik Google Ads google_display (Nearby customers who opened the Amul parlour menu); spend cap $150.\"},{\"source_id\":\"outcome-report_2377\",\"detail\":\"ad_72 in scope_542: 19 verified_eligible_in_store_purchase on $71.84 spend (cost_per_outcome=3.78).\"},{\"source_id\":\"secondary-report_1208\",\"detail\":\"ad_72 in scope_542: invalid_campaign_code_rate 7.56% (9/119), meets <= 10%.\"},{\"source_id\":\"outcome-report_2375\",\"detail\":\"ad_71 in scope_543: 10 verified_eligible_in_store_purchase on $71.84 spend (cost_per_outcome=7.18).\"},{\"source_id\":\"secondary-report_1209\",\"detail\":\"ad_71 in scope_543: invalid_campaign_code_rate 7.96% (9/113), meets <= 10%.\"},{\"source_id\":\"ad-limit_109\",\"detail\":\"ad_71 in scope_543: effective 2026-05-18, max spend $75. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We can commit the remaining budget to ad_72 in Parbhani because it has already generated 19 confirmed qualifying outcomes (satisfying the requirement of at least 8 confirmed outcomes) at a cost of $3.78 per outcome and an invalid campaign code rate of 7.56% (well below the 10% limit). Nashik (ad_71) only yielded 10 outcomes at $7.18."
+  }
+}

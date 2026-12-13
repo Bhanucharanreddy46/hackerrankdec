@@ -1,0 +1,48 @@
+{
+  "case_id": "case_555",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "started_at": "2026-12-13T11:55:33.775080+00:00",
+  "completed_at": "2026-12-13T11:56:12.181026+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-09-15",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 70,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2081.0,
+      "apportioned_output_tokens": 214.7,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2081.0,
+    "apportioned_output_tokens": 214.7,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_555",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_619\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "70",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_619\"},\"spend_usd\":110.92,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.31,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":3,\"denominator\":130}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_619\"},\"spend_usd\":110.92,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":2,\"denominator\":100}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_555\",\"detail\":\"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, secondary limit install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15.\"},{\"source_id\":\"scope_619\",\"detail\":\"Eligible designated area A Facebook facebook_feed (Eligible first-time app users following football); spend cap $140.\"},{\"source_id\":\"outcome-report_2639\",\"detail\":\"ad_63 in scope_619: outcome pending (settles 2026-09-18).\"},{\"source_id\":\"secondary-report_1326\",\"detail\":\"ad_63 in scope_619: install_eligibility_rejection_rate 2.31% (3/130), meets <= 5%.\"},{\"source_id\":\"outcome-report_2638\",\"detail\":\"ad_64 in scope_619: 12 eligible_attributed_first_app_open on $110.92 spend (cost_per_outcome=9.24).\"},{\"source_id\":\"secondary-report_1327\",\"detail\":\"ad_64 in scope_619: install_eligibility_rejection_rate 2% (2/100), meets <= 5%.\"},{\"source_id\":\"ad-limit_120\",\"detail\":\"ad_64 in scope_619: effective 2026-09-14, max spend $70. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "The team cannot commit the last $140 today to ad_63 because its primary outcomes and cost per outcome are currently pending settlement (scheduled for 2026-09-18) and it has only 0 confirmed outcomes, violating the requirement of at least 10 confirmed outcomes for an unproven option. Ad_64 is already allocated at its maximum approved cap of $70 under scope_619 and has 12 confirmed outcomes, but unallocated budget cannot be dumped into pending options without meeting confirmation thresholds."
+  }
+}

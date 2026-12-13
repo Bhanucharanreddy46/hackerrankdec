@@ -1,0 +1,54 @@
+{
+  "case_id": "case_218",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "started_at": "2026-12-13T11:52:14.158475+00:00",
+  "completed_at": "2026-12-13T11:52:29.015763+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-05",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_81"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2479.4,
+      "apportioned_output_tokens": 276.9,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2479.4,
+    "apportioned_output_tokens": 276.9,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_218",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_429\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_429\"},\"spend_usd\":691.2,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":10,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":73,\"denominator\":730}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_429\"},\"spend_usd\":691.2,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":800}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_218\",\"detail\":\"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, secondary limit substitution_rate <= 10%, cutoff 2026-07-05.\"},{\"source_id\":\"scope_429\",\"detail\":\"Eligible Atlanta Instagram instagram_reels (First-order shoppers comparing evening delivery slots); spend cap $160.\"},{\"source_id\":\"outcome-report_1981\",\"detail\":\"ad_81 in scope_429: 136 fulfilled_eligible_first_grocery_order on $691.2 spend (cost_per_outcome=5.08).\"},{\"source_id\":\"secondary-report_1036\",\"detail\":\"ad_81 in scope_429: substitution_rate 10% (73/730), meets <= 10%.\"},{\"source_id\":\"outcome-report_1983\",\"detail\":\"ad_82 in scope_429: 96 fulfilled_eligible_first_grocery_order on $691.2 spend (cost_per_outcome=7.2).\"},{\"source_id\":\"secondary-report_1037\",\"detail\":\"ad_82 in scope_429: substitution_rate 8% (64/800), meets <= 10%.\"}]",
+    "rationale": "Ad 81 earns the next $160 as it achieved 136 qualifying outcomes at a cost per outcome of $5.08, outperforming ad 82 ($7.20 per outcome). Both ads successfully meet the secondary substitution rate limit of exactly or below 10%."
+  }
+}

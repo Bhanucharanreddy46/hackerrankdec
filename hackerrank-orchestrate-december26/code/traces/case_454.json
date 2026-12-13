@@ -1,0 +1,55 @@
+{
+  "case_id": "case_454",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "started_at": "2026-12-13T11:55:09.200358+00:00",
+  "completed_at": "2026-12-13T11:55:25.252389+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-06",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_214",
+        "ad_215"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2738.5,
+      "apportioned_output_tokens": 530.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2738.5,
+    "apportioned_output_tokens": 530.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_454",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1299\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1299\"},\"spend_usd\":703.52,\"qualifying_outcomes\":74,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":504}},{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1299\"},\"spend_usd\":703.52,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.04,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":5.97,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":32,\"denominator\":536}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_215\",\"element\":\"visual inspection\",\"proposed_change\":\"Match the visible light silver finish required by the signed trafficking handoff and preview master.\",\"reference\":\"media/apple/iphone-trade-in-1446205074020714.jpg\",\"reason\":\"The trade-in slot is cleared for the light silver device hero, ensuring consistency between inventory requirements and the served creative.\",\"source_id\":\"ad_215\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_454\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation using ad_215 (light silver device hero) versus ad_214 (black smartphone).\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 [ad_215]: $7.04/outcome ($703.52 spend, 100 outcomes), 5.97% invalid_estimate_rate (32/536, passes <= 8%); arm_02 [ad_214]: $9.51/outcome ($703.52 spend, 74 outcomes), 4.76% invalid_estimate_rate (24/504, passes <= 8%).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Rollout-ready ad_215 with light silver render and standard caption\",\"Arm B: Rollout-ready ad_215 with light silver render and revised secondary CTA cue\"],\"varied\":[\"Secondary CTA cue\"],\"held_fixed\":[\"Light silver device hero, eligible randomized audience, placement, delivery dates, offer, and destination.\"],\"decision_rule\":\"Select the arm yielding lower cost per completed trade-in estimate while keeping invalid_estimate_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_454\",\"detail\":\"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, secondary limit invalid_estimate_rate <= 8%, cutoff 2026-11-06.\"},{\"source_id\":\"scope_1299\",\"detail\":\"Eligible California Facebook facebook_feed (Android owners looking up which phones qualify for trade-in); spend cap $155.\"},{\"source_id\":\"outcome-report_5264\",\"detail\":\"ad_214 in scope_1299: 74 first_completed_eligible_trade_in_estimate on $703.52 spend (cost_per_outcome=9.51).\"},{\"source_id\":\"secondary-report_2287\",\"detail\":\"ad_214 in scope_1299: invalid_estimate_rate 4.76% (24/504), meets <= 8%.\"},{\"source_id\":\"ad-limit_909\",\"detail\":\"ad_214 in scope_1299: effective 2026-11-05, max spend $155. Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"outcome-report_5265\",\"detail\":\"ad_215 in scope_1299: 100 first_completed_eligible_trade_in_estimate on $703.52 spend (cost_per_outcome=7.04).\"},{\"source_id\":\"secondary-report_2288\",\"detail\":\"ad_215 in scope_1299: invalid_estimate_rate 5.97% (32/536), meets <= 8%.\"},{\"source_id\":\"ad-limit_910\",\"detail\":\"ad_215 in scope_1299: effective 2026-11-05, max spend $155. Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"ab-test_454\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-11-05).\"}]",
+    "rationale": "Arm 01 (ad_215) outperformed Arm 02 (ad_214) with a lower cost per outcome ($7.04 vs. $9.51) while fully satisfying the secondary invalid estimate limit of 5.97% against the <= 8% threshold. The entire verified budget of USD 155 is allocated to ad_215, leaving zero unallocated funds. The rollout-ready creative features the light silver finish and is approved for today."
+  }
+}

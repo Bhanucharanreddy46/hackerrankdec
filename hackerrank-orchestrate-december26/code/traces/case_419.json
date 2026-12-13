@@ -1,0 +1,55 @@
+{
+  "case_id": "case_419",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "started_at": "2026-12-13T11:54:13.533172+00:00",
+  "completed_at": "2026-12-13T11:55:15.685709+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-01-28",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 25,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_01",
+        "ad_05"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2476.5,
+      "apportioned_output_tokens": 394.7,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2476.5,
+    "apportioned_output_tokens": 394.7,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_419",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.56,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.46,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":370}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.98,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":21,\"denominator\":224}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"spend_usd\":238.2,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.73,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":22,\"denominator\":226}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_01\",\"element\":\"visual asset and copy\",\"proposed_change\":\"Fund ad_01 for the primary New York City rollout while maintaining ad_05 in Chicago.\",\"reference\":\"media/ikea/free-kit-family-context-1336231831609815.jpg\",\"reason\":\"ad_01 achieved a superior cost per outcome of $3.56 in New York City compared to ad_05 at $4.98.\",\"source_id\":\"ad_01\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_419\",\"detail\":\"Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-28.\"},{\"source_id\":\"scope_906\",\"detail\":\"Eligible New York City Google Ads google_display (Dresser owners who opened the model checker); spend cap $60.\"},{\"source_id\":\"scope_907\",\"detail\":\"Eligible Chicago Google Ads google_display (Dresser owners who opened the model checker); spend cap $35.\"},{\"source_id\":\"outcome-report_3577\",\"detail\":\"ad_01 in scope_906: 63 confirmed_eligible_kit_request on $224.19 spend (cost_per_outcome=3.56).\"},{\"source_id\":\"secondary-report_1771\",\"detail\":\"ad_01 in scope_906: kit_eligibility_rejection_rate 9.46% (35/370), meets <= 12%.\"},{\"source_id\":\"ad-limit_332\",\"detail\":\"ad_01 in scope_906: effective 2026-01-27, max spend $60. Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3579\",\"detail\":\"ad_05 in scope_906: 45 confirmed_eligible_kit_request on $224.19 spend (cost_per_outcome=4.98).\"},{\"source_id\":\"secondary-report_1772\",\"detail\":\"ad_05 in scope_906: kit_eligibility_rejection_rate 9.38% (21/224), meets <= 12%.\"},{\"source_id\":\"ad-limit_333\",\"detail\":\"ad_05 in scope_906: effective 2026-01-27, max spend $60. Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3581\",\"detail\":\"ad_05 in scope_907: 36 confirmed_eligible_kit_request on $238.2 spend (cost_per_outcome=6.62).\"},{\"source_id\":\"secondary-report_1773\",\"detail\":\"ad_05 in scope_907: kit_eligibility_rejection_rate 9.73% (22/226), meets <= 12%.\"}]",
+    "rationale": "We should fund ad_01 in New York City with $60 and ad_05 in Chicago with $35, utilizing available room where delivery-level results support it. Ad_01 delivers a lower cost per outcome ($3.56) than ad_05 ($4.98) in New York, and both variants maintain rejection rates below the 12% limit."
+  }
+}

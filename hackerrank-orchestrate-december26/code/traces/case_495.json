@@ -1,0 +1,55 @@
+{
+  "case_id": "case_495",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "started_at": "2026-12-13T11:55:20.128273+00:00",
+  "completed_at": "2026-12-13T11:55:27.823062+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-25",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_131",
+        "ad_132"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 1977.0,
+      "apportioned_output_tokens": 225.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 1977.0,
+    "apportioned_output_tokens": 225.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_495",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"spend_usd\":546,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":240}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"spend_usd\":546,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":6.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":288}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_132\",\"element\":\"ad_copy\",\"proposed_change\":\"Move the draft-to-publish workflow instruction ahead of the high-level hook in ad copy.\",\"reference\":\"Draft creative question: 'should the draft-to-publish step appear before the high-level benefit?'\",\"reason\":\"Testing whether emphasizing the mechanics of publishing prior to the pain-point hook improves first-time conversion rates.\",\"source_id\":\"ad_132\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: ad_131 with standard benefit-first copy\",\"Arm B: ad_132 with draft-to-publish workflow foregrounded\"],\"varied\":[\"Copy headline order (benefit-first vs workflow-first)\"],\"held_fixed\":[\"Audience targeting\",\"Platform\",\"Media asset\"],\"decision_rule\":\"Adopt the copy order that achieves a lower cost per verified sandbox publish while keeping failure rates under 10%.\",\"estimated_cost_usd\":120,\"available_for_test_usd\":0,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_495\",\"detail\":\"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-25.\"},{\"source_id\":\"scope_1433\",\"detail\":\"Eligible Texas LinkedIn linkedin_feed (New advertiser teams who opened the setup checklist); spend cap $105.\"},{\"source_id\":\"scope_1434\",\"detail\":\"Eligible New York LinkedIn linkedin_feed (New advertiser teams who opened the setup checklist); spend cap $85.\"},{\"source_id\":\"outcome-report_5118\",\"detail\":\"ad_131 in scope_1433: 84 verified_first_sandbox_campaign_published on $546 spend (cost_per_outcome=6.5).\"},{\"source_id\":\"secondary-report_2452\",\"detail\":\"ad_131 in scope_1433: first_sandbox_publish_failure_rate 8.33% (20/240), meets <= 10%.\"},{\"source_id\":\"ad-limit_590\",\"detail\":\"ad_131 in scope_1433: effective 2026-08-24, max spend $70. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5120\",\"detail\":\"ad_132 in scope_1434: 60 verified_first_sandbox_campaign_published on $546 spend (cost_per_outcome=9.1).\"},{\"source_id\":\"secondary-report_2453\",\"detail\":\"ad_132 in scope_1434: first_sandbox_publish_failure_rate 6.94% (20/288), meets <= 10%.\"},{\"source_id\":\"ad-limit_591\",\"detail\":\"ad_132 in scope_1434: effective 2026-08-24, max spend $50. Current signed spend clearance for this placement.\"}]",
+    "rationale": "With the shared cap reduced to $120 and zero unallocated budget remaining, $0 can be carried into next week's budget for unallocated testing. The current rollout allocation is $70 for ad_131 and $50 for ad_132. The proposed test for the second variant cannot be funded immediately because available unallocated budget is $0, failing the budget requirement."
+  }
+}

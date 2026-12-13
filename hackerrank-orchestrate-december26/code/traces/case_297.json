@@ -1,0 +1,48 @@
+{
+  "case_id": "case_297",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "started_at": "2026-12-13T12:03:55.779508+00:00",
+  "completed_at": "2026-12-13T12:04:04.079888+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-08",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 6,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 6,
+      "calls_share": 0.16666666666666666,
+      "ok": true,
+      "apportioned_input_tokens": 2493.17,
+      "apportioned_output_tokens": 144.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 6,
+    "calls_share": 0.16666666666666666,
+    "ok": true,
+    "apportioned_input_tokens": 2493.17,
+    "apportioned_output_tokens": 144.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_297",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":238,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":8.21,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":154,\"denominator\":1876}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.86,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":84,\"denominator\":1176}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_832\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":13.34,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":6.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":1008}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_832\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":294,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":98,\"denominator\":1176}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_297\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, cutoff 2026-05-08.\"},{\"source_id\":\"scope_831\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Chocolate shoppers who used the Creme Bars store finder); spend cap $160.\"},{\"source_id\":\"scope_832\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Chocolate shoppers who used the Creme Bars store finder); spend cap $0.\"},{\"source_id\":\"outcome-report_3349\",\"detail\":\"ad_127 in scope_831: 238 retained_order_with_featured_creme_bar on $1494.22 spend (cost_per_outcome=6.28).\"},{\"source_id\":\"secondary-report_1661\",\"detail\":\"ad_127 in scope_831: featured_bar_substitution_rate 8.21% (154/1876), meets <= 10%.\"},{\"source_id\":\"outcome-report_3351\",\"detail\":\"ad_128 in scope_831: 126 retained_order_with_featured_creme_bar on $1494.22 spend (cost_per_outcome=11.86).\"},{\"source_id\":\"secondary-report_1662\",\"detail\":\"ad_128 in scope_831: featured_bar_substitution_rate 7.14% (84/1176), meets <= 10%.\"},{\"source_id\":\"outcome-report_3353\",\"detail\":\"ad_127 in scope_832: 112 retained_order_with_featured_creme_bar on $1494.22 spend (cost_per_outcome=13.34).\"},{\"source_id\":\"secondary-report_1663\",\"detail\":\"ad_127 in scope_832: featured_bar_substitution_rate 6.94% (70/1008), meets <= 10%.\"},{\"source_id\":\"outcome-report_3355\",\"detail\":\"ad_128 in scope_832: 294 retained_order_with_featured_creme_bar on $1494.22 spend (cost_per_outcome=5.08).\"},{\"source_id\":\"secondary-report_1664\",\"detail\":\"ad_128 in scope_832: featured_bar_substitution_rate 8.33% (98/1176), meets <= 10%.\"}]",
+    "rationale": "Next spend is backed by ad_127 on scope_831 (Facebook Feed, iOS in the Northeast) delivering the most efficient qualified cost per retained order containing a featured Creme Bar at USD 6.28 while satisfying the substitution rate limit of 8.21% <= 10%. Operating system breakdown (iOS vs. web) matters because iOS achieves significantly lower acquisition costs within this audience scope compared to web."
+  }
+}

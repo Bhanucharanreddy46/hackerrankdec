@@ -1,0 +1,55 @@
+{
+  "case_id": "case_302",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "started_at": "2026-12-13T11:53:40.177173+00:00",
+  "completed_at": "2026-12-13T11:53:52.480157+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-17",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_117",
+        "ad_181"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2461.4,
+      "apportioned_output_tokens": 272.4,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2461.4,
+    "apportioned_output_tokens": 272.4,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_302",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":9.32,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":590}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"ad_copy\",\"proposed_change\":\"Adopt the opening line from variant ad_181 to test improved fit-focused engagement.\",\"reference\":\"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\"reason\":\"Variant ad_181 achieved a lower cost per outcome ($6.10 vs $10.67), motivating its rollout once secondary return rates settle.\",\"source_id\":\"ad_181\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_302\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm B (ad_181) achieved $6.10 per outcome with 147 qualifying outcomes compared to Arm A's (ad_117) $10.67 per outcome with 84 outcomes; however, Arm B's secondary return rate is pending until 2026-07-21.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_302\",\"detail\":\"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, secondary limit eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17.\"},{\"source_id\":\"scope_229\",\"detail\":\"Eligible California Instagram instagram_feed (Shoppers comparing open-ear clips for daily use); spend cap $150.\"},{\"source_id\":\"outcome-report_1412\",\"detail\":\"ad_117 in scope_229: 84 retained_eligible_soundgear_clips_order on $896.07 spend (cost_per_outcome=10.67).\"},{\"source_id\":\"secondary-report_773\",\"detail\":\"ad_117 in scope_229: eligible_soundgear_clips_return_rate 9.32% (55/590), meets <= 10%.\"},{\"source_id\":\"outcome-report_1414\",\"detail\":\"ad_181 in scope_229: 147 retained_eligible_soundgear_clips_order on $896.07 spend (cost_per_outcome=6.1).\"},{\"source_id\":\"secondary-report_774\",\"detail\":\"ad_181 in scope_229: eligible_soundgear_clips_return_rate pending (settles 2026-07-21).\"},{\"source_id\":\"ab-test_302\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-07-15).\"},{\"source_id\":\"delivery_679\",\"detail\":\"Secondary return rate for ad_181 remains pending until settlement date 2026-07-21.\"}]",
+    "rationale": "The team cannot apply the proposed creative edit in California before the next flight yet because the secondary return rate for variant ad_181 is pending until settlement on 2026-07-21. We must wait for the return window to close and confirm compliance with the <= 10% return rate limit before full deployment."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "started_at": "2026-12-13T11:51:17.823522+00:00",
+  "completed_at": "2026-12-13T11:51:25.375156+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-07",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 63,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2132.3,
+      "apportioned_output_tokens": 319.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2132.3,
+    "apportioned_output_tokens": 319.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_62",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_675\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_674\"},\"spend_usd\":447.55,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.07,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":9.72,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":70,\"denominator\":720}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_675\"},\"spend_usd\":447.55,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.59,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":10.34,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":60,\"denominator\":580}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_62\",\"detail\":\"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, cutoff 2026-10-07.\"},{\"source_id\":\"scope_674\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Developers preparing their first tested agent change); spend cap $20.\"},{\"source_id\":\"scope_675\",\"detail\":\"Eligible West Coast Facebook facebook_feed (Developers preparing their first tested agent change); spend cap $75.\"},{\"source_id\":\"outcome-report_2833\",\"detail\":\"ad_135 in scope_674: 110 first_submitted_review_of_passing_agent_change on $447.55 spend (cost_per_outcome=4.07).\"},{\"source_id\":\"secondary-report_1414\",\"detail\":\"ad_135 in scope_674: first_exercise_test_failure_rate 9.72% (70/720), meets <= 12%.\"},{\"source_id\":\"ad-limit_138\",\"detail\":\"ad_135 in scope_674: effective 2026-10-06, max spend $0. Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_2835\",\"detail\":\"ad_136 in scope_675: 80 first_submitted_review_of_passing_agent_change on $447.55 spend (cost_per_outcome=5.59).\"},{\"source_id\":\"secondary-report_1415\",\"detail\":\"ad_136 in scope_675: first_exercise_test_failure_rate 10.34% (60/580), meets <= 12%.\"},{\"source_id\":\"ad-limit_140\",\"detail\":\"ad_136 in scope_675: effective 2026-10-06, max spend $62. Approved local backup capacity.\"}]",
+    "rationale": "Ad_135 has zero remaining capacity (max spend USD 0.0) due to local availability limits. Therefore, we can utilize the exact verified unallocated budget of USD 63 (bounded by the approved local backup capacity cap of $62 for ad_136) to fund ad_136, which maintains a passing first exercise test failure rate of 10.34% (<= 12%)."
+  }
+}

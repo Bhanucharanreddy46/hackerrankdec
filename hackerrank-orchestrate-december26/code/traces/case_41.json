@@ -1,0 +1,55 @@
+{
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "started_at": "2026-12-13T11:50:48.040686+00:00",
+  "completed_at": "2026-12-13T11:50:53.533131+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-12",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_147",
+        "ad_21"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2073.3,
+      "apportioned_output_tokens": 232.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2073.3,
+    "apportioned_output_tokens": 232.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_41",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":6.86,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":714}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":7.27,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":56,\"denominator\":770}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_147\",\"element\":\"ad copy\",\"proposed_change\":\"Include the opening hook: “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…”\",\"reference\":\"Added an opening line to the existing ad copy.\",\"reason\":\"The creative edit successfully lowered the cost per confirmed free-gift claim from $8.64 (control ad_21) down to $3.80 (ad_147).\",\"source_id\":\"ad_147\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_41\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm_02 (ad_147) achieved 175 qualifying outcomes at $3.80 per outcome and a 6.86% secondary rate, outperforming arm_01 (ad_21) which generated 77 outcomes at $8.64 per outcome with a 7.27% secondary rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_41\",\"detail\":\"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12.\"},{\"source_id\":\"scope_140\",\"detail\":\"Eligible Greater London Facebook facebook_feed (Adults near participating Secret Santa posters); spend cap $135.\"},{\"source_id\":\"outcome-report_1144\",\"detail\":\"ad_147 in scope_140: 175 confirmed_eligible_gift_claim on $665.35 spend (cost_per_outcome=3.8).\"},{\"source_id\":\"secondary-report_634\",\"detail\":\"ad_147 in scope_140: rejected_eligible_area_claim_rate 6.86% (49/714), meets <= 8%.\"},{\"source_id\":\"outcome-report_1142\",\"detail\":\"ad_21 in scope_140: 77 confirmed_eligible_gift_claim on $665.35 spend (cost_per_outcome=8.64).\"},{\"source_id\":\"secondary-report_633\",\"detail\":\"ad_21 in scope_140: rejected_eligible_area_claim_rate 7.27% (56/770), meets <= 8%.\"},{\"source_id\":\"ab-test_41\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-12-02).\"}]",
+    "rationale": "We can claim a significant performance improvement from the creative edit introduced in ad_147, which more than halved the cost per confirmed free-gift claim to $3.80 while keeping the rejected eligible area claim rate well within the 8% limit. This winning variant can be repeated across eligible delivery areas such as the West Midlands."
+  }
+}

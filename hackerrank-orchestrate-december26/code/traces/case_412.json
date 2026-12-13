@@ -1,0 +1,55 @@
+{
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "started_at": "2026-12-13T11:54:13.533172+00:00",
+  "completed_at": "2026-12-13T11:55:15.683221+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-05",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_13",
+        "ad_146"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2476.5,
+      "apportioned_output_tokens": 394.7,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2476.5,
+    "apportioned_output_tokens": 394.7,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_412",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.73,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":88,\"denominator\":1008}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.89,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":720}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_146\",\"element\":\"ad copy opening sentence\",\"proposed_change\":\"Keep the new opening sentence highlighting scheduled pickup times.\",\"reference\":\"Choose a pickup time in the Starbucks app before you leave.\",\"reason\":\"Ad_146 achieved $4.58 per outcome compared to $8.46 for the incumbent ad_13.\",\"source_id\":\"ad_146\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_412\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Incumbent retains original first sentence; variant adds pickup time guidance\"],\"held_fixed\":[\"Offer, CTA, media, original body copy, market, channel, and delivery dates\"],\"finding\":\"arm_02 (ad_146) delivered 192 outcomes at $4.58 each with an 8.89% uninstall rate, outperforming arm_01 (ad_13) at $8.46 per outcome.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_412\",\"detail\":\"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-06-05.\"},{\"source_id\":\"scope_135\",\"detail\":\"Eligible Seattle Facebook facebook_feed (iPhone users browsing pickup at nearby Starbucks stores); spend cap $130.\"},{\"source_id\":\"outcome-report_1126\",\"detail\":\"ad_13 in scope_135: 104 first_fulfilled_attributed_app_order on $880.16 spend (cost_per_outcome=8.46).\"},{\"source_id\":\"secondary-report_625\",\"detail\":\"ad_13 in scope_135: seven_day_uninstall_rate 8.73% (88/1008), meets <= 10%.\"},{\"source_id\":\"outcome-report_1128\",\"detail\":\"ad_146 in scope_135: 192 first_fulfilled_attributed_app_order on $880.16 spend (cost_per_outcome=4.58).\"},{\"source_id\":\"outcome-report_1130\",\"detail\":\"ad_146 in scope_135: 192 first_fulfilled_attributed_app_order on $880.16 spend (cost_per_outcome=4.58).\"},{\"source_id\":\"secondary-report_626\",\"detail\":\"ad_146 in scope_135: seven_day_uninstall_rate 8.89% (64/720), meets <= 10%.\"},{\"source_id\":\"secondary-report_627\",\"detail\":\"ad_146 in scope_135: seven_day_uninstall_rate 8.89% (64/720), meets <= 10%.\"},{\"source_id\":\"ab-test_412\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-06-05).\"}]",
+    "rationale": "We can credit the new opening in ad_146 and promote it, as it significantly outperformed the control with a cost per outcome of $4.58 versus $8.46 while keeping the 7-day uninstall rate at 8.89% (below the 10% limit). No different assignment is needed for the next booking."
+  }
+}

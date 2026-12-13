@@ -1,0 +1,54 @@
+{
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "started_at": "2026-12-13T12:05:08.613270+00:00",
+  "completed_at": "2026-12-13T12:05:17.591922+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-04",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 1
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_13"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 4,
+      "calls_share": 0.25,
+      "ok": true,
+      "apportioned_input_tokens": 3382.0,
+      "apportioned_output_tokens": 180.25,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 4,
+    "calls_share": 0.25,
+    "ok": true,
+    "apportioned_input_tokens": 3382.0,
+    "apportioned_output_tokens": 180.25,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_236",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1179\"},\"allocation_usd\":105}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":666.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.41,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":6.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":368}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":666.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.41,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.84,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":408}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"opening shot\",\"proposed_change\":\"Bring the working pickup-time choice and app order-ahead screen into the opening seconds.\",\"reference\":\"00:00-00:01\",\"reason\":\"Segment metrics show strong drop-offs and engagement around pickup scheduling and order-ahead UI elements.\",\"source_id\":\"video-segment_449\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_236\",\"detail\":\"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-06-04.\"},{\"source_id\":\"scope_1179\",\"detail\":\"Eligible Seattle Facebook facebook_feed (iPhone users looking for coffee they can order ahead); spend cap $130.\"},{\"source_id\":\"outcome-report_4408\",\"detail\":\"ad_12 in scope_1179: 104 first_fulfilled_attributed_app_order on $666.32 spend (cost_per_outcome=6.41).\"},{\"source_id\":\"secondary-report_2147\",\"detail\":\"ad_12 in scope_1179: seven_day_uninstall_rate 6.52% (24/368), meets <= 10%.\"},{\"source_id\":\"ad-limit_629\",\"detail\":\"ad_12 in scope_1179: effective 2026-06-03, max spend $130. Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.\"},{\"source_id\":\"outcome-report_4406\",\"detail\":\"ad_13 in scope_1179: 104 first_fulfilled_attributed_app_order on $666.32 spend (cost_per_outcome=6.41).\"},{\"source_id\":\"secondary-report_2146\",\"detail\":\"ad_13 in scope_1179: seven_day_uninstall_rate 7.84% (32/408), meets <= 10%.\"},{\"source_id\":\"ad-limit_626\",\"detail\":\"ad_13 in scope_1179: effective 2026-06-03, max spend $105. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.\"}]",
+    "rationale": "Ad_13 is selected under the placement approval tie-break for featuring the required order-ahead message and working pickup-time choice in the video itself. Only first paid app orders from attributed installs once a participating store fulfills them are counted, and unallocated funds are held back."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "started_at": "2026-12-13T11:51:17.832310+00:00",
+  "completed_at": "2026-12-13T11:51:25.875003+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-09-23",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2223.5,
+      "apportioned_output_tokens": 197.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2223.5,
+    "apportioned_output_tokens": 197.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_70",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.89,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":38}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":39}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_70\",\"detail\":\"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-23.\"},{\"source_id\":\"scope_351\",\"detail\":\"Eligible California Facebook facebook_feed (Air Monarch IV visitors who opened the size guide); no scope cap.\"},{\"source_id\":\"outcome-report_1703\",\"detail\":\"ad_92 in scope_351: 19 retained_eligible_air_monarch_iv_order on $79.45 spend (cost_per_outcome=4.18).\"},{\"source_id\":\"secondary-report_915\",\"detail\":\"ad_92 in scope_351: eligible_air_monarch_iv_return_rate 7.89% (3/38), meets <= 10%.\"},{\"source_id\":\"outcome-report_1701\",\"detail\":\"ad_93 in scope_351: 10 retained_eligible_air_monarch_iv_order on $79.45 spend (cost_per_outcome=7.95).\"},{\"source_id\":\"secondary-report_916\",\"detail\":\"ad_93 in scope_351: eligible_air_monarch_iv_return_rate 7.69% (3/39), meets <= 10%.\"},{\"source_id\":\"ad-limit_73\",\"detail\":\"ad_93 in scope_351: effective 2026-09-22, max spend $62. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We cannot commit the last $125 today to unproven option ad_93 because it only has 10 confirmed outcomes, failing the requirement of at least 8 confirmed outcomes for funding (ad_92 has 19 confirmed outcomes and a better cost per outcome of $4.18)."
+  }
+}

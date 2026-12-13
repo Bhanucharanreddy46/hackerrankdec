@@ -1,0 +1,55 @@
+{
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "started_at": "2026-12-13T11:56:20.373897+00:00",
+  "completed_at": "2026-12-13T11:56:26.664690+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-13",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_202",
+        "ad_203"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2249.7,
+      "apportioned_output_tokens": 201.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2249.7,
+    "apportioned_output_tokens": 201.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_627",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.2,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":305}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.16,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":294}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_203\",\"element\":\"opening-shot\",\"proposed_change\":\"Retain the winning automation workflow output presentation from ad_203 where the generated draft and its Highlights section are clearly visible.\",\"reference\":\"00:08.7–00:09.6\",\"reason\":\"Ad_203 achieved a superior cost per outcome ($6.55 vs $8.92) while maintaining a low verification failure rate of 8.16%.\",\"source_id\":\"video-segment_576\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_627\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Presentation of the release-notes workflow output\"],\"held_fixed\":[\"Eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination\"],\"finding\":\"arm_01 [ad_202] achieved $8.92 per outcome ($419.46 spend, 47 outcomes, 8.2% failure rate) while arm_02 [ad_203] achieved $6.55 per outcome ($419.46 spend, 64 outcomes, 8.16% failure rate).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Current winning ad_203 with standard prompt timing\",\"Arm B: Ad_203 variant with prompt execution accelerated by 1 second\"],\"varied\":[\"Prompt execution timing\"],\"held_fixed\":[\"Audience, placement, offer, destination, CTA, and release-notes workflow content\"],\"decision_rule\":\"Select the arm that achieves a lower cost per outcome while keeping workflow verification failure rate <= 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_627\",\"detail\":\"Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, secondary limit workflow_verification_failure_rate <= 12%, cutoff 2026-11-13.\"},{\"source_id\":\"scope_1377\",\"detail\":\"Eligible Northeast YouTube youtube_in_feed (New Copilot app users checking their first workflow result); spend cap $130.\"},{\"source_id\":\"outcome-report_5240\",\"detail\":\"ad_202 in scope_1377: 47 first_verified_assigned_workflow_after_install on $419.46 spend (cost_per_outcome=8.92).\"},{\"source_id\":\"secondary-report_2380\",\"detail\":\"ad_202 in scope_1377: workflow_verification_failure_rate 8.2% (25/305), meets <= 12%.\"},{\"source_id\":\"ad-limit_837\",\"detail\":\"ad_202 in scope_1377: effective 2026-11-12, max spend $130. Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5241\",\"detail\":\"ad_203 in scope_1377: 64 first_verified_assigned_workflow_after_install on $419.46 spend (cost_per_outcome=6.55).\"},{\"source_id\":\"secondary-report_2381\",\"detail\":\"ad_203 in scope_1377: workflow_verification_failure_rate 8.16% (24/294), meets <= 12%.\"},{\"source_id\":\"ad-limit_838\",\"detail\":\"ad_203 in scope_1377: effective 2026-11-12, max spend $130. Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_627\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-11-12).\"}]",
+    "rationale": "Ad 203 outperformed Ad 202 with $6.55 per outcome versus $8.92, while both passed the secondary limit of <= 12% failure rate. We propose a follow-up test on prompt execution timing while holding the winning creative format fixed."
+  }
+}

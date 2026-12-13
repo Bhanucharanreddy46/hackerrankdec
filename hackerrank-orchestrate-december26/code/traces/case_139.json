@@ -1,0 +1,48 @@
+{
+  "case_id": "case_139",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "started_at": "2026-12-13T11:51:33.533419+00:00",
+  "completed_at": "2026-12-13T11:51:43.102579+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-24",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 80,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2329.6,
+      "apportioned_output_tokens": 309.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2329.6,
+    "apportioned_output_tokens": 309.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_139",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_386\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": "80",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_386\"},\"spend_usd\":72.82,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":2,\"denominator\":28}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_386\"},\"spend_usd\":72.82,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":2,\"denominator\":27}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_139\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, cutoff 2026-03-24.\"},{\"source_id\":\"scope_386\",\"detail\":\"Eligible California Instagram instagram_feed (Fold8 shoppers who opened the Smart Switch guide); spend cap $160.\"},{\"source_id\":\"outcome-report_1832\",\"detail\":\"ad_41 in scope_386: outcome pending (settles 2026-03-28).\"},{\"source_id\":\"secondary-report_970\",\"detail\":\"ad_41 in scope_386: eligible_fold8_return_rate 7.14% (2/28), meets <= 10%.\"},{\"source_id\":\"outcome-report_1831\",\"detail\":\"ad_42 in scope_386: 11 retained_eligible_fold8_switcher_order on $72.82 spend (cost_per_outcome=6.62).\"},{\"source_id\":\"secondary-report_971\",\"detail\":\"ad_42 in scope_386: eligible_fold8_return_rate 7.41% (2/27), meets <= 10%.\"},{\"source_id\":\"ad-limit_85\",\"detail\":\"ad_42 in scope_386: effective 2026-03-23, max spend $80. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "Yes, the team can commit the last $80 of unallocated budget today to ad_42 because it has achieved 11 confirmed outcomes (exceeding the required threshold of 9) with a confirmed cost per outcome of $6.62 and a passing eligible return rate of 7.41%."
+  }
+}

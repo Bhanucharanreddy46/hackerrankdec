@@ -1,0 +1,55 @@
+{
+  "case_id": "case_456",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "started_at": "2026-12-13T11:55:09.200358+00:00",
+  "completed_at": "2026-12-13T11:55:25.253518+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-26",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_194",
+        "ad_195"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2738.5,
+      "apportioned_output_tokens": 530.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2738.5,
+    "apportioned_output_tokens": 530.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_456",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1303\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1303\"},\"spend_usd\":775.44,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.46,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":536}},{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1303\"},\"spend_usd\":775.44,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.34,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":6.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":427}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_195\",\"element\":\"video segment playback\",\"proposed_change\":\"Retain and emphasize the early demonstration segment clearly showing the Quick Share UI label.\",\"reference\":\"media/samsung/fold8-quick-share-2640137879781161.mp4 at 00:01.7–00:03.7\",\"reason\":\"Product support requires viewers to explicitly see a Fold8 screen labeled Quick Share.\",\"source_id\":\"video-segment_529\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_456\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Presentation edit between ad_194 and ad_195.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 [ad_194]: $11.24/outcome ($775.44 spend, 69 outcomes), 7.46% eligible_fold8_return_rate (40/536, passes <= 10%); arm_02 [ad_195]: $8.34/outcome ($775.44 spend, 93 outcomes), 6.56% eligible_fold8_return_rate (28/427, passes <= 10%).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: ad_195 standard Quick Share demonstration edit\",\"Arm B: ad_195 edit with shortened intro and expanded Quick Share UI highlight\"],\"varied\":[\"Intro duration and UI highlight length\"],\"held_fixed\":[\"Audio track, CTA, placement, audience, and offer.\"],\"decision_rule\":\"Select the edit that yields lower cost per retained order while keeping return rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_456\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, cutoff 2026-03-26.\"},{\"source_id\":\"scope_1303\",\"detail\":\"Eligible California Facebook facebook_feed (Phone switchers comparing the Fold8 with their current model); spend cap $160.\"},{\"source_id\":\"outcome-report_5225\",\"detail\":\"ad_194 in scope_1303: 69 retained_eligible_fold8_switcher_order on $775.44 spend (cost_per_outcome=11.24).\"},{\"source_id\":\"secondary-report_2294\",\"detail\":\"ad_194 in scope_1303: eligible_fold8_return_rate 7.46% (40/536), meets <= 10%.\"},{\"source_id\":\"ad-limit_790\",\"detail\":\"ad_194 in scope_1303: effective 2026-03-25, max spend $160. Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5224\",\"detail\":\"ad_195 in scope_1303: 93 retained_eligible_fold8_switcher_order on $775.44 spend (cost_per_outcome=8.34).\"},{\"source_id\":\"secondary-report_2293\",\"detail\":\"ad_195 in scope_1303: eligible_fold8_return_rate 6.56% (28/427), meets <= 10%.\"},{\"source_id\":\"ad-limit_789\",\"detail\":\"ad_195 in scope_1303: effective 2026-03-25, max spend $160. Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_456\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-03-25).\"},{\"source_id\":\"video-segment_529\",\"detail\":\"Segment window 00:01.7–00:03.7 generated high engagement with 78 CTA clicks.\"}]",
+    "rationale": "Arm 02 (ad_195) proved significantly more efficient at $8.34 per outcome versus $11.24 for Arm 01, while maintaining a safe return rate of 6.56% (below the 10% cap). The team can fully utilize the observed lift from ad_195. The USD 160 budget is entirely allocated to ad_195 with zero unallocated funds remaining."
+  }
+}

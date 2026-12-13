@@ -1,0 +1,55 @@
+{
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "started_at": "2026-12-13T11:51:25.876955+00:00",
+  "completed_at": "2026-12-13T11:51:36.009351+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-18",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_117",
+        "ad_122"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2255.4,
+      "apportioned_output_tokens": 242.7,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2255.4,
+    "apportioned_output_tokens": 242.7,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_106",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1118\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1118\"},\"spend_usd\":1003.99,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":29,\"denominator\":348}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1118\"},\"spend_usd\":1003.99,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.02,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":18,\"denominator\":252}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate call clarity claims or reviewer mention such as Mrwhosetheboss Tested into the Soundgear Clips copy.\",\"reference\":\"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.\",\"reason\":\"Peer ad inspiration from Anker soundcore demonstrates strong engagement around reviewer testing and call clarity for open-ear clip-on earbuds.\",\"source_id\":\"ad_122\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_106\",\"detail\":\"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, secondary limit eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-18.\"},{\"source_id\":\"scope_1118\",\"detail\":\"Eligible California Facebook facebook_feed (Earbud shoppers looking at how Soundgear Clips fit); spend cap $150.\"},{\"source_id\":\"outcome-report_4225\",\"detail\":\"ad_117 in scope_1118: 195 retained_eligible_soundgear_clips_order on $1003.99 spend (cost_per_outcome=5.15).\"},{\"source_id\":\"secondary-report_2074\",\"detail\":\"ad_117 in scope_1118: eligible_soundgear_clips_return_rate 8.33% (29/348), meets <= 10%.\"},{\"source_id\":\"outcome-report_4227\",\"detail\":\"ad_118 in scope_1118: 143 retained_eligible_soundgear_clips_order on $1003.99 spend (cost_per_outcome=7.02).\"},{\"source_id\":\"secondary-report_2075\",\"detail\":\"ad_118 in scope_1118: eligible_soundgear_clips_return_rate 7.14% (18/252), meets <= 10%.\"},{\"source_id\":\"delivery_2014\",\"detail\":\"Reference extract used for confirming retained Soundgear Clips order performance.\"}]",
+    "rationale": "Client spend makes sense for retained Soundgear Clips orders on ad_117, which achieved 195 qualifying outcomes at $5.15 per outcome and an 8.33% return rate (meeting the <= 10% limit). Anker soundcore's peer creative suggests targeting call clarity and reviewer testing. We can use delivery_2014 as the baseline extract for engagement targets."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "case_327",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "started_at": "2026-12-13T11:53:52.480551+00:00",
+  "completed_at": "2026-12-13T11:53:58.168362+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-17",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 60,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2266.1,
+      "apportioned_output_tokens": 106.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2266.1,
+    "apportioned_output_tokens": 106.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_327",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.08,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":113}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":8.22,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":6,\"denominator\":73}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_327\",\"detail\":\"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, secondary limit first_order_delivery_failure_rate <= 10%, cutoff 2026-11-17.\"},{\"source_id\":\"scope_492\",\"detail\":\"Eligible Hyderabad Facebook facebook_feed (New app shoppers who saved an eligible clothing item); spend cap $120.\"},{\"source_id\":\"outcome-report_2206\",\"detail\":\"ad_85 in scope_492: outcome pending (settles 2026-11-21).\"},{\"source_id\":\"secondary-report_1133\",\"detail\":\"ad_85 in scope_492: first_order_delivery_failure_rate 7.08% (8/113), meets <= 10%.\"},{\"source_id\":\"outcome-report_2205\",\"detail\":\"ad_86 in scope_492: 13 first_paid_delivered_eligible_app_order on $82.23 spend (cost_per_outcome=6.33).\"},{\"source_id\":\"secondary-report_1134\",\"detail\":\"ad_86 in scope_492: first_order_delivery_failure_rate 8.22% (6/73), meets <= 10%.\"},{\"source_id\":\"ad-limit_104\",\"detail\":\"ad_86 in scope_492: effective 2026-11-16, max spend $60. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We cannot commit the remaining $120 today because ad_85 has a pending primary status and has not reached the required 11 confirmed outcomes. Ad_86 has reached 13 confirmed outcomes and is capped at its USD 60 allocation, leaving $60 unallocated which must be held back due to eligibility rules."
+  }
+}

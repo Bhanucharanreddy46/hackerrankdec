@@ -1,0 +1,55 @@
+{
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "started_at": "2026-12-13T11:51:51.694646+00:00",
+  "completed_at": "2026-12-13T11:52:02.059135+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-04",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_170",
+        "ad_81"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2677.6,
+      "apportioned_output_tokens": 285.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2677.6,
+    "apportioned_output_tokens": 285.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_200",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.99,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":678}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_200\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Amazon control caption vs. Arm B added opening line.\"],\"held_fixed\":[\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm_01 (ad_81) achieved $10.13 per outcome with 78 outcomes and 8.85% substitution rate. Arm_02 (ad_170) achieved $5.99 per outcome with 132 outcomes, but its secondary substitution rate is currently pending settlement on 2026-07-09.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_200\",\"detail\":\"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, secondary limit substitution_rate <= 10%, cutoff 2026-07-04.\"},{\"source_id\":\"scope_200\",\"detail\":\"Eligible Atlanta Instagram instagram_feed (New Amazon Grocery customers checking ZIP-code delivery); spend cap $160.\"},{\"source_id\":\"outcome-report_1326\",\"detail\":\"ad_170 in scope_200: 132 fulfilled_eligible_first_grocery_order on $790.32 spend (cost_per_outcome=5.99).\"},{\"source_id\":\"secondary-report_728\",\"detail\":\"ad_170 in scope_200: substitution_rate pending (settles 2026-07-09).\"},{\"source_id\":\"outcome-report_1324\",\"detail\":\"ad_81 in scope_200: 78 fulfilled_eligible_first_grocery_order on $790.32 spend (cost_per_outcome=10.13).\"},{\"source_id\":\"secondary-report_727\",\"detail\":\"ad_81 in scope_200: substitution_rate 8.85% (60/678), meets <= 10%.\"},{\"source_id\":\"ab-test_200\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-07-02).\"}]",
+    "rationale": "The team cannot fully apply the proposed creative edit in Atlanta today because the secondary substitution rate for ad_170 is pending until 2026-07-09. Although ad_170 shows a promising primary cost of $5.99 per outcome, final rollout approval must wait until the secondary window settles and confirms compliance with the <= 10% limit."
+  }
+}

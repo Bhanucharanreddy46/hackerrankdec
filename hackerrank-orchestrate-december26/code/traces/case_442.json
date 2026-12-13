@@ -1,0 +1,54 @@
+{
+  "case_id": "case_442",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "started_at": "2026-12-13T11:54:21.500221+00:00",
+  "completed_at": "2026-12-13T11:55:06.801445+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-02",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 1
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_13"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2433.9,
+      "apportioned_output_tokens": 255.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2433.9,
+    "apportioned_output_tokens": 255.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_442",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"allocation_usd\":58}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":30,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":12.07,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":7,\"denominator\":58}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":50}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"spend_usd\":105,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":48}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_442\",\"detail\":\"Budget $120, objective max_confirmed_outcomes on first_fulfilled_attributed_app_order, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-06-02.\"},{\"source_id\":\"scope_293\",\"detail\":\"Eligible Seattle Facebook facebook_feed (new eligible iPhone customers); spend cap $80.\"},{\"source_id\":\"scope_294\",\"detail\":\"Eligible Boston Facebook facebook_feed (new eligible iPhone customers); spend cap $64.\"},{\"source_id\":\"outcome-report_1521\",\"detail\":\"ad_12 in scope_293: 30 first_fulfilled_attributed_app_order on $105 spend (max_confirmed_outcomes=30).\"},{\"source_id\":\"secondary-report_830\",\"detail\":\"ad_12 in scope_293: seven_day_uninstall_rate 12.07% (7/58), misses <= 10%.\"},{\"source_id\":\"outcome-report_1517\",\"detail\":\"ad_13 in scope_293: 23 first_fulfilled_attributed_app_order on $105 spend (max_confirmed_outcomes=23).\"},{\"source_id\":\"secondary-report_828\",\"detail\":\"ad_13 in scope_293: seven_day_uninstall_rate 8% (4/50), meets <= 10%.\"},{\"source_id\":\"ad-limit_19\",\"detail\":\"ad_13 in scope_293: effective 2026-06-01, max spend $62. Signed placement clearance for the current rollout.\"},{\"source_id\":\"outcome-report_1519\",\"detail\":\"ad_12 in scope_294: 18 first_fulfilled_attributed_app_order on $105 spend (max_confirmed_outcomes=18).\"},{\"source_id\":\"secondary-report_829\",\"detail\":\"ad_12 in scope_294: seven_day_uninstall_rate 8.33% (4/48), meets <= 10%.\"}]",
+    "rationale": "Evaluating the booking options for Starbucks with $120 available: Seattle video (ad_13) costs $60 for 12 orders with 3 uninstalls (5% uninstall rate). Boston text (ad_12) costs $60 for 8 orders with 1 uninstall (5% uninstall rate). The two-market bundle costs $42 for Seattle ad_13 (10 orders, 1 uninstall from 12 installs) and $58 for Boston ad_12 (7 orders, 1 uninstall from 18 installs), totaling $100 for 17 orders with 2 uninstalls out of 30 installs (6.67% uninstall rate, meeting the 10% secondary limit). We book the two-market bundle as it maximizes expected first fulfilled app orders within our $120 budget."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "started_at": "2026-12-13T11:51:32.790462+00:00",
+  "completed_at": "2026-12-13T11:51:42.506511+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-25",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_102",
+        "ad_176"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2556.2,
+      "apportioned_output_tokens": 369.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2556.2,
+    "apportioned_output_tokens": 369.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_123",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.77,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":6.6,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":424}},{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.74,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":7.5,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":480}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_123\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and changed CTA from no label to 'Learn More'.\"],\"held_fixed\":[\"Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"],\"finding\":\"Arm 1 [ad_102] achieved $7.77 per outcome ($606.06 spend, 78 outcomes, 6.6% cancellation rate); Arm 2 [ad_176] achieved $3.74 per outcome ($606.06 spend, 162 outcomes, 7.5% cancellation rate).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_123\",\"detail\":\"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, secondary limit paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25.\"},{\"source_id\":\"scope_217\",\"detail\":\"Eligible Los Angeles Instagram instagram_feed (Customers near participating shops browsing tiramisu tea); spend cap $135.\"},{\"source_id\":\"outcome-report_1376\",\"detail\":\"ad_102 in scope_217: 78 fulfilled_paid_featured_tiramisu_drink_order on $606.06 spend (cost_per_outcome=7.77).\"},{\"source_id\":\"secondary-report_755\",\"detail\":\"ad_102 in scope_217: paid_pickup_cancellation_rate 6.6% (28/424), meets <= 8%.\"},{\"source_id\":\"outcome-report_1378\",\"detail\":\"ad_176 in scope_217: 162 fulfilled_paid_featured_tiramisu_drink_order on $606.06 spend (cost_per_outcome=3.74).\"},{\"source_id\":\"secondary-report_756\",\"detail\":\"ad_176 in scope_217: paid_pickup_cancellation_rate 7.5% (36/480), meets <= 8%.\"},{\"source_id\":\"ab-test_123\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-07-21).\"},{\"source_id\":\"ad_176\",\"detail\":\"Successful creative variant featuring the added opening copy and 'Learn More' CTA.\"}]",
+    "rationale": "We can claim a significant improvement in fulfilled paid featured-drink orders resulting from the creative edit in ad_176, which lowered cost per outcome from $7.77 to $3.74 while keeping the paid pickup cancellation rate within the 8% limit (7.5%). This winning edit can be repeated across regional Instagram feed placements where similar audience profiles browse tiramisu teas."
+  }
+}

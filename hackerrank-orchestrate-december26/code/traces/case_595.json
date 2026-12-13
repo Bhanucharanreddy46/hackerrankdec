@@ -1,0 +1,55 @@
+{
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "started_at": "2026-12-13T12:05:20.686091+00:00",
+  "completed_at": "2026-12-13T12:05:43.070521+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-21",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_71",
+        "ad_72"
+      ]
+    },
+    {
+      "tool": "gemini_decision_synthesis_fallback",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 1,
+      "calls_share": 1.0,
+      "ok": true,
+      "apportioned_input_tokens": 3483.0,
+      "apportioned_output_tokens": 192.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 1,
+    "calls_share": 1.0,
+    "ok": true,
+    "apportioned_input_tokens": 3483.0,
+    "apportioned_output_tokens": 192.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_595",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1355\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1355\"},\"spend_usd\":249.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":156}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1356\"},\"spend_usd\":249.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":150}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_595\",\"detail\":\"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, cutoff 2026-05-21.\"},{\"source_id\":\"scope_1355\",\"detail\":\"Eligible Nashik Facebook facebook_feed (Nearby shoppers looking at the parlour flavours); spend cap $150.\"},{\"source_id\":\"scope_1356\",\"detail\":\"Eligible Parbhani Facebook facebook_feed (Nearby shoppers looking at the parlour flavours); spend cap $150.\"},{\"source_id\":\"outcome-report_4912\",\"detail\":\"ad_71 in scope_1355: 48 verified_eligible_in_store_purchase on $249.36 spend (cost_per_outcome=5.2).\"},{\"source_id\":\"secondary-report_2353\",\"detail\":\"ad_71 in scope_1355: invalid_campaign_code_rate 7.69% (12/156), meets <= 10%.\"},{\"source_id\":\"outcome-report_4914\",\"detail\":\"ad_72 in scope_1356: 48 verified_eligible_in_store_purchase on $249.36 spend (cost_per_outcome=5.2).\"},{\"source_id\":\"secondary-report_2354\",\"detail\":\"ad_72 in scope_1356: invalid_campaign_code_rate 8% (12/150), meets <= 10%.\"},{\"source_id\":\"ad_71\",\"detail\":\"Ad 71 matches the placement requirement by explicitly referencing Panchvati, Nashik parlour wording and storefront creative.\"}]",
+    "rationale": "Under the placement review, ad_71 should be funded because its copy and storefront creative specifically reference the required Panchvati, Nashik parlour wording, whereas ad_72 references Parbhani. We should keep the Panchvati, Nashik parlour name and storefront creative visible. Showing the correct parlour name first reinforces local relevance and reduces location errors."
+  }
+}

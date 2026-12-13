@@ -1,0 +1,54 @@
+{
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "started_at": "2026-12-13T11:52:29.018631+00:00",
+  "completed_at": "2026-12-13T11:53:11.556145+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-22",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_25"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2594.1,
+      "apportioned_output_tokens": 285.4,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2594.1,
+    "apportioned_output_tokens": 285.4,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_231",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_438\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_438\"},\"spend_usd\":251.19,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.99,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":9,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":18,\"denominator\":200}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_438\"},\"spend_usd\":251.19,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":200}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_231\",\"detail\":\"Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-02-22.\"},{\"source_id\":\"scope_438\",\"detail\":\"Eligible United States LinkedIn linkedin_feed (API owners who visited the governance guide page); no scope cap.\"},{\"source_id\":\"outcome-report_2010\",\"detail\":\"ad_24 in scope_438: 63 unique_confirmed_intended_guide_download on $251.19 spend (cost_per_outcome=3.99).\"},{\"source_id\":\"secondary-report_1049\",\"detail\":\"ad_24 in scope_438: failed_guide_delivery_rate 9% (18/200), misses <= 8%.\"},{\"source_id\":\"outcome-report_2012\",\"detail\":\"ad_25 in scope_438: 48 unique_confirmed_intended_guide_download on $251.19 spend (cost_per_outcome=5.23).\"},{\"source_id\":\"secondary-report_1050\",\"detail\":\"ad_25 in scope_438: failed_guide_delivery_rate 6% (12/200), meets <= 8%.\"},{\"source_id\":\"ad_25\",\"detail\":\"Confirmed cost per outcome of $5.23 and 6% failed guide delivery rate.\"}]",
+    "rationale": "Ad_25 earns the next $140 allocation because it successfully meets the secondary limit with a failed guide delivery rate of 6% (passing the <= 8% cap), whereas ad_24 fails the limit at 9%. Therefore, ad_25 is the compliant choice for optimizing unique intended PDF downloads."
+  }
+}

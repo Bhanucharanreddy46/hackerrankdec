@@ -1,0 +1,55 @@
+{
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "started_at": "2026-12-13T12:05:08.610339+00:00",
+  "completed_at": "2026-12-13T12:05:14.058433+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-16",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_97",
+        "ad_98"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 4,
+      "calls_share": 0.25,
+      "ok": true,
+      "apportioned_input_tokens": 2797.5,
+      "apportioned_output_tokens": 158.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 4,
+    "calls_share": 0.25,
+    "ok": true,
+    "apportioned_input_tokens": 2797.5,
+    "apportioned_output_tokens": 158.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_157",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1141\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1141\"},\"spend_usd\":513.18,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":324}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1141\"},\"spend_usd\":513.18,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.02,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":342}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_157\",\"detail\":\"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-10-16.\"},{\"source_id\":\"scope_1141\",\"detail\":\"Eligible Colorado Instagram instagram_feed (First-time PUMA app shoppers comparing items in the drop); spend cap $130.\"},{\"source_id\":\"outcome-report_4295\",\"detail\":\"ad_97 in scope_1141: 114 fulfilled_first_app_order_from_new_install on $513.18 spend (cost_per_outcome=4.5).\"},{\"source_id\":\"secondary-report_2101\",\"detail\":\"ad_97 in scope_1141: seven_day_uninstall_rate 7.41% (24/324), meets <= 10%.\"},{\"source_id\":\"outcome-report_4297\",\"detail\":\"ad_98 in scope_1141: 114 fulfilled_first_app_order_from_new_install on $513.18 spend (cost_per_outcome=4.5).\"},{\"source_id\":\"secondary-report_2102\",\"detail\":\"ad_98 in scope_1141: seven_day_uninstall_rate 7.02% (24/342), meets <= 10%.\"}]",
+    "rationale": "Ad 98 is selected because its copy and visual inspection explicitly use the required first app order browsing wording and visual. Fund Ad 98 up to its USD 130 cap, leaving USD 0 unallocated. Qualifying outcomes are based on the first paid app order following an ad-attributed new install once fulfilled."
+  }
+}

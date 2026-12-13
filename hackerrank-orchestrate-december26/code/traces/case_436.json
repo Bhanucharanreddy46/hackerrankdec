@@ -1,0 +1,48 @@
+{
+  "case_id": "case_436",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "started_at": "2026-12-13T11:54:21.500221+00:00",
+  "completed_at": "2026-12-13T11:55:06.798364+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-17",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 73,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2433.9,
+      "apportioned_output_tokens": 255.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2433.9,
+    "apportioned_output_tokens": 255.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_436",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_920\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_919\"},\"spend_usd\":1344.72,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":41,\"denominator\":738}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_920\"},\"spend_usd\":1344.72,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":6.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":52,\"denominator\":819}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_436\",\"detail\":\"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, cutoff 2026-12-17.\"},{\"source_id\":\"scope_919\",\"detail\":\"Eligible Greater London YouTube youtube_in_feed (Grocery shoppers who opened the retailer finder for a festive pack); spend cap $15.\"},{\"source_id\":\"scope_920\",\"detail\":\"Eligible West Midlands YouTube youtube_in_feed (Grocery shoppers who opened the retailer finder for a festive pack); no scope cap.\"},{\"source_id\":\"outcome-report_3615\",\"detail\":\"ad_67 in scope_919: 234 fulfilled_featured_multipack_order on $1344.72 spend (cost_per_outcome=5.75).\"},{\"source_id\":\"secondary-report_1789\",\"detail\":\"ad_67 in scope_919: stock_related_cancellation_rate 5.56% (41/738), meets <= 8%.\"},{\"source_id\":\"ad-limit_341\",\"detail\":\"ad_67 in scope_919: effective 2026-12-16, max spend $0. Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3617\",\"detail\":\"ad_68 in scope_920: 156 fulfilled_featured_multipack_order on $1344.72 spend (cost_per_outcome=8.62).\"},{\"source_id\":\"secondary-report_1790\",\"detail\":\"ad_68 in scope_920: stock_related_cancellation_rate 6.35% (52/819), meets <= 8%.\"},{\"source_id\":\"ad-limit_343\",\"detail\":\"ad_68 in scope_920: effective 2026-12-16, max spend $72. Approved local backup capacity.\"}]",
+    "rationale": "For ad_67 in Greater London, the effective limit sets max spend to $0.0 due to local availability constraints. Therefore, the additional spend of USD 73 can only be used for ad_68 in the West Midlands, which has an approved backup capacity of $72 and meets the stock-related cancellation rate limit."
+  }
+}

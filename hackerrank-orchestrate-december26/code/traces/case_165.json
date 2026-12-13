@@ -1,0 +1,55 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "started_at": "2026-12-13T11:51:42.508255+00:00",
+  "completed_at": "2026-12-13T11:53:26.593144+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-06",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_135",
+        "ad_136"
+      ]
+    },
+    {
+      "tool": "gemini_decision_synthesis_fallback",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 1,
+      "calls_share": 1.0,
+      "ok": true,
+      "apportioned_input_tokens": 2932.0,
+      "apportioned_output_tokens": 542.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 1,
+    "calls_share": 1.0,
+    "ok": true,
+    "apportioned_input_tokens": 2932.0,
+    "apportioned_output_tokens": 542.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_165",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"allocation_usd\":53}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"spend_usd\":438.06,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.56,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":46,\"denominator\":506}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"spend_usd\":438.06,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":10.47,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":27,\"denominator\":258}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"opening-shot/copy\",\"proposed_change\":\"Show a passing test result before the demo preview in the opening sequence.\",\"reference\":\"A man in a green sweater sits at a table and talks (00:00-00:02)\",\"reason\":\"Addresses the draft creative question to test whether displaying a passing test result upfront improves first review conversion rates.\",\"source_id\":\"ad_135\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Current ad_135 video flow without upfront test results\",\"Arm B: Modified ad_135 showing a passing test result before the demo preview\"],\"varied\":[\"Opening video sequence and on-screen preview order\"],\"held_fixed\":[\"Target audience\",\"Platform\",\"Channel\",\"CTA\"],\"decision_rule\":\"Select the variant yielding the lower cost per first submitted review of a passing agent change while meeting the secondary failure rate limit of <= 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_165\",\"detail\":\"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06.\"},{\"source_id\":\"scope_1388\",\"detail\":\"Eligible Northeast LinkedIn linkedin_feed (Developers setting up the assigned Cursor starter repo); spend cap $125.\"},{\"source_id\":\"scope_1389\",\"detail\":\"Eligible West Coast LinkedIn linkedin_feed (Developers setting up the assigned Cursor starter repo); spend cap $125.\"},{\"source_id\":\"outcome-report_5006\",\"detail\":\"ad_135 in scope_1388: 96 first_submitted_review_of_passing_agent_change on $438.06 spend (cost_per_outcome=4.56).\"},{\"source_id\":\"secondary-report_2396\",\"detail\":\"ad_135 in scope_1388: first_exercise_test_failure_rate 9.09% (46/506), meets <= 12%.\"},{\"source_id\":\"ad-limit_502\",\"detail\":\"ad_135 in scope_1388: effective 2026-10-05, max spend $72. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5008\",\"detail\":\"ad_136 in scope_1389: 60 first_submitted_review_of_passing_agent_change on $438.06 spend (cost_per_outcome=7.3).\"},{\"source_id\":\"secondary-report_2397\",\"detail\":\"ad_136 in scope_1389: first_exercise_test_failure_rate 10.47% (27/258), meets <= 12%.\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"ad_136 in scope_1389: effective 2026-10-05, max spend $53. Current signed spend clearance for this placement.\"}]",
+    "rationale": "The client has $125 left, which is fully allocated across ad_135 ($72) and ad_136 ($53) under the current shared cap, leaving $0 unallocated. Consequently, $0 can go into unallocated funds for next week's budget. To test the second variant (showing a passing test result before the demo preview), set up an A/B test comparing the existing creative against the modified variant once the draft is approved."
+  }
+}

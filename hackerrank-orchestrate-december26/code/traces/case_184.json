@@ -1,0 +1,55 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "started_at": "2026-12-13T11:51:44.028034+00:00",
+  "completed_at": "2026-12-13T11:53:14.710225+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-25",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_169",
+        "ad_75"
+      ]
+    },
+    {
+      "tool": "gemini_decision_synthesis_fallback",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 1,
+      "calls_share": 1.0,
+      "ok": true,
+      "apportioned_input_tokens": 3727.0,
+      "apportioned_output_tokens": 652.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 1,
+    "calls_share": 1.0,
+    "ok": true,
+    "apportioned_input_tokens": 3727.0,
+    "apportioned_output_tokens": 652.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_184",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.71,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":17.36,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":105,\"denominator\":605}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":16.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":80,\"denominator\":480}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_169\",\"element\":\"ad copy and CTA\",\"proposed_change\":\"Prepend the line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and change the CTA button from 'Learn More' to 'See Details'.\",\"reference\":\"Ask a participating dealer to book a Kangoo E-Tech electric test drive. Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\"reason\":\"A/B test ab-test_184 proved this exact creative edit reduced cost per outcome from $10.20 to $4.71 while keeping the dealer no-show rate within the 18% limit.\",\"source_id\":\"ad_169\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_184\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to the existing ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.') and changed CTA from 'Learn More' to 'See Details'.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"],\"finding\":\"Arm 1 (ad_75) achieved $10.20 per outcome with a 16.67% dealer no-show rate. Arm 2 (ad_169) achieved $4.71 per outcome with a 17.36% dealer no-show rate, successfully passing the <= 18% limit and driving superior efficiency.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_184\",\"detail\":\"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, secondary limit dealer_no_show_rate <= 18%, cutoff 2026-04-25.\"},{\"source_id\":\"scope_196\",\"detail\":\"Eligible Greater London Instagram instagram_feed (Small fleet buyers planning a van replacement); spend cap $155.\"},{\"source_id\":\"outcome-report_1314\",\"detail\":\"ad_169 in scope_196: 156 attended_eligible_kangoo_e_tech_test_drive on $734.34 spend (cost_per_outcome=4.71).\"},{\"source_id\":\"secondary-report_722\",\"detail\":\"ad_169 in scope_196: dealer_no_show_rate 17.36% (105/605), meets <= 18%.\"},{\"source_id\":\"outcome-report_1312\",\"detail\":\"ad_75 in scope_196: 72 attended_eligible_kangoo_e_tech_test_drive on $734.34 spend (cost_per_outcome=10.2).\"},{\"source_id\":\"secondary-report_721\",\"detail\":\"ad_75 in scope_196: dealer_no_show_rate 16.67% (80/480), meets <= 18%.\"},{\"source_id\":\"ab-test_184\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2025-07-28).\"}]",
+    "rationale": "We can claim that adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and updating the CTA from 'Learn More' to 'See Details' successfully lowered the cost per attended eligible Kangoo E-Tech test drive from $10.20 down to $4.71. This creative edit can be repeated across eligible small fleet buyer audiences in Greater London where the variant (ad_169) is active under scope_196. Note that ad_76 in the West Midlands cannot be claimed under the Greater London allocation and remains ineligible due to regional scope rules. Exactly one attended test drive in the featured trim per eligible business is counted toward the 156 qualifying outcomes."
+  }
+}

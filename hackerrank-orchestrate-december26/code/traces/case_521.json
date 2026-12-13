@@ -1,0 +1,54 @@
+{
+  "case_id": "case_521",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "started_at": "2026-12-13T11:55:26.301480+00:00",
+  "completed_at": "2026-12-13T11:55:33.773699+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-26",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_75"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2162.5,
+      "apportioned_output_tokens": 183.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2162.5,
+    "apportioned_output_tokens": 183.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_521",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_598\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_598\"},\"spend_usd\":484.15,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":18,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":90,\"denominator\":500}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_598\"},\"spend_usd\":484.15,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.7,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":16,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":68,\"denominator\":425}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_521\",\"detail\":\"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, secondary limit dealer_no_show_rate <= 18%, cutoff 2026-04-26.\"},{\"source_id\":\"scope_598\",\"detail\":\"Eligible Greater London Google Ads google_display (Small fleet buyers who opened a participating dealer page); spend cap $155.\"},{\"source_id\":\"outcome-report_2562\",\"detail\":\"ad_75 in scope_598: 110 attended_eligible_kangoo_e_tech_test_drive on $484.15 spend (cost_per_outcome=4.4).\"},{\"source_id\":\"secondary-report_1293\",\"detail\":\"ad_75 in scope_598: dealer_no_show_rate 18% (90/500), meets <= 18%.\"},{\"source_id\":\"outcome-report_2564\",\"detail\":\"ad_76 in scope_598: 85 attended_eligible_kangoo_e_tech_test_drive on $484.15 spend (cost_per_outcome=5.7).\"},{\"source_id\":\"secondary-report_1294\",\"detail\":\"ad_76 in scope_598: dealer_no_show_rate 16% (68/425), meets <= 18%.\"}]",
+    "rationale": "Ad_75 earns the next $155 allocation for optimized attended Kangoo E-Tech test drives in Greater London with a cost per outcome of $4.40. Both candidates meet the dealer no-show rate limit of <= 18%, but ad_75 maintains superior primary efficiency within the active scope."
+  }
+}

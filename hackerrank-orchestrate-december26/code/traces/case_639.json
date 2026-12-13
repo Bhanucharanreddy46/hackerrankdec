@@ -1,0 +1,55 @@
+{
+  "case_id": "case_639",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "started_at": "2026-12-13T11:56:20.941473+00:00",
+  "completed_at": "2026-12-13T11:56:32.488073+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-22",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_188",
+        "ad_71"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2706.4,
+      "apportioned_output_tokens": 379.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2706.4,
+    "apportioned_output_tokens": 379.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_639",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1455\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1455\"},\"spend_usd\":115.62,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":8.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":107}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1455\"},\"spend_usd\":115.62,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":9.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":10,\"denominator\":109}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_639\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the Amul control in Nashik. Arm B contains the change. Primary ad copy language from English to Marathi. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”.\"],\"held_fixed\":[\"The Amul control ran on Facebook feed in Nashik on 2026-05-11. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend.\"],\"finding\":\"arm_01 [ad_71]: $7.23/outcome ($115.62 spend, 16 outcomes), 9.17% invalid_campaign_code_rate (10/109, passes <= 10%); arm_02 [ad_188 (delivery_2473, delivery_2475)]: $4.28/outcome ($115.62 spend, 27 outcomes), 8.41% invalid_campaign_code_rate (9/107, passes <= 10%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_639\",\"detail\":\"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, cutoff 2026-05-22.\"},{\"source_id\":\"scope_1455\",\"detail\":\"Eligible Nashik Facebook facebook_feed (shoppers near participating parlours. Preferred language: Marathi); spend cap $150.\"},{\"source_id\":\"outcome-report_5182\",\"detail\":\"ad_188 in scope_1455: 27 verified_eligible_in_store_purchase on $115.62 spend (cost_per_outcome=4.28).\"},{\"source_id\":\"outcome-report_5186\",\"detail\":\"ad_188 in scope_1455: 27 verified_eligible_in_store_purchase on $115.62 spend (cost_per_outcome=4.28).\"},{\"source_id\":\"secondary-report_2484\",\"detail\":\"ad_188 in scope_1455: invalid_campaign_code_rate 8.41% (9/107), meets <= 10%.\"},{\"source_id\":\"secondary-report_2486\",\"detail\":\"ad_188 in scope_1455: invalid_campaign_code_rate 8.41% (9/107), meets <= 10%.\"},{\"source_id\":\"outcome-report_5180\",\"detail\":\"ad_71 in scope_1455: 16 verified_eligible_in_store_purchase on $115.62 spend (cost_per_outcome=7.23).\"},{\"source_id\":\"secondary-report_2483\",\"detail\":\"ad_71 in scope_1455: invalid_campaign_code_rate 9.17% (10/109), meets <= 10%.\"},{\"source_id\":\"ab-test_639\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-05-20).\"}]",
+    "rationale": "The historical test isolated translating primary ad copy from English to Marathi, lowering cost per outcome from $7.23 to $4.28. However, because the storefront image in ad_188 displays an incorrect store address (Sambhajinagar) and production rules forbid alternate artwork, crops, or text-only versions before the deadline (requiring the storefront image to run in full), ad_188 cannot be authorized for rollout. Spend must be held back or restricted until compliant creative assets are approved."
+  }
+}

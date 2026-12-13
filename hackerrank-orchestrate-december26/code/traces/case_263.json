@@ -1,0 +1,48 @@
+{
+  "case_id": "case_263",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "started_at": "2026-12-13T11:53:25.693836+00:00",
+  "completed_at": "2026-12-13T11:53:36.234143+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-07",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 68,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2121.2,
+      "apportioned_output_tokens": 205.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2121.2,
+    "apportioned_output_tokens": 205.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_263",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_459\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_459\"},\"spend_usd\":265.16,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":10.32,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":26,\"denominator\":252}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_459\"},\"spend_usd\":314.84,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.16,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":10.11,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":356}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"ad_copy and publishing checklist preview\",\"proposed_change\":\"Update ad_58 creative copy to more clearly highlight the publishing checklist and calendar preview steps.\",\"reference\":\"dashboard_display_count of 0 and primary outcome status pending\",\"reason\":\"The current cohort for ad_58 has a settled qualifying outcome count of zero, meeting the condition to recommend a follow-up creative test.\",\"source_id\":\"ad_58\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_263\",\"detail\":\"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12%, cutoff 2026-04-07.\"},{\"source_id\":\"scope_459\",\"detail\":\"Eligible US Eastern Fanout publishing_checklist (Small teams with a launch post saved in their workspace); no scope cap.\"},{\"source_id\":\"outcome-report_2090\",\"detail\":\"ad_58 in scope_459: outcome pending (settles 2026-04-11).\"},{\"source_id\":\"secondary-report_1082\",\"detail\":\"ad_58 in scope_459: two_channel_publication_failure_rate 10.32% (26/252), meets <= 12%.\"},{\"source_id\":\"outcome-report_2089\",\"detail\":\"ad_61 in scope_459: 44 first_confirmed_two_channel_cross_post on $314.84 spend (cost_per_outcome=7.16).\"},{\"source_id\":\"secondary-report_1083\",\"detail\":\"ad_61 in scope_459: two_channel_publication_failure_rate 10.11% (36/356), meets <= 12%.\"},{\"source_id\":\"ad-limit_99\",\"detail\":\"ad_61 in scope_459: effective 2026-04-06, max spend $67. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We can commit the remaining $68 unallocated budget to the proven ad_61 in US Eastern, which has delivered confirmed outcomes at $7.16 per cross-post. Because ad_58 has a settled primary outcome count of zero, we should recommend a follow-up creative test for ad_58 while letting its pending test run until the 2026-04-11 settlement date."
+  }
+}

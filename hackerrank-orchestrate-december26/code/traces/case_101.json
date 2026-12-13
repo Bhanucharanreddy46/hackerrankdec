@@ -1,0 +1,55 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "started_at": "2026-12-13T12:05:08.605091+00:00",
+  "completed_at": "2026-12-13T12:05:11.031432+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-24",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_101",
+        "ad_102"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 4,
+      "calls_share": 0.25,
+      "ok": true,
+      "apportioned_input_tokens": 2776.5,
+      "apportioned_output_tokens": 186.25,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 4,
+    "calls_share": 0.25,
+    "ok": true,
+    "apportioned_input_tokens": 2776.5,
+    "apportioned_output_tokens": 186.25,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_101",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1113\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1113\"},\"spend_usd\":709.17,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":406}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1113\"},\"spend_usd\":709.17,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":357}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_101\",\"detail\":\"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, secondary limit paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24.\"},{\"source_id\":\"scope_1113\",\"detail\":\"Eligible Los Angeles Facebook facebook_feed (Local tea shoppers checking what they can order for pickup); spend cap $135.\"},{\"source_id\":\"outcome-report_4215\",\"detail\":\"ad_101 in scope_1113: 161 fulfilled_paid_featured_tiramisu_drink_order on $709.17 spend (cost_per_outcome=4.4).\"},{\"source_id\":\"secondary-report_2069\",\"detail\":\"ad_101 in scope_1113: paid_pickup_cancellation_rate 5.17% (21/406), meets <= 8%.\"},{\"source_id\":\"ad-limit_653\",\"detail\":\"ad_101 in scope_1113: effective 2026-07-23, max spend $135. Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.\"},{\"source_id\":\"outcome-report_4213\",\"detail\":\"ad_102 in scope_1113: 161 fulfilled_paid_featured_tiramisu_drink_order on $709.17 spend (cost_per_outcome=4.4).\"},{\"source_id\":\"secondary-report_2068\",\"detail\":\"ad_102 in scope_1113: paid_pickup_cancellation_rate 5.88% (21/357), meets <= 8%.\"},{\"source_id\":\"ad-limit_650\",\"detail\":\"ad_102 in scope_1113: effective 2026-07-23, max spend $135. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.\"},{\"source_id\":\"ad_102\",\"detail\":\"Satisfies the Da Hong Pao with Cap requirement and single served cocoa-topped cup.\"}]",
+    "rationale": "Ad ad_102 is funded today because participating shops can safely show the Da Hong Pao with Cap only, utilizing a single served cocoa-topped cup per the placement limit. The silky cap and cocoa dusting visual element must carry over to any refresh."
+  }
+}

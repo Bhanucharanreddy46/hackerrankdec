@@ -1,0 +1,55 @@
+{
+  "case_id": "case_153",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "started_at": "2026-12-13T11:51:42.508255+00:00",
+  "completed_at": "2026-12-13T11:51:54.039062+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-01-13",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 43,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_54",
+        "ad_55"
+      ]
+    },
+    {
+      "tool": "gemini_decision_synthesis_fallback",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 1,
+      "calls_share": 1.0,
+      "ok": true,
+      "apportioned_input_tokens": 3016.0,
+      "apportioned_output_tokens": 517.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 1,
+    "calls_share": 1.0,
+    "ok": true,
+    "apportioned_input_tokens": 3016.0,
+    "apportioned_output_tokens": 517.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_153",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_309\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_310\"},\"allocation_usd\":73}]",
+    "unallocated_budget_usd": "43",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_309\"},\"spend_usd\":102,\"qualifying_outcomes\":25,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":17.31,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":9,\"denominator\":52}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_309\"},\"spend_usd\":102,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":23.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":false,\"numerator\":14,\"denominator\":60}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_310\"},\"spend_usd\":102,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":18,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":9,\"denominator\":50}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: ad_54 (Control - AI cost ownership messaging)\",\"Arm B: ad_55 (Test - Concrete cost-ownership examples and provider tracing)\"],\"varied\":[\"ad copy and visual creative detailing concrete cost-ownership examples\"],\"held_fixed\":[\"region\",\"audience\",\"platform\",\"channel\",\"language\",\"os\"],\"decision_rule\":\"Switch budget to the arm that achieves a lower cost per attended qualified demo while maintaining a qualified demo no-show rate of 20% or lower.\",\"estimated_cost_usd\":60,\"available_for_test_usd\":43,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_153\",\"detail\":\"Budget $196, objective cost_per_outcome on attended_qualified_token_spend_demo, secondary limit qualified_demo_no_show_rate <= 20%, cutoff 2026-01-13.\"},{\"source_id\":\"scope_309\",\"detail\":\"Eligible Northeast Facebook facebook_feed (qualified finance and operations teams); spend cap $98.\"},{\"source_id\":\"scope_310\",\"detail\":\"Eligible West Coast Facebook facebook_feed (qualified finance and operations teams); spend cap $73.\"},{\"source_id\":\"outcome-report_1565\",\"detail\":\"ad_54 in scope_309: 25 attended_qualified_token_spend_demo on $102 spend (cost_per_outcome=4.08).\"},{\"source_id\":\"secondary-report_852\",\"detail\":\"ad_54 in scope_309: qualified_demo_no_show_rate 17.31% (9/52), meets <= 20%.\"},{\"source_id\":\"ad-limit_43\",\"detail\":\"ad_54 in scope_309: effective 2026-01-12, max spend $80. Signed placement clearance for the current rollout.\"},{\"source_id\":\"outcome-report_1569\",\"detail\":\"ad_55 in scope_309: 32 attended_qualified_token_spend_demo on $102 spend (cost_per_outcome=3.19).\"},{\"source_id\":\"secondary-report_854\",\"detail\":\"ad_55 in scope_309: qualified_demo_no_show_rate 23.33% (14/60), misses <= 20%.\"},{\"source_id\":\"outcome-report_1567\",\"detail\":\"ad_55 in scope_310: 20 attended_qualified_token_spend_demo on $102 spend (cost_per_outcome=5.1).\"},{\"source_id\":\"secondary-report_853\",\"detail\":\"ad_55 in scope_310: qualified_demo_no_show_rate 18% (9/50), meets <= 20%.\"}]",
+    "rationale": "Approved rollout placements in Northeast (ad_54 at $80) and West Coast (ad_55 at $73) utilize $153 of the $196 total budget, leaving exactly $43 in unallocated funds. A useful comparison requires $24 per arm plus a $12 setup fee, totaling $60, which exceeds the available $43 unallocated budget ($43 <= $60 is false), so the test does not fit the budget. The Northeast test slot can therefore not be funded using the remaining balance. Regarding deadlines, the test can settle in time for the 2026-01-17 decision deadline given the 5-day secondary window, but it fails the budget constraint."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "started_at": "2026-12-13T11:55:13.950933+00:00",
+  "completed_at": "2026-12-13T11:55:20.125406+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-20",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_11"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2104.1,
+      "apportioned_output_tokens": 134.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2104.1,
+    "apportioned_output_tokens": 134.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_466",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_562\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_562\"},\"spend_usd\":809.28,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":198,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":7,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":false,\"numerator\":49,\"denominator\":700}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_562\"},\"spend_usd\":809.28,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":153,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":4,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":30,\"denominator\":750}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_466\",\"detail\":\"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20.\"},{\"source_id\":\"scope_562\",\"detail\":\"Eligible Twin Cities Google Ads google_display (Gift shoppers checking stock for same-day Apple pickup); no scope cap.\"},{\"source_id\":\"outcome-report_2443\",\"detail\":\"ad_09 in scope_562: 198 net_fulfilled_featured_apple_unit on $809.28 spend (max_confirmed_outcomes=198).\"},{\"source_id\":\"secondary-report_1238\",\"detail\":\"ad_09 in scope_562: late_gift_fulfillment_rate 7% (49/700), misses <= 6%.\"},{\"source_id\":\"outcome-report_2445\",\"detail\":\"ad_11 in scope_562: 153 net_fulfilled_featured_apple_unit on $809.28 spend (max_confirmed_outcomes=153).\"},{\"source_id\":\"secondary-report_1239\",\"detail\":\"ad_11 in scope_562: late_gift_fulfillment_rate 4% (30/750), meets <= 6%.\"}]",
+    "rationale": "Ad_11 earns the next $125 spend, achieving 153 qualifying outcomes with a 4% late gift fulfillment rate that satisfies the <=6% limit. Ad_09 fails the secondary limit with a 7% late gift fulfillment rate. Therefore, ad_11 is the correct selection for the Twin Cities iOS display placement."
+  }
+}

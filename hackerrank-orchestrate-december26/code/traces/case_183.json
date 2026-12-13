@@ -1,0 +1,48 @@
+{
+  "case_id": "case_183",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "started_at": "2026-12-13T11:51:44.028034+00:00",
+  "completed_at": "2026-12-13T11:53:07.634448+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-19",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 6,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_decision_synthesis_fallback",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 1,
+      "calls_share": 1.0,
+      "ok": true,
+      "apportioned_input_tokens": 3316.0,
+      "apportioned_output_tokens": 171.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 1,
+    "calls_share": 1.0,
+    "ok": true,
+    "apportioned_input_tokens": 3316.0,
+    "apportioned_output_tokens": 171.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_183",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_749\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_749\"},\"spend_usd\":606.42,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":2825.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":3.57,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":336}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_749\"},\"spend_usd\":606.42,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1577.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":306}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_750\"},\"spend_usd\":606.42,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1421.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":6.02,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":60,\"denominator\":996}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_750\"},\"spend_usd\":606.42,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3449.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":396}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_183\",\"detail\":\"Budget $125, objective net_value on retained_eligible_playset_order, secondary limit late_gift_delivery_rate <= 8%, cutoff 2026-12-19.\"},{\"source_id\":\"scope_749\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Gift buyers who saved a Calico Critters playset); spend cap $125.\"},{\"source_id\":\"scope_750\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Gift buyers who saved a Calico Critters playset); spend cap $0.\"},{\"source_id\":\"outcome-report_3074\",\"detail\":\"ad_50 in scope_749: 132 retained_eligible_playset_order on $606.42 spend (net_value=2825.58).\"},{\"source_id\":\"secondary-report_1530\",\"detail\":\"ad_50 in scope_749: late_gift_delivery_rate 3.57% (12/336), meets <= 8%.\"},{\"source_id\":\"outcome-report_3076\",\"detail\":\"ad_51 in scope_749: 84 retained_eligible_playset_order on $606.42 spend (net_value=1577.58).\"},{\"source_id\":\"secondary-report_1531\",\"detail\":\"ad_51 in scope_749: late_gift_delivery_rate 5.88% (18/306), meets <= 8%.\"},{\"source_id\":\"outcome-report_3078\",\"detail\":\"ad_50 in scope_750: 78 retained_eligible_playset_order on $606.42 spend (net_value=1421.58).\"},{\"source_id\":\"secondary-report_1532\",\"detail\":\"ad_50 in scope_750: late_gift_delivery_rate 6.02% (60/996), meets <= 8%.\"},{\"source_id\":\"outcome-report_3080\",\"detail\":\"ad_51 in scope_750: 156 retained_eligible_playset_order on $606.42 spend (net_value=3449.58).\"},{\"source_id\":\"secondary-report_1533\",\"detail\":\"ad_51 in scope_750: late_gift_delivery_rate 4.55% (18/396), meets <= 8%.\"}]",
+    "rationale": "The next spend should be backed by ad_50 in scope_749 (Northeast, iOS), which generated 132 qualifying outcomes and $2,825.58 in net contribution while maintaining a late gift delivery rate of 3.57% (well below the 8% limit). The breakdown that matters is by ad variant, region, and operating system (scope), as performance varies significantly between iOS and web devices in the Northeast. Paid, fulfilled orders for eligible playsets that customers keep through the return window total 132 for this winning segment."
+  }
+}

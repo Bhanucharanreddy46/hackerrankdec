@@ -1,0 +1,54 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "started_at": "2026-12-13T11:54:10.233042+00:00",
+  "completed_at": "2026-12-13T11:54:21.499167+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-04",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 73,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_114"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2285.8,
+      "apportioned_output_tokens": 353.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2285.8,
+    "apportioned_output_tokens": 353.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_406",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":352.45,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":34,\"denominator\":459}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":418.5,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.48,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":321}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"entire creative package\",\"proposed_change\":\"Revise ad_113 creative messaging to improve engagement since primary outcomes are pending and count is zero.\",\"reference\":\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\",\"reason\":\"The current cohort for ad_113 has a settled count of zero primary outcomes.\",\"source_id\":\"ad_113\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_406\",\"detail\":\"Budget $145, objective cost_per_outcome on verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04.\"},{\"source_id\":\"scope_534\",\"detail\":\"Eligible Northeast LinkedIn linkedin_feed (New builders who opened the starter project); spend cap $145.\"},{\"source_id\":\"outcome-report_2350\",\"detail\":\"ad_113 in scope_534: outcome pending (settles 2026-02-08).\"},{\"source_id\":\"secondary-report_1196\",\"detail\":\"ad_113 in scope_534: post_publish_verification_failure_rate 7.41% (34/459), meets <= 10%.\"},{\"source_id\":\"outcome-report_2349\",\"detail\":\"ad_114 in scope_534: 50 verified_first_published_working_project on $418.5 spend (cost_per_outcome=8.37).\"},{\"source_id\":\"secondary-report_1197\",\"detail\":\"ad_114 in scope_534: post_publish_verification_failure_rate 7.48% (24/321), meets <= 10%.\"},{\"source_id\":\"ad-limit_108\",\"detail\":\"ad_114 in scope_534: effective 2026-02-03, max spend $72. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We can commit USD 72 to ad_114 today, while the remaining USD 73 unallocated budget is held back. Because ad_113 has a settled qualifying outcome count of zero, a follow-up creative test is recommended for ad_113 to address its disappointing launch."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "case_380",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "started_at": "2026-12-13T11:54:03.468349+00:00",
+  "completed_at": "2026-12-13T11:54:13.530945+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-11",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_21"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2930.1,
+      "apportioned_output_tokens": 280.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2930.1,
+    "apportioned_output_tokens": 280.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_380",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_521\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_521\"},\"spend_usd\":538.79,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"unit\":\"percent\",\"value\":88.33,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":85,\"meets_limit\":true,\"numerator\":106,\"denominator\":120}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_521\"},\"spend_usd\":538.79,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.41,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"unit\":\"percent\",\"value\":81.67,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":85,\"meets_limit\":false,\"numerator\":98,\"denominator\":120}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_380\",\"detail\":\"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit approved_poster_share_of_qr_entries >= 85%, cutoff 2026-12-11.\"},{\"source_id\":\"scope_521\",\"detail\":\"Eligible Greater London YouTube youtube_in_feed (Adults near a participating poster who viewed the claim instructions); spend cap $135.\"},{\"source_id\":\"outcome-report_2306\",\"detail\":\"ad_21 in scope_521: 56 confirmed_eligible_gift_claim on $538.79 spend (cost_per_outcome=9.62).\"},{\"source_id\":\"secondary-report_2513\",\"detail\":\"ad_21 in scope_521: approved_poster_share_of_qr_entries 88.33% (106/120), meets >= 85%.\"},{\"source_id\":\"outcome-report_2305\",\"detail\":\"ad_23 in scope_521: 84 confirmed_eligible_gift_claim on $538.79 spend (cost_per_outcome=6.41).\"},{\"source_id\":\"secondary-report_2514\",\"detail\":\"ad_23 in scope_521: approved_poster_share_of_qr_entries 81.67% (98/120), misses >= 85%.\"},{\"source_id\":\"ad_21\",\"detail\":\"Confirmed passing secondary rate of 88.33% approved poster share of QR entries.\"}]",
+    "rationale": "Ad_21 is the lowest-cost eligible ad cut meeting the 85% secondary limit threshold with an 88.33% approved poster share and a $9.62 cost per outcome. Ad_23 fails the secondary limit (81.67%). Therefore, the $135 allocation for ad_21 goes live today."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "case_512",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "started_at": "2026-12-13T11:55:25.257692+00:00",
+  "completed_at": "2026-12-13T11:55:31.152455+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-17",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 28,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_11"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2416.9,
+      "apportioned_output_tokens": 196.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2416.9,
+    "apportioned_output_tokens": 196.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_512",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_980\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_981\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_980\"},\"spend_usd\":1310.68,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":154,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":2.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":18,\"denominator\":747}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_980\"},\"spend_usd\":1310.68,\"qualifying_outcomes\":238,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":238,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.7,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":32,\"denominator\":864}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_981\"},\"spend_usd\":1392.58,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":112,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":28,\"denominator\":812}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_512\",\"detail\":\"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17.\"},{\"source_id\":\"scope_980\",\"detail\":\"Eligible Twin Cities Instagram instagram_stories (Holiday shoppers browsing Apple gifts at Target); spend cap $62.\"},{\"source_id\":\"scope_981\",\"detail\":\"Eligible Chicago Instagram instagram_stories (Holiday shoppers browsing Apple gifts at Target); spend cap $35.\"},{\"source_id\":\"outcome-report_3800\",\"detail\":\"ad_09 in scope_980: 154 net_fulfilled_featured_apple_unit on $1310.68 spend (max_confirmed_outcomes=154).\"},{\"source_id\":\"secondary-report_1878\",\"detail\":\"ad_09 in scope_980: late_gift_fulfillment_rate 2.41% (18/747), meets <= 6%.\"},{\"source_id\":\"ad-limit_398\",\"detail\":\"ad_09 in scope_980: effective 2026-12-16, max spend $62. Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3802\",\"detail\":\"ad_11 in scope_980: 238 net_fulfilled_featured_apple_unit on $1310.68 spend (max_confirmed_outcomes=238).\"},{\"source_id\":\"secondary-report_1879\",\"detail\":\"ad_11 in scope_980: late_gift_fulfillment_rate 3.7% (32/864), meets <= 6%.\"},{\"source_id\":\"ad-limit_399\",\"detail\":\"ad_11 in scope_980: effective 2026-12-16, max spend $62. Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3804\",\"detail\":\"ad_11 in scope_981: 112 net_fulfilled_featured_apple_unit on $1392.58 spend (max_confirmed_outcomes=112).\"},{\"source_id\":\"secondary-report_1880\",\"detail\":\"ad_11 in scope_981: late_gift_fulfillment_rate 3.45% (28/812), meets <= 6%.\"}]",
+    "rationale": "We should fund ad_11 in the Twin Cities (scope_980) with $62 and in Chicago (scope_981) with $35, matching their approved scope caps. Ad_11 significantly outperforms ad_09 by generating 238 confirmed net fulfilled units in the Twin Cities compared to ad_09's 154 units, while maintaining a safe late gift fulfillment rate of 3.70% (well below the 6% limit). The $28 unallocated budget remains held back."
+  }
+}

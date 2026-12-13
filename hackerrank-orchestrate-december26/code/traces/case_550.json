@@ -1,0 +1,55 @@
+{
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "started_at": "2026-12-13T11:55:33.775080+00:00",
+  "completed_at": "2026-12-13T11:56:12.178903+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-19",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_09",
+        "ad_145"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2081.0,
+      "apportioned_output_tokens": 214.7,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2081.0,
+    "apportioned_output_tokens": 214.7,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_550",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_131\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_131\"},\"spend_usd\":864.64,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":91,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":5.49,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":35,\"denominator\":637}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_131\"},\"spend_usd\":864.64,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":154,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":5.36,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":42,\"denominator\":784}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_550\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the Target control in Twin Cities. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin Cities on 2026-12-07.\"],\"finding\":\"arm_01 [ad_09]: $9.5/outcome ($864.64 spend, 91 outcomes), 5.49% late_gift_fulfillment_rate (35/637, passes <= 6%); arm_02 [ad_145]: $5.61/outcome ($864.64 spend, 154 outcomes), 5.36% late_gift_fulfillment_rate (42/784, passes <= 6%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_550\",\"detail\":\"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, cutoff 2026-12-19.\"},{\"source_id\":\"scope_131\",\"detail\":\"Eligible Twin Cities Facebook facebook_feed (Holiday shoppers browsing Apple gifts at Target); spend cap $125.\"},{\"source_id\":\"outcome-report_1114\",\"detail\":\"ad_09 in scope_131: 91 net_fulfilled_featured_apple_unit on $864.64 spend (max_confirmed_outcomes=91).\"},{\"source_id\":\"secondary-report_618\",\"detail\":\"ad_09 in scope_131: late_gift_fulfillment_rate 5.49% (35/637), meets <= 6%.\"},{\"source_id\":\"outcome-report_1116\",\"detail\":\"ad_145 in scope_131: 154 net_fulfilled_featured_apple_unit on $864.64 spend (max_confirmed_outcomes=154).\"},{\"source_id\":\"secondary-report_619\",\"detail\":\"ad_145 in scope_131: late_gift_fulfillment_rate 5.36% (42/784), meets <= 6%.\"},{\"source_id\":\"ab-test_550\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-12-16).\"}]",
+    "rationale": "The team cannot apply or scale the proposed creative edit further in Twin Cities because the unallocated budget is exactly $0, and all available spend capacity for the active scope has been fully utilized. Both variants successfully met the late fulfillment rate limit, with ad_145 delivering 154 net fulfilled units at a superior cost of $5.61 per outcome compared to ad_09."
+  }
+}

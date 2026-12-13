@@ -1,0 +1,55 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "started_at": "2026-12-13T11:54:10.233042+00:00",
+  "completed_at": "2026-12-13T11:54:21.496162+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-07",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_208",
+        "ad_209"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2285.8,
+      "apportioned_output_tokens": 353.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2285.8,
+    "apportioned_output_tokens": 353.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_397",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1277\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1277\"},\"spend_usd\":791.44,\"qualifying_outcomes\":101,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":6.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":368}},{\"ad_variant_id\":\"ad_209\",\"scope\":{\"scope_id\":\"scope_1277\"},\"spend_usd\":791.44,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":432}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_208\",\"element\":\"opening second\",\"proposed_change\":\"Ensure a legible Salted Caramel Creme wrapper is featured prominently in the opening second.\",\"reference\":\"00:00-00:01\",\"reason\":\"The flavor-first retailer placement requires an unambiguous Salted Caramel Creme wrapper in the opening second rather than an uncertain lifestyle shot.\",\"source_id\":\"ad_208\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_397\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 [ad_208]: $7.84/outcome ($791.44 spend, 101 outcomes), 6.52% featured_bar_substitution_rate (24/368, passes <= 10%); arm_02 [ad_209]: $10.55/outcome ($791.44 spend, 75 outcomes), 7.41% featured_bar_substitution_rate (32/432, passes <= 10%).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Rollout-ready ad_208 with standard opening\",\"Arm B: Rollout-ready ad_208 with enhanced wrapper callout in opening second\"],\"varied\":[\"Opening second wrapper prominence\"],\"held_fixed\":[\"Audience, placement, offer, destination, CTA, and body copy\"],\"decision_rule\":\"Select arm with lower cost per retained order maintaining substitution rate <= 10%\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_397\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, cutoff 2026-05-07.\"},{\"source_id\":\"scope_1277\",\"detail\":\"Eligible Northeast YouTube youtube_in_feed (Adults checking which featured Creme Bars are in stock nearby); spend cap $160.\"},{\"source_id\":\"outcome-report_5252\",\"detail\":\"ad_208 in scope_1277: 101 retained_order_with_featured_creme_bar on $791.44 spend (cost_per_outcome=7.84).\"},{\"source_id\":\"secondary-report_2260\",\"detail\":\"ad_208 in scope_1277: featured_bar_substitution_rate 6.52% (24/368), meets <= 10%.\"},{\"source_id\":\"ad-limit_873\",\"detail\":\"ad_208 in scope_1277: effective 2026-05-06, max spend $160. Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5253\",\"detail\":\"ad_209 in scope_1277: 75 retained_order_with_featured_creme_bar on $791.44 spend (cost_per_outcome=10.55).\"},{\"source_id\":\"secondary-report_2261\",\"detail\":\"ad_209 in scope_1277: featured_bar_substitution_rate 7.41% (32/432), meets <= 10%.\"},{\"source_id\":\"ad-limit_874\",\"detail\":\"ad_209 in scope_1277: effective 2026-05-06, max spend $160. Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_397\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-05-06).\"}]",
+    "rationale": "Ad_208 can go live today with its verified USD 160 allocation because it achieved a superior cost per outcome of $7.84 compared to ad_209's $10.55 while keeping substitution well under the 10% limit. The finished A/B result supports scaling ad_208. The team should test a wrapper-focused variant next while keeping all other elements fixed."
+  }
+}

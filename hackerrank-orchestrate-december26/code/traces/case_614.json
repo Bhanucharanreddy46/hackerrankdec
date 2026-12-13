@@ -1,0 +1,55 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "started_at": "2026-12-13T12:05:24.617916+00:00",
+  "completed_at": "2026-12-13T12:05:34.852523+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-11",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_21",
+        "ad_23"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 3,
+      "calls_share": 0.3333333333333333,
+      "ok": true,
+      "apportioned_input_tokens": 3400.33,
+      "apportioned_output_tokens": 336.67,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 3,
+    "calls_share": 0.3333333333333333,
+    "ok": true,
+    "apportioned_input_tokens": 3400.33,
+    "apportioned_output_tokens": 336.67,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_614",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"allocation_usd\":116}]",
+    "unallocated_budget_usd": "19",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.35,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":5,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":480}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.35,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":4.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":352}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"visual\",\"proposed_change\":\"Retain both the physical Postal Service sign and the presenter’s purple gift message board while removing any animated-only card elements.\",\"reference\":\"00:00-00:04\",\"reason\":\"Meets the live production sign-off requiring both the physical postal sign and the purple gift message board to remain visible.\",\"source_id\":\"ad_21\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_614\",\"detail\":\"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-11.\"},{\"source_id\":\"scope_1373\",\"detail\":\"Eligible Greater London Instagram instagram_reels (People looking for a participating Secret Santa poster); spend cap $135.\"},{\"source_id\":\"outcome-report_4962\",\"detail\":\"ad_21 in scope_1373: 144 confirmed_eligible_gift_claim on $770.24 spend (cost_per_outcome=5.35).\"},{\"source_id\":\"secondary-report_2374\",\"detail\":\"ad_21 in scope_1373: rejected_eligible_area_claim_rate 5% (24/480), meets <= 8%.\"},{\"source_id\":\"ad-limit_680\",\"detail\":\"ad_21 in scope_1373: effective 2026-12-10, max spend $116. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.\"},{\"source_id\":\"outcome-report_4964\",\"detail\":\"ad_23 in scope_1373: 144 confirmed_eligible_gift_claim on $770.24 spend (cost_per_outcome=5.35).\"},{\"source_id\":\"secondary-report_2375\",\"detail\":\"ad_23 in scope_1373: rejected_eligible_area_claim_rate 4.55% (16/352), meets <= 8%.\"},{\"source_id\":\"ad-limit_683\",\"detail\":\"ad_23 in scope_1373: effective 2026-12-10, max spend $135. Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.\"}]",
+    "rationale": "Ad ad_21 is approved and funded up to its max effective limit of USD 116.0 in Greater London. In a shorter version, you should keep both the physical Postal Service sign and the presenter's purple gift message board visible while omitting animated-only card elements. Confirmed gift claims count only those dispatched."
+  }
+}

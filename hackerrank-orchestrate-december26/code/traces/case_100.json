@@ -1,0 +1,55 @@
+{
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "started_at": "2026-12-13T11:51:25.375605+00:00",
+  "completed_at": "2026-12-13T11:51:33.532490+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-05",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_127",
+        "ad_128"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2297.9,
+      "apportioned_output_tokens": 261.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2297.9,
+    "apportioned_output_tokens": 261.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_100",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"allocation_usd\":95},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"spend_usd\":661.71,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.73,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.98,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":65,\"denominator\":815}},{\"ad_variant_id\":\"ad_129\",\"scope\":{\"scope_id\":\"scope_1383\"},\"spend_usd\":661.71,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":15.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":78,\"denominator\":507}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"spend_usd\":661.71,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.62,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":840}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: ad_127 multi-flavor subway creative\",\"Arm B: Isolated first-flavor shot variant\"],\"varied\":[\"Opening shot / product presentation\"],\"held_fixed\":[\"Audience, platform, placement, offer, and CTA\"],\"decision_rule\":\"Select variant if primary outcome cost improves without violating substitution limits\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_100\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, cutoff 2026-05-05.\"},{\"source_id\":\"scope_1383\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Shoppers browsing both featured Creme Bar flavors); spend cap $160.\"},{\"source_id\":\"scope_1384\",\"detail\":\"Eligible Midwest Facebook facebook_feed (Shoppers browsing both featured Creme Bar flavors); spend cap $160.\"},{\"source_id\":\"outcome-report_4992\",\"detail\":\"ad_127 in scope_1383: 140 retained_order_with_featured_creme_bar on $661.71 spend (cost_per_outcome=4.73).\"},{\"source_id\":\"secondary-report_2389\",\"detail\":\"ad_127 in scope_1383: featured_bar_substitution_rate 7.98% (65/815), meets <= 10%.\"},{\"source_id\":\"ad-limit_494\",\"detail\":\"ad_127 in scope_1383: effective 2026-05-04, max spend $95. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_4996\",\"detail\":\"ad_129 in scope_1383: 196 retained_order_with_featured_creme_bar on $661.71 spend (cost_per_outcome=3.38).\"},{\"source_id\":\"secondary-report_2391\",\"detail\":\"ad_129 in scope_1383: featured_bar_substitution_rate 15.38% (78/507), misses <= 10%.\"},{\"source_id\":\"outcome-report_4994\",\"detail\":\"ad_128 in scope_1384: 91 retained_order_with_featured_creme_bar on $661.71 spend (cost_per_outcome=7.27).\"},{\"source_id\":\"secondary-report_2390\",\"detail\":\"ad_128 in scope_1384: featured_bar_substitution_rate 7.62% (64/840), meets <= 10%.\"},{\"source_id\":\"ad-limit_495\",\"detail\":\"ad_128 in scope_1384: effective 2026-05-04, max spend $90. Current signed spend clearance for this placement.\"}]",
+    "rationale": "Split the $160 budget between Northeast ($95 allocated to ad_127) and Midwest ($65 allocated to ad_128) based on current signed spend clearances. The proposed creative comparison is awaiting approval and should not affect today's spend."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "case_395",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "started_at": "2026-12-13T11:54:08.392668+00:00",
+  "completed_at": "2026-12-13T11:54:18.914394+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-21",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_86"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2698.5,
+      "apportioned_output_tokens": 385.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2698.5,
+    "apportioned_output_tokens": 385.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_395",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.74,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":11,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":143,\"denominator\":1300}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":104,\"denominator\":1300}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_395\",\"detail\":\"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, secondary limit first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21.\"},{\"source_id\":\"scope_530\",\"detail\":\"Eligible Hyderabad Facebook facebook_feed (First-time Flipkart customers checking the offer against their postcode); spend cap $120.\"},{\"source_id\":\"outcome-report_2336\",\"detail\":\"ad_85 in scope_530: 221 first_paid_delivered_eligible_app_order on $826.54 spend (cost_per_outcome=3.74).\"},{\"source_id\":\"secondary-report_1190\",\"detail\":\"ad_85 in scope_530: first_order_delivery_failure_rate 11% (143/1300), misses <= 10%.\"},{\"source_id\":\"outcome-report_2338\",\"detail\":\"ad_86 in scope_530: 156 first_paid_delivered_eligible_app_order on $826.54 spend (cost_per_outcome=5.3).\"},{\"source_id\":\"secondary-report_1191\",\"detail\":\"ad_86 in scope_530: first_order_delivery_failure_rate 8% (104/1300), meets <= 10%.\"}]",
+    "rationale": "For campaign_19 in Hyderabad, ad_86 should receive the next $120 budget. While ad_85 achieved a lower primary cost ($3.74 vs $5.30), it failed the secondary limit with an 11% first-order delivery failure rate (exceeding the <= 10% cap). Ad_86 successfully meets all compliance requirements with an 8% delivery failure rate and confirmed outcomes."
+  }
+}

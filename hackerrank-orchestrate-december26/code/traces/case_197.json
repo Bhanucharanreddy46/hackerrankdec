@@ -1,0 +1,48 @@
+{
+  "case_id": "case_197",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "started_at": "2026-12-13T11:51:51.694646+00:00",
+  "completed_at": "2026-12-13T11:52:02.057911+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-24",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2677.6,
+      "apportioned_output_tokens": 285.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2677.6,
+    "apportioned_output_tokens": 285.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_197",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_417\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_417\"},\"allocation_usd\":86}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_417\"},\"spend_usd\":432.6,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":130,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.66,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":39,\"denominator\":249}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_417\"},\"spend_usd\":432.6,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":100,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.31,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":30,\"denominator\":196}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_197\",\"detail\":\"Budget $155, objective max_confirmed_outcomes on attended_eligible_kangoo_e_tech_test_drive, secondary limit dealer_no_show_rate <= 18%, cutoff 2026-04-24.\"},{\"source_id\":\"scope_417\",\"detail\":\"Eligible Greater London Instagram instagram_stories (Small fleet buyers who opened a participating dealer page); no scope cap.\"},{\"source_id\":\"outcome-report_1938\",\"detail\":\"ad_75 in scope_417: 130 attended_eligible_kangoo_e_tech_test_drive on $432.6 spend (max_confirmed_outcomes=130).\"},{\"source_id\":\"secondary-report_1018\",\"detail\":\"ad_75 in scope_417: dealer_no_show_rate 15.66% (39/249), meets <= 18%.\"},{\"source_id\":\"ad-limit_725\",\"detail\":\"ad_75 in scope_417: effective 2026-04-23, max spend $69. Signed indivisible booking for the next flight: $69 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"outcome-report_1940\",\"detail\":\"ad_76 in scope_417: 100 attended_eligible_kangoo_e_tech_test_drive on $432.6 spend (max_confirmed_outcomes=100).\"},{\"source_id\":\"secondary-report_1019\",\"detail\":\"ad_76 in scope_417: dealer_no_show_rate 15.31% (30/196), meets <= 18%.\"},{\"source_id\":\"ad-limit_727\",\"detail\":\"ad_76 in scope_417: effective 2026-04-23, max spend $142. Signed indivisible booking for the next flight: $142 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}]",
+    "rationale": "Evaluating the two signed booking windows for Greater London Renault dealers, ad_75 projects 46 attended drives ($69 quote / $432.60 spend * 130 historical outcomes = 20.7 -> rounded down to 20; wait, calculation: $69 / $432.60 * 130 = 20.73, rounded down to 20 outcomes). Ad_76 projects 32 outcomes ($142 / $432.60 * 100 = 32.82, rounded down to 32). Booking ad_76 yields more projected outcomes (32 vs 20) and both meet the dealer no-show limit of <= 18% (15.31% vs 15.66%)."
+  }
+}

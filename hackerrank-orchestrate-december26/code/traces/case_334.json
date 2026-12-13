@@ -1,0 +1,54 @@
+{
+  "case_id": "case_334",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "started_at": "2026-12-13T11:53:52.480551+00:00",
+  "completed_at": "2026-12-13T11:53:58.170892+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-10",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 33,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_23"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2266.1,
+      "apportioned_output_tokens": 106.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2266.1,
+    "apportioned_output_tokens": 106.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_334",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"allocation_usd\":67},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "33",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_850\"},\"spend_usd\":1119.43,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":4.08,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":26,\"denominator\":637}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"spend_usd\":1119.43,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":52,\"denominator\":988}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"spend_usd\":1189.5,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":18.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":6.12,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":39,\"denominator\":637}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_334\",\"detail\":\"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-10.\"},{\"source_id\":\"scope_850\",\"detail\":\"Eligible Greater London Instagram instagram_reels (Gift shoppers who opened the Secret Santa poster map); spend cap $67.\"},{\"source_id\":\"scope_851\",\"detail\":\"Eligible West Midlands Instagram instagram_reels (Gift shoppers who opened the Secret Santa poster map); spend cap $35.\"},{\"source_id\":\"outcome-report_3399\",\"detail\":\"ad_21 in scope_850: 104 confirmed_eligible_gift_claim on $1119.43 spend (cost_per_outcome=10.76).\"},{\"source_id\":\"secondary-report_1685\",\"detail\":\"ad_21 in scope_850: rejected_eligible_area_claim_rate 4.08% (26/637), meets <= 8%.\"},{\"source_id\":\"ad-limit_280\",\"detail\":\"ad_21 in scope_850: effective 2026-12-09, max spend $67. Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3401\",\"detail\":\"ad_23 in scope_850: 182 confirmed_eligible_gift_claim on $1119.43 spend (cost_per_outcome=6.15).\"},{\"source_id\":\"secondary-report_1686\",\"detail\":\"ad_23 in scope_850: rejected_eligible_area_claim_rate 5.26% (52/988), meets <= 8%.\"},{\"source_id\":\"ad-limit_281\",\"detail\":\"ad_23 in scope_850: effective 2026-12-09, max spend $67. Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3403\",\"detail\":\"ad_23 in scope_851: 65 confirmed_eligible_gift_claim on $1189.5 spend (cost_per_outcome=18.3).\"},{\"source_id\":\"secondary-report_1687\",\"detail\":\"ad_23 in scope_851: rejected_eligible_area_claim_rate 6.12% (39/637), meets <= 8%.\"}]",
+    "rationale": "We should fund ad_23 for confirmed free-gift claims using the available room in Greater London (USD 67) and West Midlands (USD 35), as supported by delivery-level results. The remaining $33 unallocated budget is held back."
+  }
+}

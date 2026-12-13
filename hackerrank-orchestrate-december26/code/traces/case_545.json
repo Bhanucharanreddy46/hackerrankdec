@@ -1,0 +1,48 @@
+{
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "started_at": "2026-12-13T11:55:31.153531+00:00",
+  "completed_at": "2026-12-13T11:56:09.323158+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-14",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 65,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2370.2,
+      "apportioned_output_tokens": 220.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2370.2,
+    "apportioned_output_tokens": 220.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_545",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":5,\"denominator\":69}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.95,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":7,\"denominator\":88}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_545\",\"detail\":\"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-10-14.\"},{\"source_id\":\"scope_608\",\"detail\":\"Eligible Colorado Google Ads google_display (Early-access subscribers with no PUMA app purchase); spend cap $130.\"},{\"source_id\":\"outcome-report_2601\",\"detail\":\"ad_97 in scope_608: outcome pending (settles 2026-10-19).\"},{\"source_id\":\"secondary-report_1309\",\"detail\":\"ad_97 in scope_608: seven_day_uninstall_rate 7.25% (5/69), meets <= 10%.\"},{\"source_id\":\"outcome-report_2600\",\"detail\":\"ad_98 in scope_608: 11 fulfilled_first_app_order_from_new_install on $118.68 spend (cost_per_outcome=10.79).\"},{\"source_id\":\"secondary-report_1310\",\"detail\":\"ad_98 in scope_608: seven_day_uninstall_rate 7.95% (7/88), meets <= 10%.\"},{\"source_id\":\"ad-limit_119\",\"detail\":\"ad_98 in scope_608: effective 2026-10-13, max spend $65. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We cannot commit the last $130 today to ad_97 because its primary metric status is pending until 2026-10-19 and it has zero confirmed qualifying outcomes, violating the requirement of at least 9 confirmed outcomes before funding an unproven option. However, we can fund ad_98 using the available unallocated budget of $65 to reach its scope cap, as ad_98 already has 11 confirmed outcomes."
+  }
+}

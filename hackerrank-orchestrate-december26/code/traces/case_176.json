@@ -1,0 +1,55 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "started_at": "2026-12-13T11:51:43.103329+00:00",
+  "completed_at": "2026-12-13T11:51:51.693928+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-28",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_41",
+        "ad_44"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2422.3,
+      "apportioned_output_tokens": 253.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2422.3,
+    "apportioned_output_tokens": 253.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_176",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1154\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1154\"},\"spend_usd\":1205.36,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":507}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1154\"},\"spend_usd\":1205.36,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":693}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"messaging and iconography\",\"proposed_change\":\"Incorporate bright glowing message indicators and direct chat app compatibility highlights inspired by Google Pixel.\",\"reason\":\"Peer ad inspiration from Google Pixel (ad_44) highlights inner-circle messaging engagement features that resonate well with switchers.\",\"source_id\":\"ad_44\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_176\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, cutoff 2026-03-28.\"},{\"source_id\":\"scope_1154\",\"detail\":\"Eligible California Facebook facebook_feed (Fold8 shoppers checking how to move photos and files); spend cap $160.\"},{\"source_id\":\"outcome-report_4331\",\"detail\":\"ad_41 in scope_1154: 195 retained_eligible_fold8_switcher_order on $1205.36 spend (cost_per_outcome=6.18).\"},{\"source_id\":\"secondary-report_2116\",\"detail\":\"ad_41 in scope_1154: eligible_fold8_return_rate 7.69% (39/507), meets <= 10%.\"},{\"source_id\":\"outcome-report_4333\",\"detail\":\"ad_42 in scope_1154: 143 retained_eligible_fold8_switcher_order on $1205.36 spend (cost_per_outcome=8.43).\"},{\"source_id\":\"secondary-report_2117\",\"detail\":\"ad_42 in scope_1154: eligible_fold8_return_rate 7.94% (55/693), meets <= 10%.\"}]",
+    "rationale": "We can use Google Pixel's notification styling as a benchmark for our next creative test, and client spend should continue backing ad_41 which generated 195 qualifying outcomes at $6.18 per outcome with a 7.69% return rate. The verified unallocated budget of USD 0 remains held back. All metrics meet secondary limits."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "started_at": "2026-12-13T11:56:14.377126+00:00",
+  "completed_at": "2026-12-13T11:56:25.555886+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-13",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_196",
+        "ad_197"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2606.7,
+      "apportioned_output_tokens": 294.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2606.7,
+    "apportioned_output_tokens": 294.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_612",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1371\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1371\"},\"spend_usd\":599.76,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":31.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":25,\"denominator\":340}},{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1371\"},\"spend_usd\":599.76,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":23.07,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":6.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":372}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_197\",\"element\":\"visual\",\"proposed_change\":\"Maintain clear legibility of the starting monthly price and four-line qualifier throughout the video playback.\",\"reference\":\"Timestamp 00:06-00:11 showing promotional text and pricing.\",\"reason\":\"Adheres strictly to the signed trafficking handoff and inventory approval conditions.\",\"source_id\":\"ad_197\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_612\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation and CTA between ad_196 and ad_197.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 [ad_197]: $23.07/outcome ($599.76 spend, 26 outcomes), 6.45% number_transfer_failure_rate; arm_02 [ad_196]: $31.57/outcome ($599.76 spend, 19 outcomes), 7.35% number_transfer_failure_rate.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Rollout-ready ad_197 with 'Shop Now' CTA\",\"Arm B: ad_197 variant with 'Learn More' CTA\"],\"varied\":[\"CTA label ('Shop Now' vs 'Learn More')\"],\"held_fixed\":[\"Currently approved cue, audience, placement, offer, destination, and starting price visual.\"],\"decision_rule\":\"Select the CTA variant that yields a lower cost per qualifying outcome while keeping transfer failure <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_612\",\"detail\":\"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, secondary limit number_transfer_failure_rate <= 10%, cutoff 2026-03-13.\"},{\"source_id\":\"scope_1371\",\"detail\":\"Eligible Dallas–Fort Worth Instagram instagram_feed (Households pricing a switch while keeping their four phones); spend cap $145.\"},{\"source_id\":\"outcome-report_5228\",\"detail\":\"ad_196 in scope_1371: 19 four_distinct_lines_active_and_ports_complete on $599.76 spend (cost_per_outcome=31.57).\"},{\"source_id\":\"secondary-report_2371\",\"detail\":\"ad_196 in scope_1371: number_transfer_failure_rate 7.35% (25/340), meets <= 10%.\"},{\"source_id\":\"ad-limit_801\",\"detail\":\"ad_196 in scope_1371: effective 2026-03-12, max spend $145. Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5229\",\"detail\":\"ad_197 in scope_1371: 26 four_distinct_lines_active_and_ports_complete on $599.76 spend (cost_per_outcome=23.07).\"},{\"source_id\":\"secondary-report_2372\",\"detail\":\"ad_197 in scope_1371: number_transfer_failure_rate 6.45% (24/372), meets <= 10%.\"},{\"source_id\":\"ad-limit_802\",\"detail\":\"ad_197 in scope_1371: effective 2026-03-12, max spend $145. Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_612\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-03-12).\"},{\"source_id\":\"delivery_2361\",\"detail\":\"Playback window data for winning arm ad_197.\"}]",
+    "rationale": "Ad_197 can go live today as it outperformed ad_196 in the Dallas–Fort Worth four-line placement ($23.07/outcome vs $31.57/outcome, with transfer failure rates satisfying the <= 10% limit). We reserve the full USD 145 allocation for ad_197 based on its verified sign-off. A follow-up A/B test isolating the CTA label on ad_197 is proposed while keeping all other creative and audience elements fixed."
+  }
+}

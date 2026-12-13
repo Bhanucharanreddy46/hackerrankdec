@@ -1,0 +1,55 @@
+{
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "started_at": "2026-12-13T11:53:26.593754+00:00",
+  "completed_at": "2026-12-13T11:53:40.175024+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-13",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_202",
+        "ad_203"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2293.2,
+      "apportioned_output_tokens": 235.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2293.2,
+    "apportioned_output_tokens": 235.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_268",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.2,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":305}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.16,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":294}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_203\",\"element\":\"onboarding automation setup dialog\",\"proposed_change\":\"Retain the automation setup dialog and trigger fields while ensuring the release-notes draft preview is prominent.\",\"reference\":\"media/github/automate-release-notes-1123269653856922.mp4 at timestamp 00:03-00:05\",\"reason\":\"Signed trafficking handoffs require the actual automation setup dialog and its trigger fields rather than generated notes alone.\",\"source_id\":\"delivery_2123\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_268\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 [ad_203]: $6.55/outcome ($419.46 spend, 64 outcomes), 8.16% workflow_verification_failure_rate (24/294, passes <= 12%); arm_02 [ad_202]: $8.92/outcome ($419.46 spend, 47 outcomes), 8.2% workflow_verification_failure_rate (25/305, passes <= 12%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_268\",\"detail\":\"Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, secondary limit workflow_verification_failure_rate <= 12%, cutoff 2026-11-13.\"},{\"source_id\":\"scope_1196\",\"detail\":\"Eligible Northeast YouTube youtube_in_feed (New Copilot app users checking their first workflow result); spend cap $130.\"},{\"source_id\":\"outcome-report_5238\",\"detail\":\"ad_202 in scope_1196: 47 first_verified_assigned_workflow_after_install on $419.46 spend (cost_per_outcome=8.92).\"},{\"source_id\":\"secondary-report_2170\",\"detail\":\"ad_202 in scope_1196: workflow_verification_failure_rate 8.2% (25/305), meets <= 12%.\"},{\"source_id\":\"ad-limit_831\",\"detail\":\"ad_202 in scope_1196: effective 2026-11-12, max spend $130. Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5239\",\"detail\":\"ad_203 in scope_1196: 64 first_verified_assigned_workflow_after_install on $419.46 spend (cost_per_outcome=6.55).\"},{\"source_id\":\"secondary-report_2171\",\"detail\":\"ad_203 in scope_1196: workflow_verification_failure_rate 8.16% (24/294), meets <= 12%.\"},{\"source_id\":\"ad-limit_832\",\"detail\":\"ad_203 in scope_1196: effective 2026-11-12, max spend $130. Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_268\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-11-12).\"},{\"source_id\":\"video-segment_568\",\"detail\":\"Strongest engagement window between 00:09.6 and 00:10.8 with 50 cta clicks.\"}]",
+    "rationale": "Ad_203 (Arm 1) won the completed A/B test with a lower cost per outcome of $6.55 versus $8.92 for ad_202, while both met the verification failure rate limit of <=12%. The creative should retain the required automation setup dialog and trigger fields per the trafficking handoff. Funding is locked to ad_203 at its $130 allocation."
+  }
+}

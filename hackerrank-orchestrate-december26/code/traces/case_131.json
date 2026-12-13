@@ -1,0 +1,55 @@
+{
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "started_at": "2026-12-13T11:51:33.533419+00:00",
+  "completed_at": "2026-12-13T11:51:43.100145+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-20",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_09",
+        "ad_10"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2329.6,
+      "apportioned_output_tokens": 309.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2329.6,
+    "apportioned_output_tokens": 309.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_131",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1125\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1125\"},\"spend_usd\":815.2,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":200,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":2.7,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":10,\"denominator\":370}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1125\"},\"spend_usd\":815.2,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":160,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":4,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":20,\"denominator\":500}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"visual overlay / promotional tag\",\"proposed_change\":\"Incorporate a prominent value or savings badge inspired by Best Buy's holiday promotional tag.\",\"reference\":\"Yellow price tag displaying 'Save $250' from Best Buy peer ad\",\"reason\":\"Best Buy's peer creative successfully utilizes high-visibility discount badging to drive holiday shopper engagement.\",\"source_id\":\"ad_10\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_131\",\"detail\":\"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20.\"},{\"source_id\":\"scope_1125\",\"detail\":\"Eligible Twin Cities Facebook facebook_feed (Gift buyers checking local pickup dates for Apple products); spend cap $125.\"},{\"source_id\":\"outcome-report_4246\",\"detail\":\"ad_09 in scope_1125: 200 net_fulfilled_featured_apple_unit on $815.2 spend (max_confirmed_outcomes=200).\"},{\"source_id\":\"secondary-report_2083\",\"detail\":\"ad_09 in scope_1125: late_gift_fulfillment_rate 2.7% (10/370), meets <= 6%.\"},{\"source_id\":\"outcome-report_4248\",\"detail\":\"ad_11 in scope_1125: 160 net_fulfilled_featured_apple_unit on $815.2 spend (max_confirmed_outcomes=160).\"},{\"source_id\":\"secondary-report_2084\",\"detail\":\"ad_11 in scope_1125: late_gift_fulfillment_rate 4% (20/500), meets <= 6%.\"}]",
+    "rationale": "Best Buy's peer ads provide a useful visual benchmark by highlighting clear dollar-off savings ('Save $250'), which can inspire engagement targets for Target's future creative tests. For net fulfilled featured Apple units, client spend makes sense primarily on ad_09 in Twin Cities, which achieved 200 confirmed outcomes and a low 2.70% late gift fulfillment rate."
+  }
+}

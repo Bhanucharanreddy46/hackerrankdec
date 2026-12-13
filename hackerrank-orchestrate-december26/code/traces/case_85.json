@@ -1,0 +1,55 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "started_at": "2026-12-13T11:51:17.843285+00:00",
+  "completed_at": "2026-12-13T11:51:32.789463+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-17",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_174",
+        "ad_97"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2589.9,
+      "apportioned_output_tokens": 332.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2589.9,
+    "apportioned_output_tokens": 332.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_85",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":9.47,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":665}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_85\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (“Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.”).\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm_01 (ad_97) yielded $5.68 per outcome with a 9.47% 7-day uninstall rate. Arm_02 (ad_174) achieved $3.24 per outcome, but its secondary 7-day uninstall rate is pending until October 22, 2026.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_85\",\"detail\":\"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-10-17.\"},{\"source_id\":\"scope_213\",\"detail\":\"Eligible Colorado Instagram instagram_feed (Mobile shoppers checking early access in the PUMA app); spend cap $130.\"},{\"source_id\":\"outcome-report_1366\",\"detail\":\"ad_174 in scope_213: 147 fulfilled_first_app_order_from_new_install on $476.84 spend (cost_per_outcome=3.24).\"},{\"source_id\":\"secondary-report_749\",\"detail\":\"ad_174 in scope_213: seven_day_uninstall_rate pending (settles 2026-10-22).\"},{\"source_id\":\"outcome-report_1364\",\"detail\":\"ad_97 in scope_213: 84 fulfilled_first_app_order_from_new_install on $476.84 spend (cost_per_outcome=5.68).\"},{\"source_id\":\"secondary-report_748\",\"detail\":\"ad_97 in scope_213: seven_day_uninstall_rate 9.47% (63/665), meets <= 10%.\"},{\"source_id\":\"ab-test_85\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-10-15).\"},{\"source_id\":\"ad_174\",\"detail\":\"Primary outcome cost is superior ($3.24), but secondary uninstall rate report is pending.\"}]",
+    "rationale": "No, the team cannot fully apply and scale the proposed creative edit (ad_174) in Colorado prior to the decision deadline because its 7-day uninstall rate secondary metric report is pending until October 22, 2026, which falls outside the decision deadline of October 21. We must wait for the secondary metric to settle before rolling out ad_174."
+  }
+}

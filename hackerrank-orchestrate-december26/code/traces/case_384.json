@@ -1,0 +1,55 @@
+{
+  "case_id": "case_384",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "started_at": "2026-12-13T11:54:03.468349+00:00",
+  "completed_at": "2026-12-13T11:54:13.532097+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-09-27",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_92",
+        "ad_95"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2930.1,
+      "apportioned_output_tokens": 280.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2930.1,
+    "apportioned_output_tokens": 280.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_384",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1271\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1271\"},\"spend_usd\":1061.7,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":480}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1271\"},\"spend_usd\":1061.7,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":748}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_384\",\"detail\":\"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-27.\"},{\"source_id\":\"scope_1271\",\"detail\":\"Eligible California Facebook facebook_feed (Air Monarch IV shoppers checking size availability); spend cap $125.\"},{\"source_id\":\"outcome-report_4670\",\"detail\":\"ad_92 in scope_1271: 225 retained_eligible_air_monarch_iv_order on $1061.7 spend (cost_per_outcome=4.72).\"},{\"source_id\":\"secondary-report_2251\",\"detail\":\"ad_92 in scope_1271: eligible_air_monarch_iv_return_rate 6.25% (30/480), meets <= 10%.\"},{\"source_id\":\"outcome-report_4672\",\"detail\":\"ad_93 in scope_1271: 165 retained_eligible_air_monarch_iv_order on $1061.7 spend (cost_per_outcome=6.43).\"},{\"source_id\":\"secondary-report_2252\",\"detail\":\"ad_93 in scope_1271: eligible_air_monarch_iv_return_rate 7.35% (55/748), meets <= 10%.\"},{\"source_id\":\"ad_92\",\"detail\":\"Verified allocation of $125 for ad_92 with $4.72 cost per outcome.\"}]",
+    "rationale": "Ad_92 achieves a confirmed cost per outcome of $4.72 with a return rate of 6.25%, comfortably below the 10% limit. Client spend on ad_92 remains fully justified for retained eligible Air Monarch IV orders. New Balance peer creative provides effective holiday promotional framing."
+  }
+}

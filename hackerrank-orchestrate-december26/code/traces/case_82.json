@@ -1,0 +1,55 @@
+{
+  "case_id": "case_82",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "started_at": "2026-12-13T11:51:17.843285+00:00",
+  "completed_at": "2026-12-13T11:51:32.788729+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-06",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_135",
+        "ad_136"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2589.9,
+      "apportioned_output_tokens": 332.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2589.9,
+    "apportioned_output_tokens": 332.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_82",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"allocation_usd\":53}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"spend_usd\":407.45,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.09,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":60,\"denominator\":660}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"spend_usd\":407.45,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":10.47,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":344}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate a passing test result preview before the demo preview in the second variant.\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"reason\":\"Directly addresses the draft creative question of whether the ad should show a passing test result before the demo preview.\",\"source_id\":\"ad_135\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Current approved ad_135 showing demo review\",\"Arm B: Proposed variant showing a passing test result before the demo preview\"],\"varied\":[\"Creative sequence showing passing test result prior to demo preview\"],\"held_fixed\":[\"Developer audience in Northeast, LinkedIn feed placement, macOS, destination, and CTA\",\"Total arm spend\"],\"decision_rule\":\"Adopt the test variant if it improves first verified agent-change review cost while keeping test failure rate <= 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_82\",\"detail\":\"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06.\"},{\"source_id\":\"scope_1381\",\"detail\":\"Eligible Northeast LinkedIn linkedin_feed (Developers setting up the assigned Cursor starter repo); spend cap $125.\"},{\"source_id\":\"scope_1382\",\"detail\":\"Eligible West Coast LinkedIn linkedin_feed (Developers setting up the assigned Cursor starter repo); spend cap $125.\"},{\"source_id\":\"outcome-report_4988\",\"detail\":\"ad_135 in scope_1381: 80 first_submitted_review_of_passing_agent_change on $407.45 spend (cost_per_outcome=5.09).\"},{\"source_id\":\"secondary-report_2387\",\"detail\":\"ad_135 in scope_1381: first_exercise_test_failure_rate 9.09% (60/660), meets <= 12%.\"},{\"source_id\":\"ad-limit_490\",\"detail\":\"ad_135 in scope_1381: effective 2026-10-05, max spend $72. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_4990\",\"detail\":\"ad_136 in scope_1382: 50 first_submitted_review_of_passing_agent_change on $407.45 spend (cost_per_outcome=8.15).\"},{\"source_id\":\"secondary-report_2388\",\"detail\":\"ad_136 in scope_1382: first_exercise_test_failure_rate 10.47% (36/344), meets <= 12%.\"},{\"source_id\":\"ad-limit_491\",\"detail\":\"ad_136 in scope_1382: effective 2026-10-05, max spend $53. Current signed spend clearance for this placement.\"}]",
+    "rationale": "Out of the $125 available budget, exactly $125 can be committed based on the updated shared cap of $110 effective October 5 ($72 for ad_135 and $53 for ad_136). Both ad_135 and ad_136 are passing their secondary limits (9.09% and 10.47% failure rates respectively against a <= 12% limit). The second variant (ad_136) can be tested by comparing whether showing a passing test result before the demo preview improves review rates."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "started_at": "2026-12-13T11:51:36.012963+00:00",
+  "completed_at": "2026-12-13T11:51:44.025990+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-20",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 60,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2047.0,
+      "apportioned_output_tokens": 196.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2047.0,
+    "apportioned_output_tokens": 196.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_148",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_721\"},\"spend_usd\":496.85,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.52,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":324}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"spend_usd\":496.85,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.73,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":22,\"denominator\":384}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_148\",\"detail\":\"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-08-20.\"},{\"source_id\":\"scope_721\",\"detail\":\"Eligible Northeast LinkedIn linkedin_feed (Data center planners comparing power and rack requirements); spend cap $80.\"},{\"source_id\":\"scope_722\",\"detail\":\"Eligible West Coast LinkedIn linkedin_feed (Data center planners comparing power and rack requirements); spend cap $95.\"},{\"source_id\":\"outcome-report_2973\",\"detail\":\"ad_46 in scope_721: 90 unique_confirmed_ai_factory_guide_download on $496.85 spend (cost_per_outcome=5.52).\"},{\"source_id\":\"secondary-report_1481\",\"detail\":\"ad_46 in scope_721: failed_guide_delivery_rate 5.56% (18/324), meets <= 8%.\"},{\"source_id\":\"ad-limit_181\",\"detail\":\"ad_46 in scope_721: effective 2026-08-19, max spend $0. Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_2975\",\"detail\":\"ad_47 in scope_722: 60 unique_confirmed_ai_factory_guide_download on $496.85 spend (cost_per_outcome=8.28).\"},{\"source_id\":\"secondary-report_1482\",\"detail\":\"ad_47 in scope_722: failed_guide_delivery_rate 5.73% (22/384), meets <= 8%.\"},{\"source_id\":\"ad-limit_183\",\"detail\":\"ad_47 in scope_722: effective 2026-08-19, max spend $60. Approved local backup capacity.\"}]",
+    "rationale": "Ad 46 has zero remaining capacity due to an updated operations approval limit of $0.00, meaning additional spend cannot be allocated there. Ad 47 has an approved local backup capacity and remaining unallocated budget of $60, which can be fully utilized to drive unique confirmed AI factory guide downloads at $8.28 per outcome while satisfying the delivery failure rate limit."
+  }
+}

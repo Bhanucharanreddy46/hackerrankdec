@@ -1,0 +1,48 @@
+{
+  "case_id": "case_467",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "started_at": "2026-12-13T11:55:13.950933+00:00",
+  "completed_at": "2026-12-13T11:55:20.125743+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-03",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2104.1,
+      "apportioned_output_tokens": 134.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2104.1,
+    "apportioned_output_tokens": 134.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_467",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_945\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_945\"},\"spend_usd\":1320.44,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":729}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_946\"},\"spend_usd\":1320.44,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":6.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":22,\"denominator\":341}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_467\",\"detail\":\"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-06-03.\"},{\"source_id\":\"scope_945\",\"detail\":\"Eligible Seattle Facebook facebook_feed (Nearby iPhone users who checked store hours before their commute); spend cap $130.\"},{\"source_id\":\"scope_946\",\"detail\":\"Eligible Boston Facebook facebook_feed (Nearby iPhone users who checked store hours before their commute); spend cap $130.\"},{\"source_id\":\"outcome-report_3703\",\"detail\":\"ad_13 in scope_945: 209 first_fulfilled_attributed_app_order on $1320.44 spend (cost_per_outcome=6.32).\"},{\"source_id\":\"secondary-report_1831\",\"detail\":\"ad_13 in scope_945: seven_day_uninstall_rate 7.41% (54/729), meets <= 10%.\"},{\"source_id\":\"ad-limit_361\",\"detail\":\"ad_13 in scope_945: effective 2026-06-02, max spend $130. Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3705\",\"detail\":\"ad_12 in scope_946: 143 first_fulfilled_attributed_app_order on $1320.44 spend (cost_per_outcome=9.23).\"},{\"source_id\":\"secondary-report_1832\",\"detail\":\"ad_12 in scope_946: seven_day_uninstall_rate 6.45% (22/341), meets <= 10%.\"},{\"source_id\":\"ad-limit_363\",\"detail\":\"ad_12 in scope_946: effective 2026-06-02, max spend $65. Approved local backup capacity.\"}]",
+    "rationale": "We can actually use $130 of additional spend for first fulfilled orders in Seattle via ad_13 (scope_945), supported by local store pickup slot availability. Boston (ad_12) has approved local backup capacity of $65, but Seattle yields a lower cost per outcome at $6.32 while fully respecting the 7-day uninstall rate limit of <=10%."
+  }
+}

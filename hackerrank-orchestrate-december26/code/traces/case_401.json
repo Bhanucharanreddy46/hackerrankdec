@@ -1,0 +1,55 @@
+{
+  "case_id": "case_401",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "started_at": "2026-12-13T11:54:10.233042+00:00",
+  "completed_at": "2026-12-13T11:54:21.498017+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-19",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_46",
+        "ad_47"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2285.8,
+      "apportioned_output_tokens": 353.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2285.8,
+    "apportioned_output_tokens": 353.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_401",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1423\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1424\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1423\"},\"spend_usd\":434.04,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.52,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":3.03,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":4,\"denominator\":132}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1424\"},\"spend_usd\":434.04,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.03,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":20,\"denominator\":380}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_47\",\"element\":\"ad copy and sizing visuals\",\"proposed_change\":\"Incorporate explicit audience sizing callouts into ad_47 to match the draft creative question.\",\"reference\":\"media/nvidia/ai-factory-roi-1124811817134233.jpg\",\"reason\":\"Addresses the question of whether the sizing guide should show its audience more explicitly.\",\"source_id\":\"ad_47\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Standard sizing guide ad_47\",\"Arm B: Sizing guide ad_47 with explicit audience callouts\"],\"varied\":[\"Explicit audience callouts in copy and visuals\"],\"held_fixed\":[\"Platform, placement, targeting region, and CTA\"],\"decision_rule\":\"Select arm achieving lower cost per unique confirmed guide download while maintaining delivery failure rate <= 8%\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_401\",\"detail\":\"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-08-19.\"},{\"source_id\":\"scope_1423\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Data center planners comparing power and rack requirements); spend cap $120.\"},{\"source_id\":\"scope_1424\",\"detail\":\"Eligible West Coast Facebook facebook_feed (Data center planners comparing power and rack requirements); spend cap $85.\"},{\"source_id\":\"outcome-report_5092\",\"detail\":\"ad_46 in scope_1423: 96 unique_confirmed_ai_factory_guide_download on $434.04 spend (cost_per_outcome=4.52).\"},{\"source_id\":\"secondary-report_2439\",\"detail\":\"ad_46 in scope_1423: failed_guide_delivery_rate 3.03% (4/132), meets <= 8%.\"},{\"source_id\":\"ad-limit_570\",\"detail\":\"ad_46 in scope_1423: effective 2026-08-18, max spend $70. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5094\",\"detail\":\"ad_47 in scope_1424: 72 unique_confirmed_ai_factory_guide_download on $434.04 spend (cost_per_outcome=6.03).\"},{\"source_id\":\"secondary-report_2440\",\"detail\":\"ad_47 in scope_1424: failed_guide_delivery_rate 5.26% (20/380), meets <= 8%.\"},{\"source_id\":\"ad-limit_571\",\"detail\":\"ad_47 in scope_1424: effective 2026-08-18, max spend $50. Current signed spend clearance for this placement.\"}]",
+    "rationale": "The client has exactly $120 left under the shared cap effective 2026-08-18, which is fully allocated as USD 70 to ad_46 and USD 50 to ad_47 for next week's rollout. The unallocated budget is USD 0. To test the second variant later, set up a controlled comparison between ad_47 and an audience-explicit variant once test budget is unlocked."
+  }
+}

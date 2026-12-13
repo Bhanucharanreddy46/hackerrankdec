@@ -1,0 +1,55 @@
+{
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "started_at": "2026-12-13T11:52:14.158475+00:00",
+  "completed_at": "2026-12-13T11:52:29.013432+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-26",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_194",
+        "ad_195"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2479.4,
+      "apportioned_output_tokens": 276.9,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2479.4,
+    "apportioned_output_tokens": 276.9,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_216",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.46,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":536}},{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.34,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":6.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":427}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_195\",\"element\":\"opening cast-led teaser shot\",\"proposed_change\":\"Retain the cast-led opening featuring the visible 'Samsung presents switchers' on-screen text.\",\"reference\":\"00:00-00:04\",\"reason\":\"Ad 195 achieved a lower cost per outcome ($8.34 vs $11.24) and lower return rate (6.56% vs 7.46%) compared to ad 194, satisfying all efficiency and safety limits.\",\"source_id\":\"ad_195\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_216\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Cast-led opening and teaser presentation in ad 194 vs ad 195\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 [ad_194]: $11.24/outcome ($775.44 spend, 69 outcomes), 7.46% eligible_fold8_return_rate (40/536, passes <= 10%); arm_02 [ad_195]: $8.34/outcome ($775.44 spend, 93 outcomes), 6.56% eligible_fold8_return_rate (28/427, passes <= 10%).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A (Rollout Ready): Ad 195 with original 00:00-00:04 cast-led opening\",\"Arm B (Follow-up): Ad 195 with modified text overlay timing or alternate framing in the first 2 seconds\"],\"varied\":[\"Opening text overlay timing and hook presentation\"],\"held_fixed\":[\"Eligible audience, placement, offer, destination, and CTA\"],\"decision_rule\":\"Select the variant yielding the lowest cost per retained Fold8 switcher order while keeping the return rate at or below 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_216\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, cutoff 2026-03-26.\"},{\"source_id\":\"scope_1169\",\"detail\":\"Eligible California Facebook facebook_feed (Phone switchers comparing the Fold8 with their current model); spend cap $160.\"},{\"source_id\":\"outcome-report_5223\",\"detail\":\"ad_194 in scope_1169: 69 retained_eligible_fold8_switcher_order on $775.44 spend (cost_per_outcome=11.24).\"},{\"source_id\":\"secondary-report_2135\",\"detail\":\"ad_194 in scope_1169: eligible_fold8_return_rate 7.46% (40/536), meets <= 10%.\"},{\"source_id\":\"ad-limit_784\",\"detail\":\"ad_194 in scope_1169: effective 2026-03-25, max spend $160. Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5222\",\"detail\":\"ad_195 in scope_1169: 93 retained_eligible_fold8_switcher_order on $775.44 spend (cost_per_outcome=8.34).\"},{\"source_id\":\"secondary-report_2134\",\"detail\":\"ad_195 in scope_1169: eligible_fold8_return_rate 6.56% (28/427), meets <= 10%.\"},{\"source_id\":\"ad-limit_783\",\"detail\":\"ad_195 in scope_1169: effective 2026-03-25, max spend $160. Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_216\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-03-25).\"}]",
+    "rationale": "The California Fold8 team can fully utilize the observed lift by renewing ad 195, which delivered a superior cost per outcome of $8.34 and a 6.56% return rate. Ad 195 can go live today with its approved cast-led opening and 'Samsung presents' text visible from 00:00-00:04. A follow-up test should isolate minor variations in the opening hook while holding the cue, audience, placement, offer, and CTA fixed."
+  }
+}

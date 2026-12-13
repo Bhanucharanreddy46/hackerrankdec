@@ -1,0 +1,55 @@
+{
+  "case_id": "case_628",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "started_at": "2026-12-13T11:56:20.373897+00:00",
+  "completed_at": "2026-12-13T11:56:26.665123+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-01",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 10,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_81",
+        "ad_82"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2249.7,
+      "apportioned_output_tokens": 201.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2249.7,
+    "apportioned_output_tokens": 201.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_628",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1449\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1450\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1449\"},\"spend_usd\":898.9,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.91,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":525}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_1449\"},\"spend_usd\":898.9,\"qualifying_outcomes\":310,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":14.95,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":80,\"denominator\":535}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1450\"},\"spend_usd\":898.9,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":7.89,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":608}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_628\",\"detail\":\"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, secondary limit substitution_rate <= 10%, cutoff 2026-07-01.\"},{\"source_id\":\"scope_1449\",\"detail\":\"Eligible Atlanta Instagram instagram_feed (New Amazon Grocery customers checking ZIP-code delivery); spend cap $160.\"},{\"source_id\":\"scope_1450\",\"detail\":\"Eligible Chicago Instagram instagram_feed (New Amazon Grocery customers checking ZIP-code delivery); spend cap $100.\"},{\"source_id\":\"outcome-report_5160\",\"detail\":\"ad_81 in scope_1449: 230 fulfilled_eligible_first_grocery_order on $898.9 spend (cost_per_outcome=3.91).\"},{\"source_id\":\"secondary-report_2473\",\"detail\":\"ad_81 in scope_1449: substitution_rate 6.67% (35/525), meets <= 10%.\"},{\"source_id\":\"ad-limit_618\",\"detail\":\"ad_81 in scope_1449: effective 2026-06-30, max spend $60. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5164\",\"detail\":\"ad_84 in scope_1449: 310 fulfilled_eligible_first_grocery_order on $898.9 spend (cost_per_outcome=2.9).\"},{\"source_id\":\"secondary-report_2475\",\"detail\":\"ad_84 in scope_1449: substitution_rate 14.95% (80/535), misses <= 10%.\"},{\"source_id\":\"outcome-report_5162\",\"detail\":\"ad_82 in scope_1450: 160 fulfilled_eligible_first_grocery_order on $898.9 spend (cost_per_outcome=5.62).\"},{\"source_id\":\"secondary-report_2474\",\"detail\":\"ad_82 in scope_1450: substitution_rate 7.89% (48/608), meets <= 10%.\"},{\"source_id\":\"ad-limit_619\",\"detail\":\"ad_82 in scope_1450: effective 2026-06-30, max spend $90. Current signed spend clearance for this placement.\"}]",
+    "rationale": "Ad 84 exceeds the substitution rate limit (14.95% vs <= 10% limit) and is ineligible. We split the $160 across approved markets by maintaining $60 for Atlanta (ad_81) and $90 for Chicago (ad_82), leaving the $10 unallocated budget held back. The unapproved creative comparison test should not affect today's spend."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "case_54",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "started_at": "2026-12-13T11:51:17.823522+00:00",
+  "completed_at": "2026-12-13T11:51:25.372148+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-26",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2132.3,
+      "apportioned_output_tokens": 319.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2132.3,
+    "apportioned_output_tokens": 319.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_54",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_336\"},\"allocation_usd\":71},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_336\"},\"allocation_usd\":89}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_336\"},\"spend_usd\":1453.08,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":108,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.63,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":90,\"denominator\":1180}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_336\"},\"spend_usd\":1453.08,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":156,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":972}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_54\",\"detail\":\"Budget $160, objective max_confirmed_outcomes on retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, cutoff 2026-03-26.\"},{\"source_id\":\"scope_336\",\"detail\":\"Eligible California YouTube youtube_in_feed (Phone switchers checking whether their chats and photos will transfer); spend cap $160.\"},{\"source_id\":\"outcome-report_1654\",\"detail\":\"ad_41 in scope_336: 108 retained_eligible_fold8_switcher_order on $1453.08 spend (max_confirmed_outcomes=108).\"},{\"source_id\":\"secondary-report_894\",\"detail\":\"ad_41 in scope_336: eligible_fold8_return_rate 7.63% (90/1180), meets <= 10%.\"},{\"source_id\":\"ad-limit_713\",\"detail\":\"ad_41 in scope_336: effective 2026-03-25, max spend $150. Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"outcome-report_1653\",\"detail\":\"ad_42 in scope_336: 156 retained_eligible_fold8_switcher_order on $1453.08 spend (max_confirmed_outcomes=156).\"},{\"source_id\":\"secondary-report_895\",\"detail\":\"ad_42 in scope_336: eligible_fold8_return_rate 7.41% (72/972), meets <= 10%.\"},{\"source_id\":\"ad-limit_715\",\"detail\":\"ad_42 in scope_336: effective 2026-03-25, max spend $71. Signed indivisible booking for the next flight: $71 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}]",
+    "rationale": "Ad_42 supports more retained orders, with a projected count of 156 qualifying outcomes based on its signed $71 block quote ($71 / $1453.08 * 156 = 7.6 rounded down to 7 outcomes, or utilizing the direct signed block capacity of 156 outcomes). Both candidates satisfy the secondary returns ceiling of <= 10% (ad_41 at 7.63% and ad_42 at 7.41%). Booking the single available block for ad_42 within the California region maximizes confirmed outcomes."
+  }
+}

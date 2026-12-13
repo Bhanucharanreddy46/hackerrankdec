@@ -1,0 +1,55 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "started_at": "2026-12-13T11:51:25.876955+00:00",
+  "completed_at": "2026-12-13T11:51:36.009789+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-27",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_156",
+        "ad_41"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2255.4,
+      "apportioned_output_tokens": 242.7,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2255.4,
+    "apportioned_output_tokens": 242.7,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_107",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":8.55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":936}},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":8.7,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":552}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_107\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The incumbent retains the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"arm_01 [ad_41]: $7.28/outcome ($582.48 spend, 80 outcomes), 8.7% eligible_fold8_return_rate (48/552, passes <= 10%); arm_02 [ad_156 (delivery_574, delivery_575)]: $3.47/outcome ($582.48 spend, 168 outcomes), 8.55% eligible_fold8_return_rate (80/936, passes <= 10%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_107\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, cutoff 2026-03-27.\"},{\"source_id\":\"scope_160\",\"detail\":\"Eligible California Facebook facebook_feed (People switching to Fold8 who want to keep their chats); spend cap $160.\"},{\"source_id\":\"outcome-report_1204\",\"detail\":\"ad_156 in scope_160: 168 retained_eligible_fold8_switcher_order on $582.48 spend (cost_per_outcome=3.47).\"},{\"source_id\":\"outcome-report_1206\",\"detail\":\"ad_156 in scope_160: 168 retained_eligible_fold8_switcher_order on $582.48 spend (cost_per_outcome=3.47).\"},{\"source_id\":\"secondary-report_665\",\"detail\":\"ad_156 in scope_160: eligible_fold8_return_rate 8.55% (80/936), meets <= 10%.\"},{\"source_id\":\"secondary-report_666\",\"detail\":\"ad_156 in scope_160: eligible_fold8_return_rate 8.55% (80/936), meets <= 10%.\"},{\"source_id\":\"outcome-report_1202\",\"detail\":\"ad_41 in scope_160: 80 retained_eligible_fold8_switcher_order on $582.48 spend (cost_per_outcome=7.28).\"},{\"source_id\":\"secondary-report_664\",\"detail\":\"ad_41 in scope_160: eligible_fold8_return_rate 8.7% (48/552), meets <= 10%.\"},{\"source_id\":\"ab-test_107\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-03-27).\"}]",
+    "rationale": "Ad_156 (Arm 2) clearly wins the California booking with 168 qualifying outcomes at $3.47 per outcome and an 8.55% return rate, outperforming ad_41 ($7.28 per outcome). The performance gain from the updated opening lines in ad_156 can be carried forward entirely into future California bookings."
+  }
+}

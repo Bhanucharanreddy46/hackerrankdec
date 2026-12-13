@@ -1,0 +1,54 @@
+{
+  "case_id": "case_578",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "started_at": "2026-12-13T11:56:05.818588+00:00",
+  "completed_at": "2026-12-13T11:56:14.374443+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-21",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 70,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_108"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2286.4,
+      "apportioned_output_tokens": 185.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2286.4,
+    "apportioned_output_tokens": 185.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_578",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "70",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":223.68,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":564}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":265.64,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.11,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":380}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"visual and call-to-action flow\",\"proposed_change\":\"Refine the opening hook and streamline the test-mode walkthrough to improve merchant engagement.\",\"reference\":\"media/stripe/share-a-payment-link-1683921193299585.mp4\",\"reason\":\"Ad_107 yielded zero completed test checkouts, whereas ad_108 successfully generated qualifying outcomes.\",\"source_id\":\"ad_107\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_578\",\"detail\":\"Budget $140, objective cost_per_outcome on first_completed_assigned_test_mode_checkout, secondary limit live_mode_misrouting_rate <= 2%, cutoff 2026-10-21.\"},{\"source_id\":\"scope_632\",\"detail\":\"Eligible US Eastern YouTube youtube_in_feed (Small merchants who opened the Payment Links setup guide); spend cap $140.\"},{\"source_id\":\"secondary-report_1347\",\"detail\":\"ad_107 in scope_632: live_mode_misrouting_rate 0% (0/564), meets <= 2%.\"},{\"source_id\":\"outcome-report_2686\",\"detail\":\"ad_108 in scope_632: 52 first_completed_assigned_test_mode_checkout on $265.64 spend (cost_per_outcome=5.11).\"},{\"source_id\":\"secondary-report_1348\",\"detail\":\"ad_108 in scope_632: live_mode_misrouting_rate 0% (0/380), meets <= 2%.\"},{\"source_id\":\"ad-limit_124\",\"detail\":\"ad_108 in scope_632: effective 2026-10-20, max spend $70. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "Commit USD 70 to ad_108 under scope_632, pause or revise ad_107 due to its zero settled qualifying outcomes, and hold unallocated budget. Ad_107 is recommended for a follow-up creative test because its current cohort settled with zero completions."
+  }
+}

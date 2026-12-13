@@ -1,0 +1,48 @@
+{
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "started_at": "2026-12-13T11:53:58.171864+00:00",
+  "completed_at": "2026-12-13T11:54:10.231933+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-17",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 6,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2160.2,
+      "apportioned_output_tokens": 202.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2160.2,
+    "apportioned_output_tokens": 202.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_372",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_886\"},\"spend_usd\":979.77,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":14.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":8.11,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":407}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"spend_usd\":979.77,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.69,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":550}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_372\",\"detail\":\"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, secondary limit eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17.\"},{\"source_id\":\"scope_886\",\"detail\":\"Eligible California Facebook facebook_feed (JBL shoppers who opened the clips fit guide); spend cap $150.\"},{\"source_id\":\"outcome-report_3515\",\"detail\":\"ad_117 in scope_886: 66 retained_eligible_soundgear_clips_order on $979.77 spend (cost_per_outcome=14.84).\"},{\"source_id\":\"secondary-report_1741\",\"detail\":\"ad_117 in scope_886: eligible_soundgear_clips_return_rate 8.11% (33/407), meets <= 10%.\"},{\"source_id\":\"outcome-report_3517\",\"detail\":\"ad_118 in scope_886: 209 retained_eligible_soundgear_clips_order on $979.77 spend (cost_per_outcome=4.69).\"},{\"source_id\":\"secondary-report_1742\",\"detail\":\"ad_118 in scope_886: eligible_soundgear_clips_return_rate 6% (33/550), meets <= 10%.\"}]",
+    "rationale": "Next spend should be backed by ad_118 in scope_886 (web platform in California), which achieved the most efficient qualified delivery with a cost per retained order of $4.69 and a return rate of 6.00% (meeting the <= 10% limit). The channel/platform and OS breakdown matters because web users in California converted significantly better than iOS users for ad_118. There is zero unallocated budget remaining."
+  }
+}

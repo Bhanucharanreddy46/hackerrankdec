@@ -1,0 +1,55 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "started_at": "2026-12-13T11:51:17.832310+00:00",
+  "completed_at": "2026-12-13T11:51:25.874586+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-09-27",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_92",
+        "ad_95"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2223.5,
+      "apportioned_output_tokens": 197.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2223.5,
+    "apportioned_output_tokens": 197.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_68",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":26,\"denominator\":416}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":816}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate a time-limited or discount-driven promotional angle inspired by New Balance peer ad ad_95 ('Take up to 40% off select styles').\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"reason\":\"New Balance peer ad ad_95 successfully drives engagement using clear discount messaging.\",\"source_id\":\"delivery_1977\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_68\",\"detail\":\"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-27.\"},{\"source_id\":\"scope_1092\",\"detail\":\"Eligible California Facebook facebook_feed (Air Monarch IV shoppers checking size availability); spend cap $125.\"},{\"source_id\":\"outcome-report_4148\",\"detail\":\"ad_92 in scope_1092: 195 retained_eligible_air_monarch_iv_order on $885.82 spend (cost_per_outcome=4.54).\"},{\"source_id\":\"secondary-report_2041\",\"detail\":\"ad_92 in scope_1092: eligible_air_monarch_iv_return_rate 6.25% (26/416), meets <= 10%.\"},{\"source_id\":\"outcome-report_4150\",\"detail\":\"ad_93 in scope_1092: 143 retained_eligible_air_monarch_iv_order on $885.82 spend (cost_per_outcome=6.19).\"},{\"source_id\":\"secondary-report_2042\",\"detail\":\"ad_93 in scope_1092: eligible_air_monarch_iv_return_rate 7.35% (60/816), meets <= 10%.\"},{\"source_id\":\"delivery_1977\",\"detail\":\"Reference delivery extract used for review.\"}]",
+    "rationale": "New Balance peer ads can inform engagement targets by highlighting seasonal promotional framing. Client spend makes sense on ad_92, which delivers a cost per retained order of $4.54 with a 6.25% return rate."
+  }
+}

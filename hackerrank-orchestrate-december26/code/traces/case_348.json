@@ -1,0 +1,48 @@
+{
+  "case_id": "case_348",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "started_at": "2026-12-13T11:53:56.887863+00:00",
+  "completed_at": "2026-12-13T11:54:03.467662+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-13",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2128.3,
+      "apportioned_output_tokens": 222.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2128.3,
+    "apportioned_output_tokens": 222.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_348",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.16,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":108}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"percent\",\"value\":8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":100}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_348\",\"detail\":\"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, secondary limit eligible_case_return_rate <= 10%, cutoff 2026-05-13.\"},{\"source_id\":\"scope_506\",\"detail\":\"Eligible Mumbai Instagram instagram_feed (iPhone owners comparing case sizes for their model); no scope cap.\"},{\"source_id\":\"outcome-report_2254\",\"detail\":\"ad_33 in scope_506: 22 retained_eligible_stack_case_order on $135.61 spend (cost_per_outcome=6.16).\"},{\"source_id\":\"secondary-report_1153\",\"detail\":\"ad_33 in scope_506: eligible_case_return_rate 7.41% (8/108), meets <= 10%.\"},{\"source_id\":\"outcome-report_2252\",\"detail\":\"ad_34 in scope_506: 13 retained_eligible_stack_case_order on $135.61 spend (cost_per_outcome=10.43).\"},{\"source_id\":\"secondary-report_1154\",\"detail\":\"ad_34 in scope_506: eligible_case_return_rate 8% (8/100), meets <= 10%.\"},{\"source_id\":\"ad-limit_105\",\"detail\":\"ad_34 in scope_506: effective 2026-05-12, max spend $75. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We cannot commit the last $150 to ad_34 because it only has 13 confirmed outcomes, failing the requirement of at least 11 confirmed outcomes for an unproven option under its current approved cap. Instead, allocate the remaining budget to ad_33 under scope_506, which is proven with 22 confirmed outcomes at $6.16 per outcome and a 7.41% return rate."
+  }
+}

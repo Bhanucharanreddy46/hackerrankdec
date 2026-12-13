@@ -1,0 +1,48 @@
+{
+  "case_id": "case_576",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "started_at": "2026-12-13T11:56:05.818588+00:00",
+  "completed_at": "2026-12-13T11:56:14.373723+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-08",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 68,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2286.4,
+      "apportioned_output_tokens": 185.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2286.4,
+    "apportioned_output_tokens": 185.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_576",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1031\"},\"spend_usd\":465.85,\"qualifying_outcomes\":95,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":8.75,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":400}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"spend_usd\":465.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":9.21,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":380}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_576\",\"detail\":\"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12%, cutoff 2026-04-08.\"},{\"source_id\":\"scope_1031\",\"detail\":\"Eligible US Eastern Fanout composer_setup_prompt (Workspace admins preparing to publish the same update in two channels); spend cap $135.\"},{\"source_id\":\"scope_1032\",\"detail\":\"Eligible US Pacific Fanout composer_setup_prompt (Workspace admins preparing to publish the same update in two channels); spend cap $135.\"},{\"source_id\":\"outcome-report_3953\",\"detail\":\"ad_58 in scope_1031: 95 first_confirmed_two_channel_cross_post on $465.85 spend (cost_per_outcome=4.9).\"},{\"source_id\":\"secondary-report_1949\",\"detail\":\"ad_58 in scope_1031: two_channel_publication_failure_rate 8.75% (35/400), meets <= 12%.\"},{\"source_id\":\"ad-limit_453\",\"detail\":\"ad_58 in scope_1031: effective 2026-04-07, max spend $0. Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3955\",\"detail\":\"ad_61 in scope_1032: 65 first_confirmed_two_channel_cross_post on $465.85 spend (cost_per_outcome=7.17).\"},{\"source_id\":\"secondary-report_1950\",\"detail\":\"ad_61 in scope_1032: two_channel_publication_failure_rate 9.21% (35/380), meets <= 12%.\"},{\"source_id\":\"ad-limit_455\",\"detail\":\"ad_61 in scope_1032: effective 2026-04-07, max spend $67. Approved local backup capacity.\"}]",
+    "rationale": "Fund ad_61 in US Pacific (scope_1032) using the remaining verified unallocated budget of USD 68, as ad_58 has zero remaining capacity (max spend USD 0.0) in US Eastern. Both candidates meet the two-channel publication failure rate limit of <= 12%."
+  }
+}

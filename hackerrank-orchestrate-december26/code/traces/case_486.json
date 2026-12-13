@@ -1,0 +1,55 @@
+{
+  "case_id": "case_486",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "started_at": "2026-12-13T11:55:15.686103+00:00",
+  "completed_at": "2026-12-13T11:55:26.301037+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-09-18",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_165",
+        "ad_63"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2337.7,
+      "apportioned_output_tokens": 321.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2337.7,
+    "apportioned_output_tokens": 321.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_486",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.25,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":4.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":24,\"denominator\":552}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":3.66,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":15,\"denominator\":410}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_165\",\"element\":\"Call to action (CTA) and copy opening\",\"proposed_change\":\"Maintain the revised CTA ('Learn More') and added opening copy from ad_165 across eligible regional placements.\",\"reference\":\"Eligible adults can open the fantasy app to see the Battle Royale format.\\nWant to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format. CTA: Learn More\",\"reason\":\"Variant ad_165 drastically improved performance over control ad_63, dropping cost per outcome from $6.75 to $3.25 while increasing outcomes to 189.\",\"source_id\":\"ab-test_486\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_486\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the ad copy and changed the CTA from 'Install Now' to 'Learn More'.\"],\"held_fixed\":[\"Shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"],\"finding\":\"Arm 2 (ad_165) outperformed control arm_01 (ad_63), achieving 189 qualifying outcomes at $3.25/outcome versus 91 outcomes at $6.75/outcome. Both met the <= 5% install eligibility rejection rate limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_486\",\"detail\":\"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, secondary limit install_eligibility_rejection_rate <= 5%, cutoff 2026-09-18.\"},{\"source_id\":\"scope_183\",\"detail\":\"Eligible designated area A Facebook facebook_feed (Eligible adults exploring their first fantasy football app); spend cap $140.\"},{\"source_id\":\"outcome-report_1274\",\"detail\":\"ad_165 in scope_183: 189 eligible_attributed_first_app_open on $614.18 spend (cost_per_outcome=3.25).\"},{\"source_id\":\"secondary-report_701\",\"detail\":\"ad_165 in scope_183: install_eligibility_rejection_rate 4.35% (24/552), meets <= 5%.\"},{\"source_id\":\"outcome-report_1272\",\"detail\":\"ad_63 in scope_183: 91 eligible_attributed_first_app_open on $614.18 spend (cost_per_outcome=6.75).\"},{\"source_id\":\"secondary-report_700\",\"detail\":\"ad_63 in scope_183: install_eligibility_rejection_rate 3.66% (15/410), meets <= 5%.\"},{\"source_id\":\"ab-test_486\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-09-13).\"},{\"source_id\":\"ad_165\",\"detail\":\"Confirmed superior performance in designated area A under scope_183.\"}]",
+    "rationale": "The account team can claim a significant efficiency gain driven by variant ad_165, which cut cost per outcome in half to $3.25 while generating 189 qualifying outcomes under scope_183. This successful creative edit can be repeated across matching iOS audiences in designated area A while maintaining an install eligibility rejection rate of 4.35% (passing the <= 5% limit)."
+  }
+}

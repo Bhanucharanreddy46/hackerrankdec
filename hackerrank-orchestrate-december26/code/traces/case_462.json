@@ -1,0 +1,48 @@
+{
+  "case_id": "case_462",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "started_at": "2026-12-13T11:55:09.200358+00:00",
+  "completed_at": "2026-12-13T11:55:25.256921+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-17",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 63,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2738.5,
+      "apportioned_output_tokens": 530.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2738.5,
+    "apportioned_output_tokens": 530.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_462",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_938\"},\"spend_usd\":994.18,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":176,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":1.96,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":11,\"denominator\":561}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"spend_usd\":994.18,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":110,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":2.53,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":18,\"denominator\":711}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_462\",\"detail\":\"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17.\"},{\"source_id\":\"scope_938\",\"detail\":\"Eligible Twin Cities Instagram instagram_feed (Gift buyers checking local pickup dates for Apple products); spend cap $10.\"},{\"source_id\":\"scope_939\",\"detail\":\"Eligible Chicago Instagram instagram_feed (Gift buyers checking local pickup dates for Apple products); no scope cap.\"},{\"source_id\":\"outcome-report_3680\",\"detail\":\"ad_09 in scope_938: 176 net_fulfilled_featured_apple_unit on $994.18 spend (max_confirmed_outcomes=176).\"},{\"source_id\":\"secondary-report_1820\",\"detail\":\"ad_09 in scope_938: late_gift_fulfillment_rate 1.96% (11/561), meets <= 6%.\"},{\"source_id\":\"ad-limit_355\",\"detail\":\"ad_09 in scope_938: effective 2026-12-16, max spend $0. Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3682\",\"detail\":\"ad_11 in scope_939: 110 net_fulfilled_featured_apple_unit on $994.18 spend (max_confirmed_outcomes=110).\"},{\"source_id\":\"secondary-report_1821\",\"detail\":\"ad_11 in scope_939: late_gift_fulfillment_rate 2.53% (18/711), meets <= 6%.\"},{\"source_id\":\"ad-limit_357\",\"detail\":\"ad_11 in scope_939: effective 2026-12-16, max spend $62. Approved local backup capacity.\"}]",
+    "rationale": "We can utilize exactly USD 63 of additional spend from the verified unallocated budget (capped by the approved local backup capacity of USD 62 for ad_11 in Chicago, as Twin Cities ad_09 has zero remaining capacity due to local pickup inventory limits). ad_11 successfully meets the secondary late gift fulfillment rate limit of 2.53% against the <= 6% threshold."
+  }
+}

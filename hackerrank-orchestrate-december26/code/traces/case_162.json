@@ -1,0 +1,55 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "started_at": "2026-12-13T12:05:08.610339+00:00",
+  "completed_at": "2026-12-13T12:05:14.058858+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-24",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_75",
+        "ad_76"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 4,
+      "calls_share": 0.25,
+      "ok": true,
+      "apportioned_input_tokens": 2797.5,
+      "apportioned_output_tokens": 158.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 4,
+    "calls_share": 0.25,
+    "ok": true,
+    "apportioned_input_tokens": 2797.5,
+    "apportioned_output_tokens": 158.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_162",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":42,\"denominator\":300}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":14.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":39,\"denominator\":273}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_162\",\"detail\":\"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, secondary limit dealer_no_show_rate <= 18%, cutoff 2026-04-24.\"},{\"source_id\":\"scope_1146\",\"detail\":\"Eligible Greater London Google Ads google_display (Local tradespeople weighing an electric van test drive); spend cap $155.\"},{\"source_id\":\"outcome-report_4310\",\"detail\":\"ad_75 in scope_1146: 72 attended_eligible_kangoo_e_tech_test_drive on $455.64 spend (cost_per_outcome=6.33).\"},{\"source_id\":\"secondary-report_2107\",\"detail\":\"ad_75 in scope_1146: dealer_no_show_rate 14% (42/300), meets <= 18%.\"},{\"source_id\":\"ad-limit_686\",\"detail\":\"ad_75 in scope_1146: effective 2026-04-23, max spend $155. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.\"},{\"source_id\":\"outcome-report_4312\",\"detail\":\"ad_76 in scope_1146: 72 attended_eligible_kangoo_e_tech_test_drive on $455.64 spend (cost_per_outcome=6.33).\"},{\"source_id\":\"secondary-report_2108\",\"detail\":\"ad_76 in scope_1146: dealer_no_show_rate 14.29% (39/273), meets <= 18%.\"},{\"source_id\":\"ad-limit_689\",\"detail\":\"ad_76 in scope_1146: effective 2026-04-23, max spend $155. Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.\"}]",
+    "rationale": "Ad 75 is selected because its copy asks how the electric trim fits a route, uses the 'Learn More' button, and retains the generic Kangoo Van title as required by the signed destination conditions. Fund Ad 75 up to its USD 155 cap, leaving USD 0 unallocated. Each eligible business is credited once upon attending an eligible Kangoo E-Tech test drive."
+  }
+}

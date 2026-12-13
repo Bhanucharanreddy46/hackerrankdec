@@ -1,0 +1,55 @@
+{
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "started_at": "2026-12-13T11:55:38.008171+00:00",
+  "completed_at": "2026-12-13T11:56:05.815318+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-28",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_131",
+        "ad_184"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2018.4,
+      "apportioned_output_tokens": 183.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2018.4,
+    "apportioned_output_tokens": 183.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_565",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_239\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_239\"},\"spend_usd\":615.9,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.89,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":315}},{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_239\"},\"spend_usd\":615.9,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.77,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":570}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_565\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The incumbent retains the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"arm_01 [ad_131]: $11.2/outcome ($615.9 spend, 55 outcomes), 8.89% first_sandbox_publish_failure_rate (28/315, passes <= 10%); arm_02 [ad_184 (delivery_694, delivery_695)]: $5.6/outcome ($615.9 spend, 110 outcomes), 8.77% first_sandbox_publish_failure_rate (50/570, passes <= 10%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_565\",\"detail\":\"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28.\"},{\"source_id\":\"scope_239\",\"detail\":\"Eligible Texas LinkedIn linkedin_feed (B2B marketers building their first Campaign Manager draft); spend cap $120.\"},{\"source_id\":\"outcome-report_1442\",\"detail\":\"ad_131 in scope_239: 55 verified_first_sandbox_campaign_published on $615.9 spend (cost_per_outcome=11.2).\"},{\"source_id\":\"secondary-report_791\",\"detail\":\"ad_131 in scope_239: first_sandbox_publish_failure_rate 8.89% (28/315), meets <= 10%.\"},{\"source_id\":\"outcome-report_1444\",\"detail\":\"ad_184 in scope_239: 110 verified_first_sandbox_campaign_published on $615.9 spend (cost_per_outcome=5.6).\"},{\"source_id\":\"outcome-report_1446\",\"detail\":\"ad_184 in scope_239: 110 verified_first_sandbox_campaign_published on $615.9 spend (cost_per_outcome=5.6).\"},{\"source_id\":\"secondary-report_792\",\"detail\":\"ad_184 in scope_239: first_sandbox_publish_failure_rate 8.77% (50/570), meets <= 10%.\"},{\"source_id\":\"secondary-report_793\",\"detail\":\"ad_184 in scope_239: first_sandbox_publish_failure_rate 8.77% (50/570), meets <= 10%.\"},{\"source_id\":\"ab-test_565\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-08-28).\"}]",
+    "rationale": "Texas should finance the newer LinkedIn sandbox ad variant ad_184 for the next enrollment because it achieves a superior cost per outcome of $5.60 compared to ad_131's $11.20, while comfortably passing the first-publication failure rate limit at 8.77%. The assigned-arm readout confirms both arms meet the secondary threshold, and ad_184's higher efficiency justifies its selection for the upcoming budget allocation."
+  }
+}

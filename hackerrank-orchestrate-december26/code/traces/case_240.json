@@ -1,0 +1,48 @@
+{
+  "case_id": "case_240",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "started_at": "2026-12-13T11:53:11.559452+00:00",
+  "completed_at": "2026-12-13T11:53:25.689896+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-10",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 4,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2696.4,
+      "apportioned_output_tokens": 315.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2696.4,
+    "apportioned_output_tokens": 315.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_240",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1184\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1184\"},\"spend_usd\":425.6,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":10,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":16,\"denominator\":160}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1184\"},\"spend_usd\":425.6,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.09,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":9.8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":20,\"denominator\":204}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_240\",\"detail\":\"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10.\"},{\"source_id\":\"scope_1184\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Developers preparing their first tested agent change); spend cap $125.\"},{\"source_id\":\"outcome-report_4418\",\"detail\":\"ad_135 in scope_1184: 76 first_submitted_review_of_passing_agent_change on $425.6 spend (cost_per_outcome=5.6).\"},{\"source_id\":\"secondary-report_2152\",\"detail\":\"ad_135 in scope_1184: first_exercise_test_failure_rate 10% (16/160), meets <= 12%.\"},{\"source_id\":\"outcome-report_4420\",\"detail\":\"ad_136 in scope_1184: 60 first_submitted_review_of_passing_agent_change on $425.6 spend (cost_per_outcome=7.09).\"},{\"source_id\":\"secondary-report_2153\",\"detail\":\"ad_136 in scope_1184: first_exercise_test_failure_rate 9.8% (20/204), meets <= 12%.\"},{\"source_id\":\"delivery_2106\",\"detail\":\"Reference extract for review of passing agent changes.\"}]",
+    "rationale": "The past campaign report does not provide a direct usable benchmark because the eligible Northeast candidate ad_135 achieved $5.60 per outcome with a 10% failure rate, while ineligible or out-of-scope variants cannot be booked. Spend the $125 allocation on ad_135 in scope_1184 to fund first submitted reviews of passing agent changes."
+  }
+}

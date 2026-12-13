@@ -1,0 +1,55 @@
+{
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "started_at": "2026-12-13T11:54:03.468349+00:00",
+  "completed_at": "2026-12-13T11:54:13.529764+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-06",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_13",
+        "ad_17"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2930.1,
+      "apportioned_output_tokens": 280.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2930.1,
+    "apportioned_output_tokens": 280.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_377",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.53,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":780}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.42,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":6.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":598}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_377\",\"detail\":\"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-06-06.\"},{\"source_id\":\"scope_1266\",\"detail\":\"Eligible Seattle Facebook facebook_feed (New iPhone customers checking the Starbucks Rewards offer); spend cap $130.\"},{\"source_id\":\"outcome-report_4657\",\"detail\":\"ad_12 in scope_1266: 256 first_fulfilled_attributed_app_order on $1414.72 spend (cost_per_outcome=5.53).\"},{\"source_id\":\"secondary-report_2246\",\"detail\":\"ad_12 in scope_1266: seven_day_uninstall_rate 7.69% (60/780), meets <= 10%.\"},{\"source_id\":\"outcome-report_4655\",\"detail\":\"ad_13 in scope_1266: 320 first_fulfilled_attributed_app_order on $1414.72 spend (cost_per_outcome=4.42).\"},{\"source_id\":\"secondary-report_2245\",\"detail\":\"ad_13 in scope_1266: seven_day_uninstall_rate 6.52% (39/598), meets <= 10%.\"},{\"source_id\":\"delivery_2218\",\"detail\":\"Reference extract confirms Starbucks ad delivery and fulfillment metrics.\"}]",
+    "rationale": "Starbucks ad_13 delivers a superior primary cost per outcome of $4.42 compared to ad_12 ($5.53) while maintaining a safe 6.52% uninstall rate. Client spend on ad_13 remains fully justified for first fulfilled orders. Dunkin peer creative demonstrates strong bundle presentation that can inform future engagement targets."
+  }
+}

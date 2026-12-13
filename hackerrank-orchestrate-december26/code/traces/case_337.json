@@ -1,0 +1,55 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "started_at": "2026-12-13T11:53:56.887863+00:00",
+  "completed_at": "2026-12-13T11:54:03.465145+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-21",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_149",
+        "ad_24"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2128.3,
+      "apportioned_output_tokens": 222.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2128.3,
+    "apportioned_output_tokens": 222.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_337",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_149\",\"scope\":{\"scope_id\":\"scope_144\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_149\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":7.26,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":45,\"denominator\":620}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":7.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":470}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_149\",\"element\":\"ad copy opening line\",\"proposed_change\":\"Retain the added opening line referencing duplicated API building to hook platform engineering leads.\",\"reference\":\"Teams building the same API twice?\",\"reason\":\"The A/B test confirms that adding this opening line (ad_149) substantially improved performance, dropping cost per confirmed guide download from $7.30 to $3.37 compared to control ad_24.\",\"source_id\":\"ad_149\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_337\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm_02 (ad_149) achieved $3.37 per outcome across 156 qualifying outcomes with a 7.26% failed delivery rate, outperforming control arm_01 (ad_24) at $7.30 per outcome and 72 outcomes.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_337\",\"detail\":\"Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-02-21.\"},{\"source_id\":\"scope_144\",\"detail\":\"Eligible United States LinkedIn linkedin_feed (Platform engineering leads reviewing API ownership); spend cap $140.\"},{\"source_id\":\"outcome-report_1156\",\"detail\":\"ad_149 in scope_144: 156 unique_confirmed_intended_guide_download on $525.42 spend (cost_per_outcome=3.37).\"},{\"source_id\":\"secondary-report_640\",\"detail\":\"ad_149 in scope_144: failed_guide_delivery_rate 7.26% (45/620), meets <= 8%.\"},{\"source_id\":\"outcome-report_1154\",\"detail\":\"ad_24 in scope_144: 72 unique_confirmed_intended_guide_download on $525.42 spend (cost_per_outcome=7.3).\"},{\"source_id\":\"secondary-report_639\",\"detail\":\"ad_24 in scope_144: failed_guide_delivery_rate 7.45% (35/470), meets <= 8%.\"},{\"source_id\":\"ab-test_337\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-01-21).\"}]",
+    "rationale": "We can claim that adding an opening line to the ad copy successfully improved unique intended PDF downloads while maintaining a compliant failed guide delivery rate of 7.26%. This winning creative edit can be repeated across engineering-focused campaigns on LinkedIn targeting similar platform engineering leads."
+  }
+}

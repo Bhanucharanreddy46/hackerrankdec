@@ -1,0 +1,55 @@
+{
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "started_at": "2026-12-13T11:53:36.234540+00:00",
+  "completed_at": "2026-12-13T11:53:44.037298+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-28",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_41",
+        "ad_44"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2051.5,
+      "apportioned_output_tokens": 148.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2051.5,
+    "apportioned_output_tokens": 148.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_283",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1210\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1210\"},\"spend_usd\":1349.4,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":507}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1210\"},\"spend_usd\":1349.4,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":45,\"denominator\":567}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"Messaging feature preview\",\"proposed_change\":\"Incorporate active chat preview badges and messaging highlights similar to peer ad_44.\",\"reference\":\"HiLight messaging feature preview\",\"reason\":\"Leverages familiar chat and messaging indicators to engage switchers.\",\"source_id\":\"ad_44\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_283\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, cutoff 2026-03-28.\"},{\"source_id\":\"scope_1210\",\"detail\":\"Eligible California Facebook facebook_feed (Fold8 shoppers checking how to move photos and files); spend cap $160.\"},{\"source_id\":\"outcome-report_4494\",\"detail\":\"ad_41 in scope_1210: 195 retained_eligible_fold8_switcher_order on $1349.4 spend (cost_per_outcome=6.92).\"},{\"source_id\":\"secondary-report_2185\",\"detail\":\"ad_41 in scope_1210: eligible_fold8_return_rate 7.69% (39/507), meets <= 10%.\"},{\"source_id\":\"outcome-report_4496\",\"detail\":\"ad_42 in scope_1210: 143 retained_eligible_fold8_switcher_order on $1349.4 spend (cost_per_outcome=9.44).\"},{\"source_id\":\"secondary-report_2186\",\"detail\":\"ad_42 in scope_1210: eligible_fold8_return_rate 7.94% (45/567), meets <= 10%.\"},{\"source_id\":\"delivery_2143\",\"detail\":\"Reference extract for Fold8 switcher orders.\"}]",
+    "rationale": "Google Pixel ads provide a useful engagement reference for messaging features, but client spend should be concentrated on ad_41 for retained Fold8 switcher orders where cost per outcome is confirmed at $6.92."
+  }
+}

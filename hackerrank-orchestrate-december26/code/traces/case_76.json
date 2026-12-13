@@ -1,0 +1,48 @@
+{
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "started_at": "2026-12-13T11:51:17.843285+00:00",
+  "completed_at": "2026-12-13T11:51:32.786662+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-11",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2589.9,
+      "apportioned_output_tokens": 332.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2589.9,
+    "apportioned_output_tokens": 332.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_76",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_353\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_353\"},\"spend_usd\":1234.08,\"qualifying_outcomes\":288,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"unit\":\"percent\",\"value\":83.33,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":88,\"meets_limit\":false,\"numerator\":90,\"denominator\":108}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_353\"},\"spend_usd\":1234.08,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"unit\":\"percent\",\"value\":88.18,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":88,\"meets_limit\":true,\"numerator\":97,\"denominator\":110}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_76\",\"detail\":\"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit approved_poster_share_of_qr_entries >= 88%, cutoff 2026-12-11.\"},{\"source_id\":\"scope_353\",\"detail\":\"Eligible Greater London YouTube youtube_in_feed (Adults near a participating poster who viewed the claim instructions); spend cap $135.\"},{\"source_id\":\"outcome-report_1710\",\"detail\":\"ad_21 in scope_353: 288 confirmed_eligible_gift_claim on $1234.08 spend (cost_per_outcome=4.29).\"},{\"source_id\":\"secondary-report_2511\",\"detail\":\"ad_21 in scope_353: approved_poster_share_of_qr_entries 83.33% (90/108), misses >= 88%.\"},{\"source_id\":\"outcome-report_1712\",\"detail\":\"ad_23 in scope_353: 192 confirmed_eligible_gift_claim on $1234.08 spend (cost_per_outcome=6.43).\"},{\"source_id\":\"secondary-report_2512\",\"detail\":\"ad_23 in scope_353: approved_poster_share_of_qr_entries 88.18% (97/110), meets >= 88%.\"}]",
+    "rationale": "Cadbury's London budget is fully allocated to ad_23 ($135). Ad_23 achieves an audited approved poster share of QR entries of 88.18% (meeting the >= 88% requirement), with a cost per confirmed gift claim of $6.43. In contrast, ad_21 fails the secondary limit at 83.33%. Therefore, ad_23 is the correct unit to support."
+  }
+}

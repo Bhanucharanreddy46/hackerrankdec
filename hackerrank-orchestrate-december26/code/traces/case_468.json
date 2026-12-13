@@ -1,0 +1,48 @@
+{
+  "case_id": "case_468",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "started_at": "2026-12-13T11:55:13.950933+00:00",
+  "completed_at": "2026-12-13T11:55:20.126088+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-18",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2104.1,
+      "apportioned_output_tokens": 134.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2104.1,
+    "apportioned_output_tokens": 134.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_468",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"spend_usd\":804.1,\"qualifying_outcomes\":253,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":9821.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":336}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_948\"},\"spend_usd\":804.1,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":7049.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":4.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":11,\"denominator\":253}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_468\",\"detail\":\"Budget $155, objective net_value on retained_eligible_coastal_collection_order, secondary limit coastal_collection_return_rate <= 8%, cutoff 2026-06-18.\"},{\"source_id\":\"scope_947\",\"detail\":\"Eligible New York Instagram instagram_stories (Audio shoppers checking whether the Coastal finish can ship locally); spend cap $155.\"},{\"source_id\":\"scope_948\",\"detail\":\"Eligible Massachusetts Instagram instagram_stories (Audio shoppers checking whether the Coastal finish can ship locally); spend cap $125.\"},{\"source_id\":\"outcome-report_3707\",\"detail\":\"ad_123 in scope_947: 253 retained_eligible_coastal_collection_order on $804.1 spend (net_value=9821.9).\"},{\"source_id\":\"secondary-report_1833\",\"detail\":\"ad_123 in scope_947: coastal_collection_return_rate 4.76% (16/336), meets <= 8%.\"},{\"source_id\":\"ad-limit_365\",\"detail\":\"ad_123 in scope_947: effective 2026-06-17, max spend $155. Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3709\",\"detail\":\"ad_124 in scope_948: 187 retained_eligible_coastal_collection_order on $804.1 spend (net_value=7049.9).\"},{\"source_id\":\"secondary-report_1834\",\"detail\":\"ad_124 in scope_948: coastal_collection_return_rate 4.35% (11/253), meets <= 8%.\"},{\"source_id\":\"ad-limit_367\",\"detail\":\"ad_124 in scope_948: effective 2026-06-17, max spend $77. Approved local backup capacity.\"}]",
+    "rationale": "We can use the $155 approved spend for New York via ad_123 on scope_947, which generates $9,821.90 in net value with a 4.76% return rate well below the 8% limit. Massachusetts (ad_124) has an approved local backup capacity of $77, but the primary New York allocation utilizes the full $155 budget update with confirmed stock availability."
+  }
+}

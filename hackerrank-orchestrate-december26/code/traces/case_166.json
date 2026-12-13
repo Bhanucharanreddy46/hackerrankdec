@@ -1,0 +1,55 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "started_at": "2026-12-13T11:51:43.103329+00:00",
+  "completed_at": "2026-12-13T11:51:51.690735+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-07",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_113",
+        "ad_179"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2422.3,
+      "apportioned_output_tokens": 253.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2422.3,
+    "apportioned_output_tokens": 253.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_166",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":99,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.61,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":99,\"denominator\":1125}},{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.54,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":738}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_179\",\"element\":\"opening line\",\"proposed_change\":\"Add the opening instruction 'Run the required workflow before publishing your first project.'\",\"reason\":\"Arm 2 (ad_179) achieved a significantly better cost per verified outcome ($4.67 vs $10.61 on control ad_113) by prepending this workflow instruction.\",\"source_id\":\"ad_179\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_166\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy ('Run the required workflow before publishing your first project.').\"],\"held_fixed\":[\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"arm_01 [ad_113]: $10.61/outcome ($1050.3 spend, 99 outcomes), 8.8% secondary failure rate (passes <= 10%); arm_02 [ad_179]: $4.67/outcome ($1050.3 spend, 225 outcomes), 8.54% secondary failure rate (passes <= 10%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_166\",\"detail\":\"Budget $145, objective cost_per_outcome on verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07.\"},{\"source_id\":\"scope_223\",\"detail\":\"Eligible Northeast YouTube youtube_in_feed (New builders working from the supplied Lovable brief); spend cap $145.\"},{\"source_id\":\"outcome-report_1394\",\"detail\":\"ad_113 in scope_223: 99 verified_first_published_working_project on $1050.3 spend (cost_per_outcome=10.61).\"},{\"source_id\":\"secondary-report_764\",\"detail\":\"ad_113 in scope_223: post_publish_verification_failure_rate 8.8% (99/1125), meets <= 10%.\"},{\"source_id\":\"outcome-report_1396\",\"detail\":\"ad_179 in scope_223: 225 verified_first_published_working_project on $1050.3 spend (cost_per_outcome=4.67).\"},{\"source_id\":\"secondary-report_765\",\"detail\":\"ad_179 in scope_223: post_publish_verification_failure_rate 8.54% (63/738), meets <= 10%.\"},{\"source_id\":\"ab-test_166\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2025-12-12).\"}]",
+    "rationale": "We can claim 225 verified first published working projects from ad_179 at a cost of $4.67 per outcome, meeting the secondary limit of 8.54% verification failure rate. We can repeat this success in the Northeast scope where ad_179 operated. The unallocated budget of USD 0 remains held back, and no further funds are spent on the failing control ad_113."
+  }
+}

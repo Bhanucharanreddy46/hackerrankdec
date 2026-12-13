@@ -1,0 +1,48 @@
+{
+  "case_id": "case_574",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "started_at": "2026-12-13T11:55:38.008171+00:00",
+  "completed_at": "2026-12-13T11:56:05.818239+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-14",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2018.4,
+      "apportioned_output_tokens": 183.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2018.4,
+    "apportioned_output_tokens": 183.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_574",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1027\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1027\"},\"spend_usd\":618.48,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"percent\",\"value\":5.71,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":280}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1028\"},\"spend_usd\":618.48,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.03,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":560}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_574\",\"detail\":\"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, secondary limit eligible_case_return_rate <= 10%, cutoff 2026-05-14.\"},{\"source_id\":\"scope_1027\",\"detail\":\"Eligible Mumbai Facebook facebook_feed (Compatible iPhone owners checking delivery by PIN code); spend cap $150.\"},{\"source_id\":\"scope_1028\",\"detail\":\"Eligible Delhi NCR Facebook facebook_feed (Compatible iPhone owners checking delivery by PIN code); spend cap $150.\"},{\"source_id\":\"outcome-report_3942\",\"detail\":\"ad_33 in scope_1027: 136 retained_eligible_stack_case_order on $618.48 spend (cost_per_outcome=4.55).\"},{\"source_id\":\"secondary-report_1944\",\"detail\":\"ad_33 in scope_1027: eligible_case_return_rate 5.71% (16/280), meets <= 10%.\"},{\"source_id\":\"ad-limit_447\",\"detail\":\"ad_33 in scope_1027: effective 2026-05-13, max spend $150. Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3944\",\"detail\":\"ad_34 in scope_1028: 88 retained_eligible_stack_case_order on $618.48 spend (cost_per_outcome=7.03).\"},{\"source_id\":\"secondary-report_1945\",\"detail\":\"ad_34 in scope_1028: eligible_case_return_rate 7.14% (40/560), meets <= 10%.\"},{\"source_id\":\"ad-limit_449\",\"detail\":\"ad_34 in scope_1028: effective 2026-05-13, max spend $75. Approved local backup capacity.\"}]",
+    "rationale": "We can allocate the additional $150 to ad_33 under scope 1027 for Mumbai pin codes, supported by updated local operations approval and a confirmed cap. Ad_33 achieves 136 qualifying outcomes at a cost of $4.55 per outcome with a return rate of 5.71%, successfully satisfying the secondary limit of <=10%."
+  }
+}

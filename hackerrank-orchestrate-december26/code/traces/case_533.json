@@ -1,0 +1,55 @@
+{
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "started_at": "2026-12-13T11:55:27.824455+00:00",
+  "completed_at": "2026-12-13T11:55:38.005720+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-03-24",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 10,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_41",
+        "ad_42"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2561.7,
+      "apportioned_output_tokens": 247.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2561.7,
+    "apportioned_output_tokens": 247.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_533",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1442\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1443\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1442\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":242,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.63,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":360}},{\"ad_variant_id\":\"ad_45\",\"scope\":{\"scope_id\":\"scope_1442\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":330,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":15,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":105,\"denominator\":700}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1443\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":585}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Current rollout ad_41 with standard copy\",\"Arm B: Creative variant showing exact workflow earlier\"],\"varied\":[\"Showing the exact migration workflow earlier in the video asset\"],\"held_fixed\":[\"Target audience, California and Texas regions, Instagram Stories placement, offer, and destination\"],\"decision_rule\":\"Adopt Arm B if cost per retained Fold8 switcher order is lower and return rate satisfies the <= 10% limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_533\",\"detail\":\"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, cutoff 2026-03-24.\"},{\"source_id\":\"scope_1442\",\"detail\":\"Eligible California Instagram instagram_stories (People switching to Fold8 who want to keep their chats); no scope cap.\"},{\"source_id\":\"scope_1443\",\"detail\":\"Eligible Texas Instagram instagram_stories (People switching to Fold8 who want to keep their chats); spend cap $135.\"},{\"source_id\":\"outcome-report_5138\",\"detail\":\"ad_41 in scope_1442: 242 retained_eligible_fold8_switcher_order on $1121.01 spend (cost_per_outcome=4.63).\"},{\"source_id\":\"secondary-report_2462\",\"detail\":\"ad_41 in scope_1442: eligible_fold8_return_rate 5.56% (20/360), meets <= 10%.\"},{\"source_id\":\"ad-limit_606\",\"detail\":\"ad_41 in scope_1442: effective 2026-03-23, max spend $60. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5142\",\"detail\":\"ad_45 in scope_1442: 330 retained_eligible_fold8_switcher_order on $1121.01 spend (cost_per_outcome=3.4).\"},{\"source_id\":\"secondary-report_2464\",\"detail\":\"ad_45 in scope_1442: eligible_fold8_return_rate 15% (105/700), misses <= 10%.\"},{\"source_id\":\"outcome-report_5140\",\"detail\":\"ad_42 in scope_1443: 165 retained_eligible_fold8_switcher_order on $1121.01 spend (cost_per_outcome=6.79).\"},{\"source_id\":\"secondary-report_2463\",\"detail\":\"ad_42 in scope_1443: eligible_fold8_return_rate 6.67% (39/585), meets <= 10%.\"},{\"source_id\":\"ad-limit_607\",\"detail\":\"ad_42 in scope_1443: effective 2026-03-23, max spend $90. Current signed spend clearance for this placement.\"}]",
+    "rationale": "Split the $160 budget across approved markets by maintaining the verified allocations of $60 to ad_41 in California and $90 to ad_42 in Texas, holding back the remaining $10 unallocated budget. The proposed creative comparison regarding showing the exact workflow earlier should not affect today's spend because the test is still awaiting approval and cannot be booked until cleared. Both approved variants meet the primary and secondary criteria."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "started_at": "2026-12-13T11:53:56.887863+00:00",
+  "completed_at": "2026-12-13T11:54:03.466609+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-03",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2128.3,
+      "apportioned_output_tokens": 222.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2128.3,
+    "apportioned_output_tokens": 222.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_343",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":249.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":52,\"denominator\":650}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":417.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":7.23,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":664}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_343\",\"detail\":\"Budget $160, objective net_value on fulfilled_eligible_first_grocery_order, secondary limit substitution_rate <= 10%, cutoff 2026-07-03.\"},{\"source_id\":\"scope_500\",\"detail\":\"Eligible Atlanta Facebook facebook_feed (First-time shoppers pricing their weekly grocery basket); spend cap $160.\"},{\"source_id\":\"outcome-report_2230\",\"detail\":\"ad_81 in scope_500: 176 fulfilled_eligible_first_grocery_order on $683.04 spend (net_value=249.76).\"},{\"source_id\":\"secondary-report_1144\",\"detail\":\"ad_81 in scope_500: substitution_rate 8% (52/650), meets <= 10%.\"},{\"source_id\":\"ad-limit_755\",\"detail\":\"ad_81 in scope_500: effective 2026-07-02, max spend $160. Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_2232\",\"detail\":\"ad_82 in scope_500: 128 fulfilled_eligible_first_grocery_order on $683.04 spend (net_value=417.76).\"},{\"source_id\":\"secondary-report_1145\",\"detail\":\"ad_82 in scope_500: substitution_rate 7.23% (48/664), meets <= 10%.\"},{\"source_id\":\"ad-limit_757\",\"detail\":\"ad_82 in scope_500: effective 2026-07-02, max spend $160. Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}]",
+    "rationale": "For ad_81, projected qualifying outcomes are floor(160 * (176 / 683.04)) = 41; total contribution before incentive is 41 * $6.10 = $250.10, minus incentives (41 * $0.80 = $32.80) and reservation price ($160) yields a net value of $57.30. For ad_82, projected outcomes are floor(160 * (128 / 683.04)) = 29; total contribution before incentive is 29 * $9.40 = $272.60, minus incentives (29 * $0.80 = $23.20) and reservation price ($160) yields $89.40. Ad_82 offers the larger net contribution and should be funded for the $160 Atlanta reservation."
+  }
+}

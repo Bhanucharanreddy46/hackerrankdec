@@ -1,0 +1,48 @@
+{
+  "case_id": "case_400",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "started_at": "2026-12-13T11:54:10.233042+00:00",
+  "completed_at": "2026-12-13T11:54:21.497638+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-20",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2285.8,
+      "apportioned_output_tokens": 353.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2285.8,
+    "apportioned_output_tokens": 353.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_400",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_902\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_902\"},\"spend_usd\":631.86,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":432}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_903\"},\"spend_usd\":631.86,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.73,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":33,\"denominator\":576}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_400\",\"detail\":\"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-08-20.\"},{\"source_id\":\"scope_902\",\"detail\":\"Eligible Northeast LinkedIn linkedin_feed (Data center planners comparing power and rack requirements); no scope cap.\"},{\"source_id\":\"scope_903\",\"detail\":\"Eligible West Coast LinkedIn linkedin_feed (Data center planners comparing power and rack requirements); spend cap $95.\"},{\"source_id\":\"outcome-report_3569\",\"detail\":\"ad_46 in scope_902: 108 unique_confirmed_ai_factory_guide_download on $631.86 spend (cost_per_outcome=5.85).\"},{\"source_id\":\"secondary-report_1767\",\"detail\":\"ad_46 in scope_902: failed_guide_delivery_rate 5.56% (24/432), meets <= 8%.\"},{\"source_id\":\"ad-limit_325\",\"detail\":\"ad_46 in scope_902: effective 2026-08-19, max spend $120. Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3571\",\"detail\":\"ad_47 in scope_903: 72 unique_confirmed_ai_factory_guide_download on $631.86 spend (cost_per_outcome=8.78).\"},{\"source_id\":\"secondary-report_1768\",\"detail\":\"ad_47 in scope_903: failed_guide_delivery_rate 5.73% (33/576), meets <= 8%.\"},{\"source_id\":\"ad-limit_327\",\"detail\":\"ad_47 in scope_903: effective 2026-08-19, max spend $60. Approved local backup capacity.\"}]",
+    "rationale": "USD 120 can be used for ad_46 based on the updated operations approval limit for the Northeast placement. Unallocated budget is verified at USD 0, preventing any further spend expansion. Ad_46 successfully meets the secondary failed guide delivery rate limit of 5.56% against the 8% cap."
+  }
+}

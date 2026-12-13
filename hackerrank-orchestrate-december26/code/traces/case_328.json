@@ -1,0 +1,55 @@
+{
+  "case_id": "case_328",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "started_at": "2026-12-13T11:53:52.480551+00:00",
+  "completed_at": "2026-12-13T11:53:58.168786+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-14",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_117",
+        "ad_118"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2266.1,
+      "apportioned_output_tokens": 106.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2266.1,
+    "apportioned_output_tokens": 106.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_328",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1409\"},\"allocation_usd\":90},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1410\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1409\"},\"spend_usd\":751.77,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":18,\"denominator\":279}},{\"ad_variant_id\":\"ad_121\",\"scope\":{\"scope_id\":\"scope_1409\"},\"spend_usd\":751.77,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":14.94,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":91,\"denominator\":609}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1410\"},\"spend_usd\":751.77,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":27,\"denominator\":405}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_328\",\"detail\":\"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, secondary limit eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-14.\"},{\"source_id\":\"scope_1409\",\"detail\":\"Eligible California Instagram instagram_feed (Open-ear shoppers comparing earbuds for work calls); no scope cap.\"},{\"source_id\":\"scope_1410\",\"detail\":\"Eligible Florida Instagram instagram_feed (Open-ear shoppers comparing earbuds for work calls); spend cap $130.\"},{\"source_id\":\"outcome-report_5062\",\"detail\":\"ad_117 in scope_1409: 198 retained_eligible_soundgear_clips_order on $751.77 spend (cost_per_outcome=3.8).\"},{\"source_id\":\"secondary-report_2424\",\"detail\":\"ad_117 in scope_1409: eligible_soundgear_clips_return_rate 6.45% (18/279), meets <= 10%.\"},{\"source_id\":\"ad-limit_542\",\"detail\":\"ad_117 in scope_1409: effective 2026-07-13, max spend $90. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5066\",\"detail\":\"ad_121 in scope_1409: 270 retained_eligible_soundgear_clips_order on $751.77 spend (cost_per_outcome=2.78).\"},{\"source_id\":\"secondary-report_2426\",\"detail\":\"ad_121 in scope_1409: eligible_soundgear_clips_return_rate 14.94% (91/609), misses <= 10%.\"},{\"source_id\":\"outcome-report_5064\",\"detail\":\"ad_118 in scope_1410: 135 retained_eligible_soundgear_clips_order on $751.77 spend (cost_per_outcome=5.57).\"},{\"source_id\":\"secondary-report_2425\",\"detail\":\"ad_118 in scope_1410: eligible_soundgear_clips_return_rate 6.67% (27/405), meets <= 10%.\"},{\"source_id\":\"ad-limit_543\",\"detail\":\"ad_118 in scope_1410: effective 2026-07-13, max spend $85. Current signed spend clearance for this placement.\"}]",
+    "rationale": "We should split the $150 budget across the two approved markets with USD 90 allocated to ad_117 in California and USD 60 to ad_118 in Florida. The proposed creative test comparing the ear fit in the first shot is awaiting approval and does not affect today's spend."
+  }
+}

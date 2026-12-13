@@ -1,0 +1,48 @@
+{
+  "case_id": "case_607",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "started_at": "2026-12-13T11:56:14.377126+00:00",
+  "completed_at": "2026-12-13T11:56:25.553417+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-08",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 4,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2606.7,
+      "apportioned_output_tokens": 294.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2606.7,
+    "apportioned_output_tokens": 294.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_607",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1367\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1367\"},\"spend_usd\":903.21,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":5.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":22,\"denominator\":407}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1367\"},\"spend_usd\":903.21,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":33,\"denominator\":561}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_607\",\"detail\":\"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, secondary limit invalid_estimate_rate <= 8%, cutoff 2026-11-08.\"},{\"source_id\":\"scope_1367\",\"detail\":\"Eligible California Facebook facebook_feed (iPhone shoppers comparing trade-in values for an upgrade); spend cap $155.\"},{\"source_id\":\"outcome-report_4941\",\"detail\":\"ad_37 in scope_1367: 165 first_completed_eligible_trade_in_estimate on $903.21 spend (cost_per_outcome=5.47).\"},{\"source_id\":\"secondary-report_2365\",\"detail\":\"ad_37 in scope_1367: invalid_estimate_rate 5.41% (22/407), meets <= 8%.\"},{\"source_id\":\"outcome-report_4943\",\"detail\":\"ad_38 in scope_1367: 121 first_completed_eligible_trade_in_estimate on $903.21 spend (cost_per_outcome=7.46).\"},{\"source_id\":\"secondary-report_2366\",\"detail\":\"ad_38 in scope_1367: invalid_estimate_rate 5.88% (33/561), meets <= 8%.\"},{\"source_id\":\"delivery_2356\",\"detail\":\"Reference extract used for past campaign review.\"}]",
+    "rationale": "A past campaign report provides helpful contextual benchmarks for trade-in funnels, but cannot be directly booked because the eligible scope and active budget allocations are strictly bound to current campaign parameters. Spend the verified USD 155 allocation on ad_37 within scope_1367, which successfully achieved 165 completed eligible trade-in estimates at $5.47 per outcome with an invalid estimate rate of 5.41% (well below the 8% limit)."
+  }
+}

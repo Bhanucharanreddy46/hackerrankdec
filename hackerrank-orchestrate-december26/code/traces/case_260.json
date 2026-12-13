@@ -1,0 +1,54 @@
+{
+  "case_id": "case_260",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "started_at": "2026-12-13T11:53:25.693836+00:00",
+  "completed_at": "2026-12-13T11:53:36.233449+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-19",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 60,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_47"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2121.2,
+      "apportioned_output_tokens": 205.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2121.2,
+    "apportioned_output_tokens": 205.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_260",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":160.35,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":290}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":190.41,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.31,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":226}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"ad_copy and creative framing\",\"proposed_change\":\"Revise copy to emphasize ROI and specific infrastructure capacity metrics similar to ad_47.\",\"reference\":\"guide_form_submitted count of 290 with pending primary outcome settling on 2026-08-23\",\"reason\":\"The current cohort for ad_46 has a settled primary outcome count of zero as of the reporting cutoff, triggering the requirement for a follow-up creative test.\",\"source_id\":\"ad_46\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_260\",\"detail\":\"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-08-19.\"},{\"source_id\":\"scope_457\",\"detail\":\"Eligible Northeast Facebook facebook_feed (Infrastructure teams pricing their first DGX deployment); spend cap $120.\"},{\"source_id\":\"outcome-report_2082\",\"detail\":\"ad_46 in scope_457: outcome pending (settles 2026-08-23).\"},{\"source_id\":\"secondary-report_1079\",\"detail\":\"ad_46 in scope_457: failed_guide_delivery_rate 5.52% (16/290), meets <= 8%.\"},{\"source_id\":\"outcome-report_2081\",\"detail\":\"ad_47 in scope_457: 36 unique_confirmed_ai_factory_guide_download on $190.41 spend (cost_per_outcome=5.29).\"},{\"source_id\":\"secondary-report_1080\",\"detail\":\"ad_47 in scope_457: failed_guide_delivery_rate 5.31% (12/226), meets <= 8%.\"},{\"source_id\":\"ad-limit_98\",\"detail\":\"ad_47 in scope_457: effective 2026-08-18, max spend $60. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We can commit the remaining $60 unallocated budget to the proven ad_47 in the Northeast. Because ad_46 has a settled primary outcome count of zero, we must recommend a follow-up creative test for ad_46 while letting its current cohort settle through 2026-08-23."
+  }
+}

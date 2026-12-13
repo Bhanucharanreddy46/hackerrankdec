@@ -1,0 +1,48 @@
+{
+  "case_id": "case_609",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "started_at": "2026-12-13T11:56:14.377126+00:00",
+  "completed_at": "2026-12-13T11:56:25.554646+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-11",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 65,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2606.7,
+      "apportioned_output_tokens": 294.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2606.7,
+    "apportioned_output_tokens": 294.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_609",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_646\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_646\"},\"spend_usd\":106.09,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":10.53,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":10,\"denominator\":95}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_646\"},\"spend_usd\":106.09,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":9.82,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":11,\"denominator\":112}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_609\",\"detail\":\"Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, secondary limit workflow_verification_failure_rate <= 12%, cutoff 2026-11-11.\"},{\"source_id\":\"scope_646\",\"detail\":\"Eligible Northeast LinkedIn linkedin_feed (New Copilot app users checking their first workflow result); spend cap $130.\"},{\"source_id\":\"outcome-report_2732\",\"detail\":\"ad_139 in scope_646: outcome pending (settles 2026-11-15).\"},{\"source_id\":\"secondary-report_1367\",\"detail\":\"ad_139 in scope_646: workflow_verification_failure_rate 10.53% (10/95), meets <= 12%.\"},{\"source_id\":\"outcome-report_2731\",\"detail\":\"ad_140 in scope_646: 12 first_verified_assigned_workflow_after_install on $106.09 spend (cost_per_outcome=8.84).\"},{\"source_id\":\"secondary-report_1368\",\"detail\":\"ad_140 in scope_646: workflow_verification_failure_rate 9.82% (11/112), meets <= 12%.\"},{\"source_id\":\"ad-limit_126\",\"detail\":\"ad_140 in scope_646: effective 2026-11-10, max spend $65. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We cannot commit the remaining USD 65 unallocated budget today to ad_139 because its primary metric status is pending and requires confirmation after settlement on 2026-11-15, violating the requirement of at least 10 confirmed outcomes before funding an unproven option. Instead, all available unallocated budget is held back, and spending should respect the approved ceiling for ad_140."
+  }
+}

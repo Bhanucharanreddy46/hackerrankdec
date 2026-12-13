@@ -1,0 +1,55 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "started_at": "2026-12-13T11:51:51.694646+00:00",
+  "completed_at": "2026-12-13T11:52:02.056083+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-16",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_200",
+        "ad_201"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2677.6,
+      "apportioned_output_tokens": 285.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2677.6,
+    "apportioned_output_tokens": 285.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_192",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":13.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":300}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.94,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":315}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"opening shot\",\"proposed_change\":\"Incorporate a clearer side-on view of the blue open-ear clip earlier in the sequence.\",\"reference\":\"00:31.7–00:33\",\"reason\":\"Segment video metrics show strong engagement during the latter half of the clip, and highlighting the fit sooner can boost initial conversion rates.\",\"source_id\":\"video-segment_561\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_192\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Presented ad catalog and delivery playback window treatments (ad_201 vs ad_200).\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"],\"finding\":\"Arm_01 (ad_201) achieved $9.94 per outcome ($685.71 spend, 69 outcomes) with a 6.35% return rate, outperforming arm_02 (ad_200) at $13.45 per outcome ($685.71 spend, 51 outcomes) and a 6.67% return rate; both successfully met the <= 10% secondary limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Rollout-ready ad_201 with standard opening\",\"Arm B: ad_201 with an early side-on fit highlight\"],\"varied\":[\"Early side-on fit visual timing\"],\"held_fixed\":[\"Approved cue, audience, placement, offer, destination, and CTA\"],\"decision_rule\":\"Select the arm yielding lower cost per retained order while meeting the <= 10% return rate limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_192\",\"detail\":\"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, secondary limit eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-16.\"},{\"source_id\":\"scope_1161\",\"detail\":\"Eligible California Instagram instagram_feed (Shoppers comparing open-ear earbuds for calls); spend cap $150.\"},{\"source_id\":\"outcome-report_5236\",\"detail\":\"ad_200 in scope_1161: 51 retained_eligible_soundgear_clips_order on $685.71 spend (cost_per_outcome=13.45).\"},{\"source_id\":\"secondary-report_2125\",\"detail\":\"ad_200 in scope_1161: eligible_soundgear_clips_return_rate 6.67% (20/300), meets <= 10%.\"},{\"source_id\":\"ad-limit_825\",\"detail\":\"ad_200 in scope_1161: effective 2026-07-15, max spend $150. Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5237\",\"detail\":\"ad_201 in scope_1161: 69 retained_eligible_soundgear_clips_order on $685.71 spend (cost_per_outcome=9.94).\"},{\"source_id\":\"secondary-report_2126\",\"detail\":\"ad_201 in scope_1161: eligible_soundgear_clips_return_rate 6.35% (20/315), meets <= 10%.\"},{\"source_id\":\"ad-limit_826\",\"detail\":\"ad_201 in scope_1161: effective 2026-07-15, max spend $150. Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_192\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-07-15).\"}]",
+    "rationale": "We can buy version ad_201 for the California open-ear placement as it achieved a superior $9.94 cost per outcome compared to ad_200's $13.45. The completed trial established that ad_201 generated 69 qualifying outcomes with a 6.35% return rate, easily clearing the 10% threshold. To test a single creative edit next, we propose comparing the rollout-ready ad against an early-fit highlight while keeping all other parameters fixed."
+  }
+}

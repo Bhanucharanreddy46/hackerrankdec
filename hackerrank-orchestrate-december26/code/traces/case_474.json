@@ -1,0 +1,55 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "started_at": "2026-12-13T11:55:15.686103+00:00",
+  "completed_at": "2026-12-13T11:55:26.297577+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-20",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_123",
+        "ad_182"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2337.7,
+      "apportioned_output_tokens": 321.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2337.7,
+    "apportioned_output_tokens": 321.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_474",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3725.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":6.61,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":605}},{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":6749.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":7.53,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":56,\"denominator\":744}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_182\",\"element\":\"Opening line and headline copy\",\"proposed_change\":\"Maintain the revised opening line introduced in variant ad_182 across active campaigns in New York.\",\"reference\":\"Check availability for the Coastal Collection open earbuds first.\\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\"reason\":\"Variant ad_182 successfully decreased cost per outcome to $3.65 (generating 176 outcomes) while keeping the return rate at 7.53% (passing the <= 8% limit).\",\"source_id\":\"ab-test_474\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_474\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (\\\"Check availability for the Coastal Collection open earbuds first.\\\").\"],\"held_fixed\":[\"Shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm 2 (ad_182) outperformed control (ad_123) with 176 outcomes at $3.65/outcome versus 104 outcomes at $6.18/outcome. Both arms met the <= 8% return rate limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_474\",\"detail\":\"Budget $155, objective net_value on retained_eligible_coastal_collection_order, secondary limit coastal_collection_return_rate <= 8%, cutoff 2026-06-20.\"},{\"source_id\":\"scope_231\",\"detail\":\"Eligible New York Instagram instagram_feed (Shoppers looking for Bose Coastal Collection stock); spend cap $155.\"},{\"source_id\":\"outcome-report_1418\",\"detail\":\"ad_123 in scope_231: 104 retained_eligible_coastal_collection_order on $642.32 spend (net_value=3725.68).\"},{\"source_id\":\"secondary-report_777\",\"detail\":\"ad_123 in scope_231: coastal_collection_return_rate 6.61% (40/605), meets <= 8%.\"},{\"source_id\":\"outcome-report_1420\",\"detail\":\"ad_182 in scope_231: 176 retained_eligible_coastal_collection_order on $642.32 spend (net_value=6749.68).\"},{\"source_id\":\"secondary-report_778\",\"detail\":\"ad_182 in scope_231: coastal_collection_return_rate 7.53% (56/744), meets <= 8%.\"},{\"source_id\":\"ab-test_474\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-06-13).\"},{\"source_id\":\"ad_182\",\"detail\":\"Confirmed positive impact on net value generation in New York under scope_231.\"}]",
+    "rationale": "The team can successfully apply the creative edit in New York before the next flight because variant ad_182 proved superior in testing with 176 qualifying outcomes and a cost of $3.65 per outcome, easily meeting the return rate secondary limit of 7.53% against the 8% threshold. With $0 unallocated budget remaining, all allocated funds should back ad_182."
+  }
+}

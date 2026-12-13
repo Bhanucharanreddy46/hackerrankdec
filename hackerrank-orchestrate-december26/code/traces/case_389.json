@@ -1,0 +1,48 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "started_at": "2026-12-13T11:54:08.392668+00:00",
+  "completed_at": "2026-12-13T11:54:18.912092+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-01-15",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2698.5,
+      "apportioned_output_tokens": 385.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2698.5,
+    "apportioned_output_tokens": 385.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_389",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"unit\":\"percent\",\"value\":75,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":true,\"numerator\":60,\"denominator\":80}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"unit\":\"percent\",\"value\":72,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":false,\"numerator\":72,\"denominator\":100}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_389\",\"detail\":\"Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, secondary limit target_company_share_of_booked_demos >= 75%, cutoff 2026-01-15.\"},{\"source_id\":\"scope_527\",\"detail\":\"Eligible Northeast LinkedIn linkedin_feed (Controllers looking for a way to assign AI spend by team); spend cap $130.\"},{\"source_id\":\"outcome-report_2327\",\"detail\":\"ad_54 in scope_527: 45 attended_qualified_token_spend_demo on $187.77 spend (cost_per_outcome=4.17).\"},{\"source_id\":\"secondary-report_2509\",\"detail\":\"ad_54 in scope_527: target_company_share_of_booked_demos 75% (60/80), meets >= 75%.\"},{\"source_id\":\"outcome-report_2326\",\"detail\":\"ad_55 in scope_527: 57 attended_qualified_token_spend_demo on $187.77 spend (cost_per_outcome=3.29).\"},{\"source_id\":\"secondary-report_2510\",\"detail\":\"ad_55 in scope_527: target_company_share_of_booked_demos 72% (72/100), misses >= 75%.\"}]",
+    "rationale": "For campaign_12, ad_54 in scope_527 is the correct candidate to receive the next budget because it meets the required target company share of booked demos (75% >= 75%) with a confirmed cost per outcome of $4.17. Although ad_55 achieved a lower primary cost ($3.29), it failed the secondary audit threshold with a 72% target company share. Ad 54 successfully balances efficiency and compliance."
+  }
+}

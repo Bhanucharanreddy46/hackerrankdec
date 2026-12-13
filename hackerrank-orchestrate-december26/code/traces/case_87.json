@@ -1,0 +1,48 @@
+{
+  "case_id": "case_87",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "started_at": "2026-12-13T11:51:25.375605+00:00",
+  "completed_at": "2026-12-13T11:51:33.529097+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-02",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 65,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2297.9,
+      "apportioned_output_tokens": 261.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2297.9,
+    "apportioned_output_tokens": 261.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_87",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.99,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.84,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":102}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":122}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_87\",\"detail\":\"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-06-02.\"},{\"source_id\":\"scope_360\",\"detail\":\"Eligible Seattle Facebook facebook_feed (iPhone users who viewed the pickup menu near work); spend cap $130.\"},{\"source_id\":\"outcome-report_1737\",\"detail\":\"ad_12 in scope_360: 13 first_fulfilled_attributed_app_order on $77.87 spend (cost_per_outcome=5.99).\"},{\"source_id\":\"secondary-report_931\",\"detail\":\"ad_12 in scope_360: seven_day_uninstall_rate 7.84% (8/102), meets <= 10%.\"},{\"source_id\":\"ad-limit_77\",\"detail\":\"ad_12 in scope_360: effective 2026-06-01, max spend $65. Current approved ceiling for this delivery line.\"},{\"source_id\":\"outcome-report_1738\",\"detail\":\"ad_13 in scope_360: outcome pending (settles 2026-06-05).\"},{\"source_id\":\"secondary-report_930\",\"detail\":\"ad_13 in scope_360: seven_day_uninstall_rate 7.38% (9/122), meets <= 10%.\"}]",
+    "rationale": "We cannot commit the remaining $130 budget today because ad_12 has reached its $65 scope cap and its primary outcome settled on ad-limit_77, while ad_13 has a pending primary outcome status that settles on 2026-06-05 (after the June 4 deadline). Furthermore, funding an unproven option violates the requirement of at least 11 confirmed outcomes before funding unproven options."
+  }
+}

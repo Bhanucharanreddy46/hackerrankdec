@@ -1,0 +1,48 @@
+{
+  "case_id": "case_59",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "started_at": "2026-12-13T11:51:17.823522+00:00",
+  "completed_at": "2026-12-13T11:51:25.374005+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-24",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2132.3,
+      "apportioned_output_tokens": 319.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2132.3,
+    "apportioned_output_tokens": 319.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_59",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":359.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":6.19,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":60,\"denominator\":970}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":220,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":240.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":47,\"denominator\":799}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_59\",\"detail\":\"Budget $135, objective net_value on fulfilled_paid_featured_tiramisu_drink_order, secondary limit paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24.\"},{\"source_id\":\"scope_340\",\"detail\":\"Eligible Los Angeles Instagram instagram_feed (Customers choosing between the oolong and matcha pickup drinks); spend cap $135.\"},{\"source_id\":\"outcome-report_1668\",\"detail\":\"ad_101 in scope_340: 160 fulfilled_paid_featured_tiramisu_drink_order on $1024.2 spend (net_value=359.8).\"},{\"source_id\":\"secondary-report_901\",\"detail\":\"ad_101 in scope_340: paid_pickup_cancellation_rate 6.19% (60/970), meets <= 8%.\"},{\"source_id\":\"ad-limit_737\",\"detail\":\"ad_101 in scope_340: effective 2026-07-23, max spend $135. Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_1666\",\"detail\":\"ad_102 in scope_340: 220 fulfilled_paid_featured_tiramisu_drink_order on $1024.2 spend (net_value=240.8).\"},{\"source_id\":\"secondary-report_900\",\"detail\":\"ad_102 in scope_340: paid_pickup_cancellation_rate 5.88% (47/799), meets <= 8%.\"},{\"source_id\":\"ad-limit_739\",\"detail\":\"ad_102 in scope_340: effective 2026-07-23, max spend $135. Signed account finance terms for this full $135 booking. Contribution is $6.30 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}]",
+    "rationale": "For ad_101, historical rate is 160 outcomes / $1024.20 = 0.15621 outcomes per dollar; projected whole outcomes for a $135 reservation = floor($135 * 0.15621) = 21 outcomes. Net value calculation for ad_101: 21 * ($9.20 - $0.55 incentive) - $135 = 21 * $8.65 - $135 = $181.65 - $135 = $46.65. For ad_102: historical rate is 220 / $1024.20 = 0.21480 outcomes/dollar; projected outcomes = floor($135 * 0.21480) = 29 outcomes. Net value for ad_102: 29 * ($6.30 - $0.55 incentive) - $135 = 29 * $5.75 - $135 = $166.75 - $135 = $31.75. Ad_101 yields higher net value ($46.65 vs. $31.75) and both meet the cancellation rate limit <= 8%, so reserve ad_101."
+  }
+}

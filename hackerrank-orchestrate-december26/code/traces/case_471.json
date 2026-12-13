@@ -1,0 +1,48 @@
+{
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "started_at": "2026-12-13T11:55:13.950933+00:00",
+  "completed_at": "2026-12-13T11:55:20.127153+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-16",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2104.1,
+      "apportioned_output_tokens": 134.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2104.1,
+    "apportioned_output_tokens": 134.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_471",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_152\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_152\"},\"spend_usd\":981.6,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"percent\",\"value\":9.2,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":696}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_152\"},\"spend_usd\":981.6,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"percent\",\"value\":8.74,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":824}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_471\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the DailyObjects control in Mumbai. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Find the Stack Leatherette case for your phone model and pick the colour that suits you.” The ad has no CTA label.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DailyObjects control ran on Instagram feed in Mumbai on 2025-12-14.\"],\"finding\":\"arm_01 [ad_33]: $8.76/outcome ($981.6 spend, 112 outcomes), 8.74% eligible_case_return_rate (72/824, passes <= 10%); arm_02 [ad_153]: $5.33/outcome ($981.6 spend, 184 outcomes), 9.2% eligible_case_return_rate (64/696, passes <= 10%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_471\",\"detail\":\"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, secondary limit eligible_case_return_rate <= 10%, cutoff 2026-05-16.\"},{\"source_id\":\"scope_152\",\"detail\":\"Eligible Mumbai Instagram instagram_feed (iPhone owners browsing Stack Leatherette colors); spend cap $150.\"},{\"source_id\":\"outcome-report_1180\",\"detail\":\"ad_153 in scope_152: 184 retained_eligible_stack_case_order on $981.6 spend (cost_per_outcome=5.33).\"},{\"source_id\":\"secondary-report_652\",\"detail\":\"ad_153 in scope_152: eligible_case_return_rate 9.2% (64/696), meets <= 10%.\"},{\"source_id\":\"outcome-report_1178\",\"detail\":\"ad_33 in scope_152: 112 retained_eligible_stack_case_order on $981.6 spend (cost_per_outcome=8.76).\"},{\"source_id\":\"secondary-report_651\",\"detail\":\"ad_33 in scope_152: eligible_case_return_rate 8.74% (72/824), meets <= 10%.\"},{\"source_id\":\"ab-test_471\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2025-12-23).\"}]",
+    "rationale": "The A/B report confirms that arm_02 (ad_153) significantly outperforms arm_01 (ad_33) in Mumbai, delivering 184 retained outcomes at $5.33 per outcome compared to $8.76 for the control, with a compliant return rate of 9.20%. The team can successfully apply this creative edit in Mumbai before the next flight."
+  }
+}

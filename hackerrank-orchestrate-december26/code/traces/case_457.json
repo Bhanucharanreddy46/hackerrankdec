@@ -1,0 +1,55 @@
+{
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "started_at": "2026-12-13T11:55:09.200358+00:00",
+  "completed_at": "2026-12-13T11:55:25.254074+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-22",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_167",
+        "ad_71"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2738.5,
+      "apportioned_output_tokens": 530.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2738.5,
+    "apportioned_output_tokens": 530.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_457",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":81,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.35,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":8.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":27,\"denominator\":321}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.34,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":9.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":327}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_167\",\"element\":\"storefront image crop\",\"proposed_change\":\"Crop the common storefront photo to the top 76% of its height, maintaining the supplied Nashik caption and CTA.\",\"reference\":\"media/amul/nashik-scooping-parlour-1931441694681199.jpg\",\"reason\":\"Signed storefront artwork clearance for Nashik specifies that only the top 76% of the height is cleared, excluding other store addresses.\",\"source_id\":\"ad_167\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_457\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Incumbent retains original first sentence (ad_71) versus ad_167.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"arm_01 [ad_71]: $7.34/outcome ($352.23 spend, 48 outcomes), 9.17% invalid_campaign_code_rate (30/327, passes <= 10%); arm_02 [ad_167]: $4.35/outcome ($352.23 spend, 81 outcomes), 8.41% invalid_campaign_code_rate (27/321, passes <= 10%).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: ad_167 cropped to top 76% with original Nashik caption\",\"Arm B: ad_167 cropped to top 76% with streamlined directions caption\"],\"varied\":[\"Caption opening sentence\"],\"held_fixed\":[\"Top 76% storefront crop, CTA, audience, placement, and delivery window.\"],\"decision_rule\":\"Select the arm achieving lower cost per verified purchase while keeping invalid code rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_457\",\"detail\":\"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, cutoff 2026-05-22.\"},{\"source_id\":\"scope_189\",\"detail\":\"Eligible Nashik Facebook facebook_feed (Shoppers living near a participating Amul parlour); spend cap $150.\"},{\"source_id\":\"outcome-report_1292\",\"detail\":\"ad_167 in scope_189: 81 verified_eligible_in_store_purchase on $352.23 spend (cost_per_outcome=4.35).\"},{\"source_id\":\"outcome-report_1294\",\"detail\":\"ad_167 in scope_189: 81 verified_eligible_in_store_purchase on $352.23 spend (cost_per_outcome=4.35).\"},{\"source_id\":\"secondary-report_711\",\"detail\":\"ad_167 in scope_189: invalid_campaign_code_rate 8.41% (27/321), meets <= 10%.\"},{\"source_id\":\"secondary-report_712\",\"detail\":\"ad_167 in scope_189: invalid_campaign_code_rate 8.41% (27/321), meets <= 10%.\"},{\"source_id\":\"ad-limit_706\",\"detail\":\"ad_167 in scope_189: effective 2026-05-21, max spend $150. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"},{\"source_id\":\"outcome-report_1290\",\"detail\":\"ad_71 in scope_189: 48 verified_eligible_in_store_purchase on $352.23 spend (cost_per_outcome=7.34).\"},{\"source_id\":\"secondary-report_710\",\"detail\":\"ad_71 in scope_189: invalid_campaign_code_rate 9.17% (30/327), meets <= 10%.\"},{\"source_id\":\"ad-limit_705\",\"detail\":\"ad_71 in scope_189: effective 2026-05-21, max spend $150. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"},{\"source_id\":\"ab-test_457\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-05-22).\"}]",
+    "rationale": "Arm 02 (ad_167) achieved a superior cost per outcome of $4.35 compared to $7.34 for Arm 01, while keeping the invalid campaign code rate at 8.41% (within the 10% limit). The full USD 150 budget is allocated to ad_167 with zero unallocated funds. For the next booking, the creative must display the cropped storefront artwork (top 76%) alongside the supplied Nashik caption and CTA."
+  }
+}

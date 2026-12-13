@@ -1,0 +1,55 @@
+{
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "started_at": "2026-12-13T11:56:12.183160+00:00",
+  "completed_at": "2026-12-13T11:56:20.939406+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-06",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_13",
+        "ad_17"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2188.2,
+      "apportioned_output_tokens": 198.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2188.2,
+    "apportioned_output_tokens": 198.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_601",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1361\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1361\"},\"spend_usd\":732.72,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":31,\"denominator\":403}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1361\"},\"spend_usd\":732.72,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":6.52,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":368}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"visual\",\"proposed_change\":\"Incorporate a clear breakfast bundle value proposition inspired by Dunkin's meal deal ad.\",\"reference\":\"00:04-00:06 macro shot of swirling coffee crema with an overlaid app UI menu for selecting a pickup time\",\"reason\":\"Peer ad_17 demonstrates strong engagement by highlighting a bundled deal format.\",\"source_id\":\"ad_17\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_601\",\"detail\":\"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-06-06.\"},{\"source_id\":\"scope_1361\",\"detail\":\"Eligible Seattle Facebook facebook_feed (New iPhone customers checking the Starbucks Rewards offer); spend cap $130.\"},{\"source_id\":\"outcome-report_4926\",\"detail\":\"ad_12 in scope_1361: 128 first_fulfilled_attributed_app_order on $732.72 spend (cost_per_outcome=5.72).\"},{\"source_id\":\"secondary-report_2360\",\"detail\":\"ad_12 in scope_1361: seven_day_uninstall_rate 7.69% (31/403), meets <= 10%.\"},{\"source_id\":\"outcome-report_4924\",\"detail\":\"ad_13 in scope_1361: 160 first_fulfilled_attributed_app_order on $732.72 spend (cost_per_outcome=4.58).\"},{\"source_id\":\"secondary-report_2359\",\"detail\":\"ad_13 in scope_1361: seven_day_uninstall_rate 6.52% (24/368), meets <= 10%.\"},{\"source_id\":\"delivery_2348\",\"detail\":\"Reference extract for cohort fulfillment and attribution windows.\"}]",
+    "rationale": "We can use Dunkin's engagement and conversion rate benchmarks to set targets for the next creative test. For first fulfilled orders, continued spend makes sense exclusively on ad_13 in Seattle, which achieves a superior cost per outcome ($4.58) and meets the seven-day uninstall rate limit compared to ad_12."
+  }
+}

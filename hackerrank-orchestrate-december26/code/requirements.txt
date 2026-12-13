@@ -1,0 +1,2 @@
+# Zero third-party Python dependencies required.
+# Uses Python 3.10+ standard library (sqlite3, csv, json, urllib.request, concurrent.futures).

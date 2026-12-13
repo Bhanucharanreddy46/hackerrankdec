@@ -1,0 +1,55 @@
+{
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "started_at": "2026-12-13T11:51:32.790462+00:00",
+  "completed_at": "2026-12-13T11:51:42.507335+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-06",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 2
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_198",
+        "ad_199"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2556.2,
+      "apportioned_output_tokens": 369.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2556.2,
+    "apportioned_output_tokens": 369.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_126",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1120\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1120\"},\"spend_usd\":801.9,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":20.56,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":45,\"denominator\":612}},{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1120\"},\"spend_usd\":801.9,\"qualifying_outcomes\":53,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":15.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":6.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":558}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_199\",\"element\":\"visual_inspection\",\"proposed_change\":\"Retain the group-chat problem opening sequence from 00:00-00:05 before introducing the build workflow.\",\"reference\":\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\",\"reason\":\"Delivered playback and segment reports confirm higher CTA clicks and superior primary performance (USD 15.13 vs USD 20.56 per outcome) when the awareness hook precedes the build workflow.\",\"source_id\":\"video-segment_547\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_126\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Ad asset presentation order and introductory problem framing.\"],\"held_fixed\":[\"Randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"],\"finding\":\"Arm 1 [ad_198]: $20.56/outcome ($801.90 spend, 39 outcomes, 7.35% failure rate); Arm 2 [ad_199]: $15.13/outcome ($801.90 spend, 53 outcomes, 6.45% failure rate).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Rollout ad_199 with group-chat problem hook\",\"Arm B: Test alternative schedule UI preview in opening seconds\"],\"varied\":[\"Opening 2-second visual hook showing calendar UI vs group chat\"],\"held_fixed\":[\"Audience, placement, offer, destination, and CTA\"],\"decision_rule\":\"Select arm with lower cost per verified published project and failure rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_126\",\"detail\":\"Budget $145, objective cost_per_outcome on verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06.\"},{\"source_id\":\"scope_1120\",\"detail\":\"Eligible Northeast Facebook facebook_feed (First-time Lovable users checking whether their starter project works); spend cap $145.\"},{\"source_id\":\"outcome-report_5231\",\"detail\":\"ad_198 in scope_1120: 39 verified_first_published_working_project on $801.9 spend (cost_per_outcome=20.56).\"},{\"source_id\":\"secondary-report_2078\",\"detail\":\"ad_198 in scope_1120: post_publish_verification_failure_rate 7.35% (45/612), meets <= 10%.\"},{\"source_id\":\"ad-limit_808\",\"detail\":\"ad_198 in scope_1120: effective 2026-02-05, max spend $145. Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5230\",\"detail\":\"ad_199 in scope_1120: 53 verified_first_published_working_project on $801.9 spend (cost_per_outcome=15.13).\"},{\"source_id\":\"secondary-report_2077\",\"detail\":\"ad_199 in scope_1120: post_publish_verification_failure_rate 6.45% (36/558), meets <= 10%.\"},{\"source_id\":\"ad-limit_807\",\"detail\":\"ad_199 in scope_1120: effective 2026-02-05, max spend $145. Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_126\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-02-05).\"}]",
+    "rationale": "We can reserve and go live with ad_199 today in the Northeast workspace placement, as it achieved a superior cost per outcome of $15.13 compared to ad_198's $20.56 while maintaining a 6.45% verification failure rate. Both completed arms are reported with identical spend and verified outcomes. A follow-up A/B test is proposed on the rollout-ready creative keeping the approved cue and placement fixed."
+  }
+}

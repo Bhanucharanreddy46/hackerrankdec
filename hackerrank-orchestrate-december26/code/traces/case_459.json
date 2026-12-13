@@ -1,0 +1,54 @@
+{
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "started_at": "2026-12-13T11:55:09.200358+00:00",
+  "completed_at": "2026-12-13T11:55:25.255685+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-22",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 4,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 30,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_24"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2738.5,
+      "apportioned_output_tokens": 530.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2738.5,
+    "apportioned_output_tokens": 530.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_459",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1306\"},\"allocation_usd\":110}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1306\"},\"spend_usd\":74.04,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":4.65,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":2,\"denominator\":43}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1306\"},\"spend_usd\":74.04,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":3,\"denominator\":47}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Standard opening copy guide download\",\"Arm B: Benefit-driven opening copy guide download focusing on API governance\"],\"varied\":[\"Opening copy hook\"],\"held_fixed\":[\"PDF guide asset, CTA, placement, and US audience rules.\"],\"decision_rule\":\"Select the arm achieving lower cost per confirmed download while keeping failed delivery rate <= 8%.\",\"estimated_cost_usd\":50,\"available_for_test_usd\":30,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_459\",\"detail\":\"Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-02-22.\"},{\"source_id\":\"scope_1306\",\"detail\":\"Eligible United States Facebook facebook_feed (platform engineering leads); spend cap $110.\"},{\"source_id\":\"outcome-report_4771\",\"detail\":\"ad_24 in scope_1306: 14 unique_confirmed_intended_guide_download on $74.04 spend (cost_per_outcome=5.29).\"},{\"source_id\":\"secondary-report_2296\",\"detail\":\"ad_24 in scope_1306: failed_guide_delivery_rate 4.65% (2/43), meets <= 8%.\"},{\"source_id\":\"ad-limit_701\",\"detail\":\"ad_24 in scope_1306: effective 2026-02-21, max spend $110. Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"},{\"source_id\":\"outcome-report_4773\",\"detail\":\"ad_25 in scope_1306: 10 unique_confirmed_intended_guide_download on $74.04 spend (cost_per_outcome=7.4).\"},{\"source_id\":\"secondary-report_2297\",\"detail\":\"ad_25 in scope_1306: failed_guide_delivery_rate 6.38% (3/47), meets <= 8%.\"}]",
+    "rationale": "The Postman team cannot run the standard opening-copy test by the February 25 readout deadline because the standard test requires a USD 50 estimated cost ($25 per arm) which exceeds the available unallocated budget of USD 30. Furthermore, delivering the required sample size and waiting the mandatory 4-day settlement window (2 delivery days + 2 review days starting February 22) pushes the completion date to February 26, missing the February 25 deadline."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "case_460",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "started_at": "2026-12-13T11:55:09.200358+00:00",
+  "completed_at": "2026-12-13T11:55:25.256208+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-20",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 6,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2738.5,
+      "apportioned_output_tokens": 530.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2738.5,
+    "apportioned_output_tokens": 530.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_460",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_935\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_935\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":286,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":10758.02,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5.77,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":63,\"denominator\":1092}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_935\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":6390.02,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":4.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":816}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_936\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":169,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":5844.02,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5.76,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":834}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_936\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":338,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":12942.02,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":480}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_460\",\"detail\":\"Budget $155, objective net_value on retained_eligible_coastal_collection_order, secondary limit coastal_collection_return_rate <= 8%, cutoff 2026-06-20.\"},{\"source_id\":\"scope_935\",\"detail\":\"Eligible New York Facebook facebook_feed (Bose shoppers who saved a Coastal Collection color); spend cap $155.\"},{\"source_id\":\"scope_936\",\"detail\":\"Eligible New York Facebook facebook_feed (Bose shoppers who saved a Coastal Collection color); spend cap $0.\"},{\"source_id\":\"outcome-report_3668\",\"detail\":\"ad_123 in scope_935: 286 retained_eligible_coastal_collection_order on $1253.98 spend (net_value=10758.02).\"},{\"source_id\":\"secondary-report_1814\",\"detail\":\"ad_123 in scope_935: coastal_collection_return_rate 5.77% (63/1092), meets <= 8%.\"},{\"source_id\":\"outcome-report_3670\",\"detail\":\"ad_124 in scope_935: 182 retained_eligible_coastal_collection_order on $1253.98 spend (net_value=6390.02).\"},{\"source_id\":\"secondary-report_1815\",\"detail\":\"ad_124 in scope_935: coastal_collection_return_rate 4.41% (36/816), meets <= 8%.\"},{\"source_id\":\"outcome-report_3672\",\"detail\":\"ad_123 in scope_936: 169 retained_eligible_coastal_collection_order on $1253.98 spend (net_value=5844.02).\"},{\"source_id\":\"secondary-report_1816\",\"detail\":\"ad_123 in scope_936: coastal_collection_return_rate 5.76% (48/834), meets <= 8%.\"},{\"source_id\":\"outcome-report_3674\",\"detail\":\"ad_124 in scope_936: 338 retained_eligible_coastal_collection_order on $1253.98 spend (net_value=12942.02).\"},{\"source_id\":\"secondary-report_1817\",\"detail\":\"ad_124 in scope_936: coastal_collection_return_rate 5% (24/480), meets <= 8%.\"}]",
+    "rationale": "The next spend should be backed by the Web OS channel breakdown (scope_936) using ad_124 (QuietComfort Headphones Coastal Collection), which generated the highest efficiency with USD 12,942.02 in net value from 338 qualifying outcomes and a 5.0% return rate (well below the 8% limit). The OS and placement breakdown matters most because web users demonstrated significantly higher net contribution and conversion volume than iOS users in New York for this specific SKU."
+  }
+}

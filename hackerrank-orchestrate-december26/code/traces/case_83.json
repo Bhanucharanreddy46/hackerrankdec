@@ -1,0 +1,54 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "started_at": "2026-12-13T11:51:17.843285+00:00",
+  "completed_at": "2026-12-13T11:51:32.789098+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-22",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 78,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_76"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2589.9,
+      "apportioned_output_tokens": 332.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2589.9,
+    "apportioned_output_tokens": 332.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_83",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_356\"},\"spend_usd\":643.86,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.57,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":19,\"denominator\":122}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"spend_usd\":764.64,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.59,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.93,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":72,\"denominator\":452}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_83\",\"detail\":\"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, secondary limit dealer_no_show_rate <= 18%, cutoff 2026-04-22.\"},{\"source_id\":\"scope_356\",\"detail\":\"Eligible Greater London Instagram instagram_stories (Local tradespeople browsing electric vans for their next lease); spend cap $155.\"},{\"source_id\":\"outcome-report_1724\",\"detail\":\"ad_75 in scope_356: outcome pending (settles 2026-04-27).\"},{\"source_id\":\"secondary-report_924\",\"detail\":\"ad_75 in scope_356: dealer_no_show_rate 15.57% (19/122), meets <= 18%.\"},{\"source_id\":\"outcome-report_1723\",\"detail\":\"ad_76 in scope_356: 66 attended_eligible_kangoo_e_tech_test_drive on $764.64 spend (cost_per_outcome=11.59).\"},{\"source_id\":\"secondary-report_925\",\"detail\":\"ad_76 in scope_356: dealer_no_show_rate 15.93% (72/452), meets <= 18%.\"},{\"source_id\":\"ad-limit_76\",\"detail\":\"ad_76 in scope_356: effective 2026-04-21, max spend $77. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We can commit the $78 unallocated budget to the winning variant ad_76, which achieved a confirmed cost per outcome of $11.59 and a dealer no-show rate of 15.93% (passing the <= 18% limit). As for ad_75, its primary outcome count is pending/zero for its current delivery cohort, but since a follow-up creative test is only recommended if the current cohort has a settled count of zero and report is pending until April 27, we hold off on a new creative test today and maintain our allocation on the proven ad_76."
+  }
+}

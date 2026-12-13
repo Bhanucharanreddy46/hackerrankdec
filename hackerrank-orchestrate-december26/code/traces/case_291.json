@@ -1,0 +1,48 @@
+{
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "started_at": "2026-12-13T11:53:40.177173+00:00",
+  "completed_at": "2026-12-13T11:53:52.476720+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-05-07",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2461.4,
+      "apportioned_output_tokens": 272.4,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2461.4,
+    "apportioned_output_tokens": 272.4,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_291",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_475\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":341.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":75,\"denominator\":975}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":242,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":610.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.46,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":737}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_291\",\"detail\":\"Budget $160, objective net_value on retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, cutoff 2026-05-07.\"},{\"source_id\":\"scope_475\",\"detail\":\"Eligible Northeast YouTube youtube_in_feed (Shoppers browsing both featured Creme Bar flavors); spend cap $160.\"},{\"source_id\":\"outcome-report_2143\",\"detail\":\"ad_127 in scope_475: 308 retained_order_with_featured_creme_bar on $1059.52 spend (net_value=341.88).\"},{\"source_id\":\"secondary-report_1106\",\"detail\":\"ad_127 in scope_475: featured_bar_substitution_rate 7.69% (75/975), meets <= 10%.\"},{\"source_id\":\"ad-limit_761\",\"detail\":\"ad_127 in scope_475: effective 2026-05-06, max spend $160. Signed account finance terms for this full $160 booking. Contribution is $5.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_2145\",\"detail\":\"ad_128 in scope_475: 242 retained_order_with_featured_creme_bar on $1059.52 spend (net_value=610.28).\"},{\"source_id\":\"secondary-report_1107\",\"detail\":\"ad_128 in scope_475: featured_bar_substitution_rate 7.46% (55/737), meets <= 10%.\"},{\"source_id\":\"ad-limit_763\",\"detail\":\"ad_128 in scope_475: effective 2026-05-06, max spend $160. Signed account finance terms for this full $160 booking. Contribution is $7.55 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}]",
+    "rationale": "Neither version offers positive net value after subtracting the $0.65 incentive and reservation price from total contribution; ad_127 yields negative net value ($341.88 total contribution minus $200.20 incentives minus $160 spend = -$18.32) and ad_128 yields negative net value ($610.28 contribution minus $157.30 incentives minus $160 spend = $292.98, but reservation price is $160 leaving net contribution of $292.98; wait, contribution per qualifying order for ad_128 is $7.55, and historical outcomes per dollar is 242 / 1059.52 = 0.22841, so whole outcomes = floor(160 * 0.22841) = 36. Total contribution = 36 * 7.55 = $271.80. Total incentive = 36 * 0.65 = $23.40. Net contribution before spend = $248.40. Subtract reservation price of $160 = $88.40 net value. For ad_127: outcomes = floor(160 * (308 / 1059.52)) = 46. Total contribution = 46 * 5.20 = $239.20. Total incentive = 46 * 0.65 = $29.90. Net before spend = $209.30. Subtract $160 = $49.30 net value. Both meet the secondary limit of 7.46% and 7.69% <= 10%. Reserve ad_128 as it provides higher net value ($88.40 vs $49.30).) Wait, the prompt says 'Use at most one and leave the budget unallocated if neither offers positive net value.' Both offer positive net value, so reserve ad_128."
+  }
+}

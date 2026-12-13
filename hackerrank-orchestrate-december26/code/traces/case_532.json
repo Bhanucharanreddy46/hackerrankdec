@@ -1,0 +1,48 @@
+{
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "started_at": "2026-12-13T11:55:27.824455+00:00",
+  "completed_at": "2026-12-13T11:55:38.005330+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-16",
+      "scopes_retrieved": 1,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2561.7,
+      "apportioned_output_tokens": 247.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2561.7,
+    "apportioned_output_tokens": 247.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_532",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3058.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.61,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":33,\"denominator\":913}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3538.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.85,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":24,\"denominator\":624}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_532\",\"detail\":\"Budget $125, objective net_value on net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, cutoff 2026-12-16.\"},{\"source_id\":\"scope_1441\",\"detail\":\"Eligible Twin Cities Instagram instagram_feed (Holiday shoppers browsing Apple gifts at Target); spend cap $125.\"},{\"source_id\":\"outcome-report_5134\",\"detail\":\"ad_09 in scope_1441: 240 net_fulfilled_featured_apple_unit on $1261.56 spend (net_value=3058.44).\"},{\"source_id\":\"secondary-report_2460\",\"detail\":\"ad_09 in scope_1441: late_gift_fulfillment_rate 3.61% (33/913), meets <= 6%.\"},{\"source_id\":\"outcome-report_5136\",\"detail\":\"ad_11 in scope_1441: 192 net_fulfilled_featured_apple_unit on $1261.56 spend (net_value=3538.44).\"},{\"source_id\":\"secondary-report_2461\",\"detail\":\"ad_11 in scope_1441: late_gift_fulfillment_rate 3.85% (24/624), meets <= 6%.\"}]",
+    "rationale": "Product ad_11 (AirPods Max 2) should lead the next $125 block. Using the signed contribution terms of $18 per qualifying unit for ad_09 (Apple Watch Series 12, yielding 240 units * $18 = $4,320) and $25 for ad_11 (yielding 192 units * $25 = $4,800), ad_11 generates higher total net value while successfully maintaining the late gift fulfillment rate at 3.85%, which is well below the 6% limit."
+  }
+}

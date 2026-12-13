@@ -1,0 +1,54 @@
+{
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "started_at": "2026-12-13T11:53:26.593754+00:00",
+  "completed_at": "2026-12-13T11:53:40.176773+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-26",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 25,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_76"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2293.2,
+      "apportioned_output_tokens": 235.5,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2293.2,
+    "apportioned_output_tokens": 235.5,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_275",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":33.33,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":6,\"denominator\":18}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":13.64,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":3,\"denominator\":22}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_76\",\"element\":\"still image context\",\"proposed_change\":\"Borrow Ford Pro UK's explicit grant-eligibility and workspace-utility framing by showing the van in an active urban loading scenario alongside clear text about electric fleet savings.\",\"reference\":\"media/renault/kangoo-electric-test-drive-958576530566999.jpg\",\"reason\":\"Ford Pro UK's ads successfully highlight tangible business grants and practical workhorse utility, which helps convert small-fleet owner-operators.\",\"source_id\":\"ad_78\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_275\",\"detail\":\"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, secondary limit dealer_no_show_rate <= 18%, cutoff 2026-04-26.\"},{\"source_id\":\"scope_257\",\"detail\":\"Eligible Greater London Facebook facebook_feed (eligible owner-operators and small fleets); spend cap $130.\"},{\"source_id\":\"outcome-report_1494\",\"detail\":\"ad_75 in scope_257: 12 attended_eligible_kangoo_e_tech_test_drive on $120 spend (cost_per_outcome=10).\"},{\"source_id\":\"secondary-report_816\",\"detail\":\"ad_75 in scope_257: dealer_no_show_rate 33.33% (6/18), misses <= 18%.\"},{\"source_id\":\"outcome-report_1496\",\"detail\":\"ad_76 in scope_257: 19 attended_eligible_kangoo_e_tech_test_drive on $120 spend (cost_per_outcome=6.32).\"},{\"source_id\":\"secondary-report_817\",\"detail\":\"ad_76 in scope_257: dealer_no_show_rate 13.64% (3/22), meets <= 18%.\"}]",
+    "rationale": "Ad_76 is the superior current creative, achieving a confirmed cost per outcome of $6.32 and a compliant dealer no-show rate of 13.64% (meeting the <=18% limit), whereas ad_75 fails the secondary limit at 33.33%. The $130 scope cap allocation should remain on ad_76 in Greater London, while the remaining $25 unallocated budget can be held back or applied toward testing new creative concepts inspired by Ford Pro UK's grant-callout messaging."
+  }
+}

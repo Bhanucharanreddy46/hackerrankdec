@@ -1,0 +1,55 @@
+{
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "started_at": "2026-12-13T11:51:17.823522+00:00",
+  "completed_at": "2026-12-13T11:51:25.373415+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-08-28",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_131",
+        "ad_184"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2132.3,
+      "apportioned_output_tokens": 319.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2132.3,
+    "apportioned_output_tokens": 319.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_58",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_241\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_241\"},\"spend_usd\":615.9,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.89,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":315}},{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_241\"},\"spend_usd\":615.9,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.77,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":570}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_58\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The incumbent retains the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"arm_01 [ad_131]: $11.2/outcome ($615.9 spend, 55 outcomes), 8.89% first_sandbox_publish_failure_rate (28/315, passes <= 10%); arm_02 [ad_184]: outcomes pending ($615.9 spend, primary settles on 2026-09-01), 8.77% first_sandbox_publish_failure_rate (50/570, passes <= 10%).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_58\",\"detail\":\"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28.\"},{\"source_id\":\"scope_241\",\"detail\":\"Eligible Texas LinkedIn linkedin_feed (B2B marketers building their first Campaign Manager draft); spend cap $120.\"},{\"source_id\":\"outcome-report_1450\",\"detail\":\"ad_131 in scope_241: 55 verified_first_sandbox_campaign_published on $615.9 spend (cost_per_outcome=11.2).\"},{\"source_id\":\"secondary-report_795\",\"detail\":\"ad_131 in scope_241: first_sandbox_publish_failure_rate 8.89% (28/315), meets <= 10%.\"},{\"source_id\":\"outcome-report_5213\",\"detail\":\"ad_184 in scope_241: outcome pending (settles 2026-09-01).\"},{\"source_id\":\"outcome-report_5215\",\"detail\":\"ad_184 in scope_241: outcome pending (settles 2026-09-01).\"},{\"source_id\":\"secondary-report_796\",\"detail\":\"ad_184 in scope_241: first_sandbox_publish_failure_rate 8.77% (50/570), meets <= 10%.\"},{\"source_id\":\"secondary-report_797\",\"detail\":\"ad_184 in scope_241: first_sandbox_publish_failure_rate 8.77% (50/570), meets <= 10%.\"},{\"source_id\":\"ab-test_58\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-08-28).\"}]",
+    "rationale": "Arm_01 (ad_131) has settled with 55 outcomes at $11.20 per outcome and an 8.89% failure rate, whereas arm_02 (ad_184) has primary outcomes currently pending until September 1, 2026. Because the decision deadline is August 31, 2026, we cannot finance the newer ad_184 yet and must wait for its primary outcomes to settle."
+  }
+}

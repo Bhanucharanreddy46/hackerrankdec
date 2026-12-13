@@ -1,0 +1,48 @@
+{
+  "case_id": "case_173",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "started_at": "2026-12-13T11:51:43.103329+00:00",
+  "completed_at": "2026-12-13T11:51:51.693300+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-19",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 6,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2422.3,
+      "apportioned_output_tokens": 253.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2422.3,
+    "apportioned_output_tokens": 253.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_173",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":34,\"denominator\":612}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":5.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":744}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_173\",\"detail\":\"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, cutoff 2026-12-19.\"},{\"source_id\":\"scope_736\",\"detail\":\"Eligible Greater London Facebook facebook_feed (Holiday hosts checking Red Bull multipack availability); spend cap $145.\"},{\"source_id\":\"outcome-report_3023\",\"detail\":\"ad_67 in scope_736: 80 fulfilled_featured_multipack_order on $929.6 spend (cost_per_outcome=11.62).\"},{\"source_id\":\"secondary-report_1505\",\"detail\":\"ad_67 in scope_736: stock_related_cancellation_rate 5.56% (34/612), meets <= 8%.\"},{\"source_id\":\"outcome-report_3025\",\"detail\":\"ad_68 in scope_736: 210 fulfilled_featured_multipack_order on $929.6 spend (cost_per_outcome=4.43).\"},{\"source_id\":\"secondary-report_1506\",\"detail\":\"ad_68 in scope_736: stock_related_cancellation_rate 5.38% (40/744), meets <= 8%.\"}]",
+    "rationale": "Next spend should be backed by ad_68 on web in Greater London (scope_736), which achieved 210 qualifying outcomes at $4.43 per outcome with a 5.38% cancellation rate. The OS breakdown matters because web traffic converts significantly better than iOS or Android for this campaign. The verified unallocated budget of USD 0 remains held back."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "case_375",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "started_at": "2026-12-13T11:53:58.171864+00:00",
+  "completed_at": "2026-12-13T11:54:10.232648+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-04",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_113",
+        "ad_114"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2160.2,
+      "apportioned_output_tokens": 202.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2160.2,
+    "apportioned_output_tokens": 202.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_375",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"allocation_usd\":82},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"allocation_usd\":63}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"spend_usd\":664.2,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":546}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"spend_usd\":664.2,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.06,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":564}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_114\",\"element\":\"workflow check timing\",\"proposed_change\":\"Introduce the workflow check prompt earlier in the video sequence.\",\"reference\":\"Check the starter workflow before you publish.\",\"reason\":\"Addresses the draft creative question regarding when the workflow check should appear in the ad.\",\"source_id\":\"ad_114\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: Workflow check at end of video\",\"Arm B: Workflow check during mid-video prompt\"],\"varied\":[\"Timing of workflow check display\"],\"held_fixed\":[\"Starter brief, target audience, platform, and ad format\"],\"decision_rule\":\"Choose the timing variant that yields the lower post-publish verification failure rate and lower cost per verified published project.\",\"estimated_cost_usd\":40,\"available_for_test_usd\":0,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_375\",\"detail\":\"Budget $145, objective cost_per_outcome on verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04.\"},{\"source_id\":\"scope_1415\",\"detail\":\"Eligible Northeast YouTube youtube_in_feed (New Lovable users with a draft they have yet to publish); spend cap $110.\"},{\"source_id\":\"scope_1416\",\"detail\":\"Eligible West Coast YouTube youtube_in_feed (New Lovable users with a draft they have yet to publish); spend cap $90.\"},{\"source_id\":\"outcome-report_5076\",\"detail\":\"ad_113 in scope_1415: 102 verified_first_published_working_project on $664.2 spend (cost_per_outcome=6.51).\"},{\"source_id\":\"secondary-report_2431\",\"detail\":\"ad_113 in scope_1415: post_publish_verification_failure_rate 7.69% (42/546), meets <= 10%.\"},{\"source_id\":\"ad-limit_554\",\"detail\":\"ad_113 in scope_1415: effective 2026-02-03, max spend $82. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5078\",\"detail\":\"ad_114 in scope_1416: 66 verified_first_published_working_project on $664.2 spend (cost_per_outcome=10.06).\"},{\"source_id\":\"secondary-report_2432\",\"detail\":\"ad_114 in scope_1416: post_publish_verification_failure_rate 7.45% (42/564), meets <= 10%.\"},{\"source_id\":\"ad-limit_555\",\"detail\":\"ad_114 in scope_1416: effective 2026-02-03, max spend $63. Current signed spend clearance for this placement.\"}]",
+    "rationale": "The client has USD 145 total remaining budget, with verified allocations of $82 to ad_113 and $63 to ad_114 totaling USD 145, leaving USD 0 unallocated for next week's budget or new testing. The proposed comparison for testing the second variant does not fit the available unallocated budget of USD 0 ($40 estimated cost > $0 available). Current rollout allocations are $82 for ad_113 and $63 for ad_114."
+  }
+}

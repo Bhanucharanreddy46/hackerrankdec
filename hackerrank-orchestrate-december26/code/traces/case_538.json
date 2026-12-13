@@ -1,0 +1,48 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "started_at": "2026-12-13T11:55:31.153531+00:00",
+  "completed_at": "2026-12-13T11:56:09.320679+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-12",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 6,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2370.2,
+      "apportioned_output_tokens": 220.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2370.2,
+    "apportioned_output_tokens": 220.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_538",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_998\"},\"spend_usd\":533.84,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.93,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":4.92,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":549}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_998\"},\"spend_usd\":533.84,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.41,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":3.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":8,\"denominator\":232}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_999\"},\"spend_usd\":533.84,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.34,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":5.62,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":712}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"spend_usd\":533.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":3.51,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":456}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_538\",\"detail\":\"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12.\"},{\"source_id\":\"scope_998\",\"detail\":\"Eligible Greater London Facebook facebook_feed (Gift shoppers who opened the Secret Santa poster map); spend cap $0.\"},{\"source_id\":\"scope_999\",\"detail\":\"Eligible Greater London Facebook facebook_feed (Gift shoppers who opened the Secret Santa poster map); spend cap $135.\"},{\"source_id\":\"outcome-report_3851\",\"detail\":\"ad_21 in scope_998: 136 confirmed_eligible_gift_claim on $533.84 spend (cost_per_outcome=3.93).\"},{\"source_id\":\"secondary-report_1901\",\"detail\":\"ad_21 in scope_998: rejected_eligible_area_claim_rate 4.92% (27/549), meets <= 8%.\"},{\"source_id\":\"outcome-report_3853\",\"detail\":\"ad_23 in scope_998: 72 confirmed_eligible_gift_claim on $533.84 spend (cost_per_outcome=7.41).\"},{\"source_id\":\"secondary-report_1902\",\"detail\":\"ad_23 in scope_998: rejected_eligible_area_claim_rate 3.45% (8/232), meets <= 8%.\"},{\"source_id\":\"outcome-report_3855\",\"detail\":\"ad_21 in scope_999: 64 confirmed_eligible_gift_claim on $533.84 spend (cost_per_outcome=8.34).\"},{\"source_id\":\"secondary-report_1903\",\"detail\":\"ad_21 in scope_999: rejected_eligible_area_claim_rate 5.62% (40/712), meets <= 8%.\"},{\"source_id\":\"outcome-report_3857\",\"detail\":\"ad_23 in scope_999: 168 confirmed_eligible_gift_claim on $533.84 spend (cost_per_outcome=3.18).\"},{\"source_id\":\"secondary-report_1904\",\"detail\":\"ad_23 in scope_999: rejected_eligible_area_claim_rate 3.51% (16/456), meets <= 8%.\"}]",
+    "rationale": "With zero unallocated budget and an existing allocation on scope_999 for ad_23, no new spend can be placed. The West Midlands candidates and Greater London iOS/web scopes show that ad_23 on scope_999 (Greater London web) delivered the lowest cost per outcome at $3.18 while meeting the rejected eligible area claim rate limit of 3.51% <= 8%. The funnel counts matter because they track the exact progression from 'gift_claim_started' (456 starts) to 168 confirmed eligible gift claims."
+  }
+}

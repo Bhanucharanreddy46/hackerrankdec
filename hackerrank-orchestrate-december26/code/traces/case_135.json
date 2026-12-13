@@ -1,0 +1,48 @@
+{
+  "case_id": "case_135",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "started_at": "2026-12-13T11:51:33.533419+00:00",
+  "completed_at": "2026-12-13T11:51:43.101744+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-09",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2329.6,
+      "apportioned_output_tokens": 309.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2329.6,
+    "apportioned_output_tokens": 309.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_135",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_384\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_384\"},\"spend_usd\":388.88,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.48,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":9.38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":384}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_384\"},\"spend_usd\":388.88,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":9.3,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":32,\"denominator\":344}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_135\",\"detail\":\"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09.\"},{\"source_id\":\"scope_384\",\"detail\":\"Eligible US Eastern Fanout composer_setup_prompt (New workspaces preparing a first announcement for two channels); spend cap $135.\"},{\"source_id\":\"outcome-report_1826\",\"detail\":\"ad_58 in scope_384: 52 first_confirmed_two_channel_cross_post on $388.88 spend (cost_per_outcome=7.48).\"},{\"source_id\":\"secondary-report_967\",\"detail\":\"ad_58 in scope_384: two_channel_publication_failure_rate 9.38% (36/384), meets <= 12%.\"},{\"source_id\":\"outcome-report_1825\",\"detail\":\"ad_61 in scope_384: 68 first_confirmed_two_channel_cross_post on $388.88 spend (cost_per_outcome=5.72).\"},{\"source_id\":\"secondary-report_968\",\"detail\":\"ad_61 in scope_384: two_channel_publication_failure_rate 9.3% (32/344), meets <= 12%.\"}]",
+    "rationale": "The discrepancy between scheduled announcements and final results occurs because scheduled posts must successfully reach confirmed publication on both assigned channels to count as a qualifying outcome. The next $135 should go to ad_61 in US Eastern under scope_384, which outperformed ad_58 by delivering 68 confirmed cross-posts at a lower cost of $5.72 per outcome and a passing 9.30% failure rate."
+  }
+}

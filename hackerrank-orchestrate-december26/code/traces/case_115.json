@@ -1,0 +1,48 @@
+{
+  "case_id": "case_115",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "started_at": "2026-12-13T11:51:25.876955+00:00",
+  "completed_at": "2026-12-13T11:51:36.012377+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-17",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2255.4,
+      "apportioned_output_tokens": 242.7,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2255.4,
+    "apportioned_output_tokens": 242.7,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_115",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_704\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_704\"},\"spend_usd\":801.44,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":128,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":1.96,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":8,\"denominator\":408}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_705\"},\"spend_usd\":801.44,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":80,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":2.53,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":14,\"denominator\":553}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_115\",\"detail\":\"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17.\"},{\"source_id\":\"scope_704\",\"detail\":\"Eligible Twin Cities Instagram instagram_feed (Gift buyers checking local pickup dates for Apple products); no scope cap.\"},{\"source_id\":\"scope_705\",\"detail\":\"Eligible Chicago Instagram instagram_feed (Gift buyers checking local pickup dates for Apple products); no scope cap.\"},{\"source_id\":\"outcome-report_2930\",\"detail\":\"ad_09 in scope_704: 128 net_fulfilled_featured_apple_unit on $801.44 spend (max_confirmed_outcomes=128).\"},{\"source_id\":\"secondary-report_1460\",\"detail\":\"ad_09 in scope_704: late_gift_fulfillment_rate 1.96% (8/408), meets <= 6%.\"},{\"source_id\":\"ad-limit_155\",\"detail\":\"ad_09 in scope_704: effective 2026-12-16, max spend $125. Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_2932\",\"detail\":\"ad_11 in scope_705: 80 net_fulfilled_featured_apple_unit on $801.44 spend (max_confirmed_outcomes=80).\"},{\"source_id\":\"secondary-report_1461\",\"detail\":\"ad_11 in scope_705: late_gift_fulfillment_rate 2.53% (14/553), meets <= 6%.\"},{\"source_id\":\"ad-limit_157\",\"detail\":\"ad_11 in scope_705: effective 2026-12-16, max spend $62. Approved local backup capacity.\"}]",
+    "rationale": "Additional spend can be allocated to ad_09 in the Twin Cities, which has delivered 128 net fulfilled units with a low late fulfillment rate of 1.96% (well below the 6% limit) and holds an approved operations ceiling of $125. Local backup capacity in Chicago (ad_11) is capped at $62 and cannot be transferred."
+  }
+}

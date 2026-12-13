@@ -1,0 +1,48 @@
+{
+  "case_id": "case_189",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "started_at": "2026-12-13T11:51:44.028034+00:00",
+  "completed_at": "2026-12-13T11:53:29.223573+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-11-13",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_decision_synthesis_fallback",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 1,
+      "calls_share": 1.0,
+      "ok": true,
+      "apportioned_input_tokens": 2519.0,
+      "apportioned_output_tokens": 241.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 1,
+    "calls_share": 1.0,
+    "ok": true,
+    "apportioned_input_tokens": 2519.0,
+    "apportioned_output_tokens": 241.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_189",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.66,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"unit\":\"percent\",\"value\":83.33,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":true,\"numerator\":50,\"denominator\":60}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_189\",\"detail\":\"Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, secondary limit correct_practice_org_share_of_workflow_starts >= 82%, cutoff 2026-11-13.\"},{\"source_id\":\"scope_415\",\"detail\":\"Eligible Northeast YouTube youtube_in_feed (Maintainers trying the assigned workflow in a practice organization); spend cap $130.\"},{\"source_id\":\"outcome-report_1934\",\"detail\":\"ad_139 in scope_415: 84 first_verified_assigned_workflow_after_install on $559.38 spend (cost_per_outcome=6.66).\"},{\"source_id\":\"secondary-report_2516\",\"detail\":\"ad_139 in scope_415: correct_practice_org_share_of_workflow_starts 83.33% (50/60), meets >= 82%.\"},{\"source_id\":\"outcome-report_1933\",\"detail\":\"ad_140 in scope_415: 108 first_verified_assigned_workflow_after_install on $559.38 spend (cost_per_outcome=5.18).\"},{\"source_id\":\"secondary-report_2517\",\"detail\":\"ad_140 in scope_415: correct_practice_org_share_of_workflow_starts pending (settles 2026-11-18).\"}]",
+    "rationale": "GitHub should book ad_139 in the Northeast workflow because ad_140 has a pending practice-organization audit report with a settlement date of 2026-11-18, which falls after the decision deadline of 2026-11-16. Ad_139 features a confirmed audited rate of 83.33% (exceeding the 82% threshold) and a confirmed cost per outcome of $6.66. The unallocated budget of $0 remains held back, and ad_139 is fully funded within the $130 scope cap."
+  }
+}

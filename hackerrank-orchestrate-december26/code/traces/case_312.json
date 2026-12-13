@@ -1,0 +1,48 @@
+{
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "started_at": "2026-12-13T11:53:43.738267+00:00",
+  "completed_at": "2026-12-13T11:53:56.887088+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-17",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2048.8,
+      "apportioned_output_tokens": 329.4,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2048.8,
+    "apportioned_output_tokens": 329.4,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_312",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_838\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_838\"},\"spend_usd\":941.05,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":44,\"denominator\":792}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_839\"},\"spend_usd\":941.05,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":6.35,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":44,\"denominator\":693}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_312\",\"detail\":\"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, cutoff 2026-12-17.\"},{\"source_id\":\"scope_838\",\"detail\":\"Eligible Greater London YouTube youtube_in_feed (Grocery shoppers who opened the retailer finder for a festive pack); no scope cap.\"},{\"source_id\":\"scope_839\",\"detail\":\"Eligible West Midlands YouTube youtube_in_feed (Grocery shoppers who opened the retailer finder for a festive pack); no scope cap.\"},{\"source_id\":\"outcome-report_3369\",\"detail\":\"ad_67 in scope_838: 198 fulfilled_featured_multipack_order on $941.05 spend (cost_per_outcome=4.75).\"},{\"source_id\":\"secondary-report_1671\",\"detail\":\"ad_67 in scope_838: stock_related_cancellation_rate 5.56% (44/792), meets <= 8%.\"},{\"source_id\":\"ad-limit_269\",\"detail\":\"ad_67 in scope_838: effective 2026-12-16, max spend $145. Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3371\",\"detail\":\"ad_68 in scope_839: 132 fulfilled_featured_multipack_order on $941.05 spend (cost_per_outcome=7.13).\"},{\"source_id\":\"secondary-report_1672\",\"detail\":\"ad_68 in scope_839: stock_related_cancellation_rate 6.35% (44/693), meets <= 8%.\"},{\"source_id\":\"ad-limit_271\",\"detail\":\"ad_68 in scope_839: effective 2026-12-16, max spend $72. Approved local backup capacity.\"}]",
+    "rationale": "We can use the additional USD 145 spend on candidate ad_67 in Greater London under its updated operations approval (scope_838). Ad_67 delivers fulfilled multipack orders at a confirmed $4.75 cost per outcome with a 5.56% stock-related cancellation rate, safely below the 8% limit. Alternative candidate ad_68 is restricted to $72 in West Midlands and local availability cannot be transferred. Unallocated budget is USD 0."
+  }
+}

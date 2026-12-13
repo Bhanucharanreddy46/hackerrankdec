@@ -1,0 +1,48 @@
+{
+  "case_id": "case_514",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "started_at": "2026-12-13T11:55:25.257692+00:00",
+  "completed_at": "2026-12-13T11:55:31.153148+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-09-24",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 2,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 63,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2416.9,
+      "apportioned_output_tokens": 196.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2416.9,
+    "apportioned_output_tokens": 196.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_514",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_983\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_982\"},\"spend_usd\":811.25,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":66,\"denominator\":891}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_983\"},\"spend_usd\":811.25,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.64,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":942}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_514\",\"detail\":\"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24.\"},{\"source_id\":\"scope_982\",\"detail\":\"Eligible California Instagram instagram_feed (Shoppers comparing everyday trainers for long shifts); no scope cap.\"},{\"source_id\":\"scope_983\",\"detail\":\"Eligible New York Instagram instagram_feed (Shoppers comparing everyday trainers for long shifts); spend cap $80.\"},{\"source_id\":\"outcome-report_3807\",\"detail\":\"ad_92 in scope_982: 198 retained_eligible_air_monarch_iv_order on $811.25 spend (cost_per_outcome=4.1).\"},{\"source_id\":\"secondary-report_1881\",\"detail\":\"ad_92 in scope_982: eligible_air_monarch_iv_return_rate 7.41% (66/891), meets <= 10%.\"},{\"source_id\":\"ad-limit_401\",\"detail\":\"ad_92 in scope_982: effective 2026-09-23, max spend $0. Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3809\",\"detail\":\"ad_93 in scope_983: 132 retained_eligible_air_monarch_iv_order on $811.25 spend (cost_per_outcome=6.15).\"},{\"source_id\":\"secondary-report_1882\",\"detail\":\"ad_93 in scope_983: eligible_air_monarch_iv_return_rate 7.64% (72/942), meets <= 10%.\"},{\"source_id\":\"ad-limit_403\",\"detail\":\"ad_93 in scope_983: effective 2026-09-23, max spend $62. Approved local backup capacity.\"}]",
+    "rationale": "We can use $62 of the available budget to fund ad_93 in New York (scope_983), which achieves a confirmed cost per outcome of $6.15 and a retained return rate of 7.64% (passing the <= 10% limit). The remaining $63 of unallocated budget must be held back. Ad_92 in California has a remaining capacity of 0 per its operations approval and cannot accept additional spend transfers."
+  }
+}

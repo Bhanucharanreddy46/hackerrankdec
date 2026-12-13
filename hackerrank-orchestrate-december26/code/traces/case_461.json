@@ -1,0 +1,54 @@
+{
+  "case_id": "case_461",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "started_at": "2026-12-13T11:55:09.200358+00:00",
+  "completed_at": "2026-12-13T11:55:25.256570+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-10-18",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_97"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2738.5,
+      "apportioned_output_tokens": 530.1,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2738.5,
+    "apportioned_output_tokens": 530.1,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_461",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_560\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_560\"},\"spend_usd\":775.4,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.69,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":10,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":67,\"denominator\":670}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_560\"},\"spend_usd\":775.4,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":500}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"creative asset\",\"proposed_change\":\"Maintain the retro room setting image with the two models and boombox for the early-access campaign.\",\"reference\":\"media/puma/app-early-access-1829335934289583.jpg\",\"reason\":\"ad_97 achieves superior cost efficiency ($3.69 per outcome vs. $4.85) while keeping the 7-day uninstall rate exactly at the 10% limit.\",\"source_id\":\"ad_97\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_461\",\"detail\":\"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, secondary limit seven_day_uninstall_rate <= 10%, cutoff 2026-10-18.\"},{\"source_id\":\"scope_560\",\"detail\":\"Eligible Colorado Google Ads google_display (Mobile shoppers checking early access in the PUMA app); no scope cap.\"},{\"source_id\":\"outcome-report_2437\",\"detail\":\"ad_97 in scope_560: 210 fulfilled_first_app_order_from_new_install on $775.4 spend (cost_per_outcome=3.69).\"},{\"source_id\":\"secondary-report_1235\",\"detail\":\"ad_97 in scope_560: seven_day_uninstall_rate 10% (67/670), meets <= 10%.\"},{\"source_id\":\"outcome-report_2439\",\"detail\":\"ad_98 in scope_560: 160 fulfilled_first_app_order_from_new_install on $775.4 spend (cost_per_outcome=4.85).\"},{\"source_id\":\"secondary-report_1236\",\"detail\":\"ad_98 in scope_560: seven_day_uninstall_rate 8% (40/500), meets <= 10%.\"}]",
+    "rationale": "Creative ad_97 earns the next $130 allocation because it delivers superior performance with 210 qualifying outcomes at $3.69 per outcome, compared to 160 outcomes at $4.85 for ad_98. Both ads meet the secondary limit of a 7-day uninstall rate <= 10% (ad_97 at 10% with 67 uninstalls out of 670; ad_98 at 8%). The USD 130 budget should therefore be allocated to ad_97 in Colorado."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "started_at": "2026-12-13T11:53:58.171864+00:00",
+  "completed_at": "2026-12-13T11:54:10.231579+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-26",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_75",
+        "ad_77"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2160.2,
+      "apportioned_output_tokens": 202.2,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2160.2,
+    "apportioned_output_tokens": 202.2,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_371",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.01,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":14.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":25,\"denominator\":175}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":14.06,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":27,\"denominator\":192}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"visual\",\"proposed_change\":\"Incorporate rugged outdoor or real-workplace environmental backdrops inspired by Ford Pro UK's imagery.\",\"reference\":\"White Renault Kangoo Van positioned centrally against a light gray studio background.\",\"reason\":\"Peer ad_77 from Ford Pro UK effectively showcases vehicles in real working environments (such as mountainous landscapes), which can better engage small fleet buyers.\",\"source_id\":\"ad_77\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_371\",\"detail\":\"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, secondary limit dealer_no_show_rate <= 18%, cutoff 2026-04-26.\"},{\"source_id\":\"scope_1261\",\"detail\":\"Eligible Greater London Facebook facebook_feed (Owner-operators looking up a participating Renault dealer); spend cap $155.\"},{\"source_id\":\"outcome-report_4640\",\"detail\":\"ad_75 in scope_1261: 120 attended_eligible_kangoo_e_tech_test_drive on $600.88 spend (cost_per_outcome=5.01).\"},{\"source_id\":\"secondary-report_2239\",\"detail\":\"ad_75 in scope_1261: dealer_no_show_rate 14.29% (25/175), meets <= 18%.\"},{\"source_id\":\"outcome-report_4642\",\"detail\":\"ad_76 in scope_1261: 88 attended_eligible_kangoo_e_tech_test_drive on $600.88 spend (cost_per_outcome=6.83).\"},{\"source_id\":\"secondary-report_2240\",\"detail\":\"ad_76 in scope_1261: dealer_no_show_rate 14.06% (27/192), meets <= 18%.\"},{\"source_id\":\"delivery_2211\",\"detail\":\"Reference extract used for review of Renault Kangoo E-Tech campaign delivery.\"}]",
+    "rationale": "Ford Pro UK delivery reports and creative provide a strong benchmark for commercial van engagement, demonstrating the effectiveness of highlighting durability and clear incentive grants. Client spend should be directed to ad_75 in scope_1261 (Greater London), which delivered attended test drives at $5.01 each with a dealer no-show rate of 14.29% (within the 18% limit). All verified testing allowance is fully allocated with zero unallocated budget remaining."
+  }
+}

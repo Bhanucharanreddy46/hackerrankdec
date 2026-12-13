@@ -1,0 +1,54 @@
+{
+  "case_id": "case_124",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "started_at": "2026-12-13T11:51:32.790462+00:00",
+  "completed_at": "2026-12-13T11:51:42.506929+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-04",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 73,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_114"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2556.2,
+      "apportioned_output_tokens": 369.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2556.2,
+    "apportioned_output_tokens": 369.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_124",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_381\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_381\"},\"spend_usd\":383.05,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":648}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_381\"},\"spend_usd\":454.85,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.48,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":535}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"ad_copy\",\"proposed_change\":\"Update opening caption and visual sequence to highlight team shift scheduling utility immediately.\",\"reference\":\"ad_113 spend_usd: 383.05, qualifying_outcomes: 0\",\"reason\":\"The current cohort for ad_113 has a settled qualifying outcome count of zero, meeting the condition for a follow-up creative test.\",\"source_id\":\"ad_113\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_124\",\"detail\":\"Budget $145, objective cost_per_outcome on verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04.\"},{\"source_id\":\"scope_381\",\"detail\":\"Eligible Northeast LinkedIn linkedin_feed (New builders who opened the starter project); spend cap $145.\"},{\"source_id\":\"secondary-report_962\",\"detail\":\"ad_113 in scope_381: post_publish_verification_failure_rate 7.41% (48/648), meets <= 10%.\"},{\"source_id\":\"outcome-report_1811\",\"detail\":\"ad_114 in scope_381: 50 verified_first_published_working_project on $454.85 spend (cost_per_outcome=9.1).\"},{\"source_id\":\"secondary-report_963\",\"detail\":\"ad_114 in scope_381: post_publish_verification_failure_rate 7.48% (40/535), meets <= 10%.\"},{\"source_id\":\"ad-limit_83\",\"detail\":\"ad_114 in scope_381: effective 2026-02-03, max spend $72. Current approved ceiling for this delivery line.\"}]",
+    "rationale": "We can commit the USD 72 verified unallocated budget to ad_114 in the Northeast, which delivers verified first published projects at a confirmed cost of USD 9.10 with a 7.48% post-publish verification failure rate. For ad_113, which has a settled qualifying outcome count of zero, we recommend a follow-up creative test as requested."
+  }
+}

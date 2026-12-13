@@ -1,0 +1,54 @@
+{
+  "case_id": "case_151",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "started_at": "2026-12-13T11:51:36.012963+00:00",
+  "completed_at": "2026-12-13T11:51:44.027277+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-06-21",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_124"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2047.0,
+      "apportioned_output_tokens": 196.8,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2047.0,
+    "apportioned_output_tokens": 196.8,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_151",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_394\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_394\"},\"spend_usd\":541.24,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4162.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":9,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":36,\"denominator\":400}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_394\"},\"spend_usd\":541.24,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":2692.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":6,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":300}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_151\",\"detail\":\"Budget $155, objective net_value on retained_eligible_coastal_collection_order, secondary limit coastal_collection_return_rate <= 8%, cutoff 2026-06-21.\"},{\"source_id\":\"scope_394\",\"detail\":\"Eligible New York Instagram instagram_feed (Shoppers looking for Bose Coastal Collection stock); spend cap $155.\"},{\"source_id\":\"outcome-report_1859\",\"detail\":\"ad_123 in scope_394: 112 retained_eligible_coastal_collection_order on $541.24 spend (net_value=4162.76).\"},{\"source_id\":\"secondary-report_983\",\"detail\":\"ad_123 in scope_394: coastal_collection_return_rate 9% (36/400), misses <= 8%.\"},{\"source_id\":\"outcome-report_1861\",\"detail\":\"ad_124 in scope_394: 77 retained_eligible_coastal_collection_order on $541.24 spend (net_value=2692.76).\"},{\"source_id\":\"secondary-report_984\",\"detail\":\"ad_124 in scope_394: coastal_collection_return_rate 6% (18/300), meets <= 8%.\"}]",
+    "rationale": "Ad 124 successfully meets the secondary limit with a coastal collection return rate of 6% (satisfying the <= 8% limit), whereas Ad 123 exceeds the limit at 9%. Therefore, the next $155 should be allocated to Ad 124 despite its lower net value compared to the ineligible variant."
+  }
+}

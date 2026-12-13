@@ -752,4 +752,36 @@ export class PortfolioStore {
     }, 900);
     return { started: true, last_run: { ...this.runState } };
   }
+
+  listCreatives() {
+    this.ensureLoaded();
+    return Object.entries(this.creativeAssets).map(([id, asset]) => ({
+      id,
+      type: asset.type || 'media',
+      summary: asset.summary || '',
+      visible_text: Array.isArray(asset.visible_text) ? asset.visible_text : [],
+      tags: Array.isArray(asset.tags) ? asset.tags : [],
+      width: asset.width ?? null,
+      height: asset.height ?? null,
+      duration_ms: asset.duration_ms ?? null,
+    }));
+  }
+
+  listSearchableCases(limit = 60) {
+    this.ensureLoaded();
+    return this.cases.slice(0, Math.max(1, Math.min(limit, this.cases.length))).map((b) => ({
+      case_id: b.request.case_id,
+      campaign_id: b.request.campaign_id,
+      client_name: b.request.client_name,
+      objective: b.request.objective,
+      budget_usd: b.request.budget_usd,
+      allocated_usd: b.plan.allocations_json.reduce((s, a) => s + Number(a.allocation_usd || 0), 0),
+      unallocated_budget_usd: b.plan.unallocated_budget_usd,
+      as_of: b.request.as_of,
+      secondary_metric: b.request.secondary_metric,
+      secondary_limit_pct: b.request.secondary_limit_pct,
+      question: b.request.question,
+      rationale: b.plan.rationale,
+    }));
+  }
 }

@@ -1,0 +1,55 @@
+{
+  "case_id": "case_205",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "started_at": "2026-12-13T11:52:02.060268+00:00",
+  "completed_at": "2026-12-13T11:52:14.154476+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-09-15",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_63",
+        "ad_64"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2306.2,
+      "apportioned_output_tokens": 158.9,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2306.2,
+    "apportioned_output_tokens": 158.9,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_205",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1392\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1393\"},\"allocation_usd\":55}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_1392\"},\"spend_usd\":860.97,\"qualifying_outcomes\":363,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.57,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":false,\"numerator\":45,\"denominator\":470}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1392\"},\"spend_usd\":860.97,\"qualifying_outcomes\":275,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.8,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":18,\"denominator\":642}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1393\"},\"spend_usd\":860.97,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.35,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.65,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":15,\"denominator\":565}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_205\",\"detail\":\"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, secondary limit install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15.\"},{\"source_id\":\"scope_1392\",\"detail\":\"Eligible designated area A Facebook facebook_feed (Eligible adults viewing the lineup guide for a first contest); spend cap $140.\"},{\"source_id\":\"scope_1393\",\"detail\":\"Eligible designated area B Facebook facebook_feed (Eligible adults viewing the lineup guide for a first contest); no scope cap.\"},{\"source_id\":\"outcome-report_5020\",\"detail\":\"ad_164 in scope_1392: 363 eligible_attributed_first_app_open on $860.97 spend (cost_per_outcome=2.37).\"},{\"source_id\":\"secondary-report_2403\",\"detail\":\"ad_164 in scope_1392: install_eligibility_rejection_rate 9.57% (45/470), misses <= 5%.\"},{\"source_id\":\"outcome-report_5016\",\"detail\":\"ad_63 in scope_1392: 275 eligible_attributed_first_app_open on $860.97 spend (cost_per_outcome=3.13).\"},{\"source_id\":\"secondary-report_2401\",\"detail\":\"ad_63 in scope_1392: install_eligibility_rejection_rate 2.8% (18/642), meets <= 5%.\"},{\"source_id\":\"ad-limit_510\",\"detail\":\"ad_63 in scope_1392: effective 2026-09-14, max spend $85. Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5018\",\"detail\":\"ad_64 in scope_1393: 198 eligible_attributed_first_app_open on $860.97 spend (cost_per_outcome=4.35).\"},{\"source_id\":\"secondary-report_2402\",\"detail\":\"ad_64 in scope_1393: install_eligibility_rejection_rate 2.65% (15/565), meets <= 5%.\"},{\"source_id\":\"ad-limit_511\",\"detail\":\"ad_64 in scope_1393: effective 2026-09-14, max spend $80. Current signed spend clearance for this placement.\"}]",
+    "rationale": "To split the $140 budget across the two approved markets (designated area A and designated area B), allocate $85 to ad_63 in scope_1392 and $55 to ad_64 in scope_1393, reflecting their exact verified rollout allocations. The draft creative comparison awaiting approval should not affect today’s spend because unallocated budget is $0 and ad_164 fails its secondary install eligibility rejection rate limit (9.57% vs <=5% limit), making it ineligible."
+  }
+}

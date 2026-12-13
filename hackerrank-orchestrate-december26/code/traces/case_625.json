@@ -1,0 +1,55 @@
+{
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "started_at": "2026-12-13T12:05:24.617916+00:00",
+  "completed_at": "2026-12-13T12:05:34.853021+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-24",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_75",
+        "ad_76"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 3,
+      "calls_share": 0.3333333333333333,
+      "ok": true,
+      "apportioned_input_tokens": 3400.33,
+      "apportioned_output_tokens": 336.67,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 3,
+    "calls_share": 0.3333333333333333,
+    "ok": true,
+    "apportioned_input_tokens": 3400.33,
+    "apportioned_output_tokens": 336.67,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_625",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1375\"},\"allocation_usd\":128}]",
+    "unallocated_budget_usd": "27",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1375\"},\"spend_usd\":376.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":35,\"denominator\":250}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1375\"},\"spend_usd\":376.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":14.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":29,\"denominator\":203}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_76\",\"element\":\"artwork\",\"proposed_change\":\"Ensure future dealer-calendar artwork explicitly displays the E-Tech Electric trim badge and visual cue directly on the vehicle.\",\"reference\":\"media/renault/kangoo-electric-test-drive-958576530566999.jpg\",\"reason\":\"Direct-booking flights using Book Now must show the exact E-Tech Electric trim in the artwork itself rather than relying on captions.\",\"source_id\":\"ad_76\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_625\",\"detail\":\"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, secondary limit dealer_no_show_rate <= 18%, cutoff 2026-04-24.\"},{\"source_id\":\"scope_1375\",\"detail\":\"Eligible Greater London Google Ads google_display (Local tradespeople weighing an electric van test drive); spend cap $155.\"},{\"source_id\":\"outcome-report_4968\",\"detail\":\"ad_75 in scope_1375: 60 attended_eligible_kangoo_e_tech_test_drive on $376.3 spend (cost_per_outcome=6.27).\"},{\"source_id\":\"secondary-report_2377\",\"detail\":\"ad_75 in scope_1375: dealer_no_show_rate 14% (35/250), meets <= 18%.\"},{\"source_id\":\"ad-limit_695\",\"detail\":\"ad_75 in scope_1375: effective 2026-04-23, max spend $155. Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.\"},{\"source_id\":\"outcome-report_4970\",\"detail\":\"ad_76 in scope_1375: 60 attended_eligible_kangoo_e_tech_test_drive on $376.3 spend (cost_per_outcome=6.27).\"},{\"source_id\":\"secondary-report_2378\",\"detail\":\"ad_76 in scope_1375: dealer_no_show_rate 14.29% (29/203), meets <= 18%.\"},{\"source_id\":\"ad-limit_692\",\"detail\":\"ad_76 in scope_1375: effective 2026-04-23, max spend $128. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.\"}]",
+    "rationale": "Ad ad_76 can be reserved and is funded up to its effective limit of USD 128.0 in Greater London. Future dealer-calendar artwork must display the exact E-Tech Electric trim visually in the artwork alongside the Book Now CTA and participating-dealer invitation. One attended test drive is counted per eligible business."
+  }
+}

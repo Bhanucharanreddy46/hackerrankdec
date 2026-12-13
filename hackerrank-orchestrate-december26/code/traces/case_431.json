@@ -1,0 +1,48 @@
+{
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "started_at": "2026-12-13T11:54:18.915204+00:00",
+  "completed_at": "2026-12-13T11:55:09.199955+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-02-20",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2168.7,
+      "apportioned_output_tokens": 206.4,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2168.7,
+    "apportioned_output_tokens": 206.4,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_431",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_550\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_550\"},\"spend_usd\":518.95,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"unit\":\"percent\",\"value\":85.71,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":84,\"meets_limit\":true,\"numerator\":108,\"denominator\":126}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_550\"},\"spend_usd\":518.95,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"unit\":\"percent\",\"value\":78.69,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":84,\"meets_limit\":false,\"numerator\":96,\"denominator\":122}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_431\",\"detail\":\"Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, secondary limit intended_audience_share_of_delivered_guides >= 84%, cutoff 2026-02-20.\"},{\"source_id\":\"scope_550\",\"detail\":\"Eligible United States LinkedIn linkedin_feed (API architects comparing ways to manage duplicate services); spend cap $140.\"},{\"source_id\":\"outcome-report_2405\",\"detail\":\"ad_24 in scope_550: 55 unique_confirmed_intended_guide_download on $518.95 spend (cost_per_outcome=9.44).\"},{\"source_id\":\"secondary-report_2503\",\"detail\":\"ad_24 in scope_550: intended_audience_share_of_delivered_guides 85.71% (108/126), meets >= 84%.\"},{\"source_id\":\"outcome-report_2404\",\"detail\":\"ad_25 in scope_550: 75 unique_confirmed_intended_guide_download on $518.95 spend (cost_per_outcome=6.92).\"},{\"source_id\":\"secondary-report_2504\",\"detail\":\"ad_25 in scope_550: intended_audience_share_of_delivered_guides 78.69% (96/122), misses >= 84%.\"}]",
+    "rationale": "Ranking the eligible US candidates that pass the intended audience share floor (>=84%), ad_24 is the only qualifying ad because it achieves 85.71% (108/126) with a cost per confirmed outcome of $9.44. Ad_25 fails the secondary floor at 78.69% (96/122), and the Berlin candidate is ineligible. Therefore, we reserve ad_24 against the signed US audience audit."
+  }
+}

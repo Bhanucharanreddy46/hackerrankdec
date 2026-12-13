@@ -1,0 +1,54 @@
+{
+  "case_id": "case_472",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "started_at": "2026-12-13T11:55:13.950933+00:00",
+  "completed_at": "2026-12-13T11:55:20.127527+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-17",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 28,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_51"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2104.1,
+      "apportioned_output_tokens": 134.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2104.1,
+    "apportioned_output_tokens": 134.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_472",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_949\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_950\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_949\"},\"spend_usd\":553.6,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":2982.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":510}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_949\"},\"spend_usd\":553.6,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4230.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":660}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_950\"},\"spend_usd\":588.16,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":2323.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.43,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":903}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_472\",\"detail\":\"Budget $125, objective net_value on retained_eligible_playset_order, secondary limit late_gift_delivery_rate <= 8%, cutoff 2026-12-17.\"},{\"source_id\":\"scope_949\",\"detail\":\"Eligible Northeast Instagram instagram_feed (Gift buyers who saved a Calico Critters playset); spend cap $62.\"},{\"source_id\":\"scope_950\",\"detail\":\"Eligible Midwest Instagram instagram_feed (Gift buyers who saved a Calico Critters playset); spend cap $35.\"},{\"source_id\":\"outcome-report_3711\",\"detail\":\"ad_50 in scope_949: 136 retained_eligible_playset_order on $553.6 spend (net_value=2982.4).\"},{\"source_id\":\"secondary-report_1835\",\"detail\":\"ad_50 in scope_949: late_gift_delivery_rate 5.88% (30/510), meets <= 8%.\"},{\"source_id\":\"ad-limit_368\",\"detail\":\"ad_50 in scope_949: effective 2026-12-16, max spend $62. Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3713\",\"detail\":\"ad_51 in scope_949: 184 retained_eligible_playset_order on $553.6 spend (net_value=4230.4).\"},{\"source_id\":\"secondary-report_1836\",\"detail\":\"ad_51 in scope_949: late_gift_delivery_rate 5.45% (36/660), meets <= 8%.\"},{\"source_id\":\"ad-limit_369\",\"detail\":\"ad_51 in scope_949: effective 2026-12-16, max spend $62. Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3715\",\"detail\":\"ad_51 in scope_950: 112 retained_eligible_playset_order on $588.16 spend (net_value=2323.84).\"},{\"source_id\":\"secondary-report_1837\",\"detail\":\"ad_51 in scope_950: late_gift_delivery_rate 5.43% (49/903), meets <= 8%.\"}]",
+    "rationale": "We should fund ad_51 in the Northeast (scope_949) with an additional $27 and in the Midwest (scope_950) with $1, utilizing the available unallocated budget of $28. Ad_51 outperforms ad_50 in the Northeast with $4,230.40 in net value and a 5.45% late gift delivery rate, and the Midwest scope successfully meets all secondary limits."
+  }
+}

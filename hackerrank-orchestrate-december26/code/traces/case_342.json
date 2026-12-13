@@ -1,0 +1,48 @@
+{
+  "case_id": "case_342",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "started_at": "2026-12-13T12:03:55.779508+00:00",
+  "completed_at": "2026-12-13T12:04:04.082350+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-07-25",
+      "scopes_retrieved": 3,
+      "candidates_evaluated": 6,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 6,
+      "calls_share": 0.16666666666666666,
+      "ok": true,
+      "apportioned_input_tokens": 2493.17,
+      "apportioned_output_tokens": 144.0,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 6,
+    "calls_share": 0.16666666666666666,
+    "ok": true,
+    "apportioned_input_tokens": 2493.17,
+    "apportioned_output_tokens": 144.0,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_342",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_859\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":17.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.5,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":66,\"denominator\":1200}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_859\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.39,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.08,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":472}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.58,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":65,\"denominator\":1165}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_860\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":20.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.17,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":464}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_342\",\"detail\":\"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, secondary limit paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25.\"},{\"source_id\":\"scope_859\",\"detail\":\"Eligible Los Angeles Facebook facebook_feed (Nearby tea shoppers who checked the pickup menu); spend cap $0.\"},{\"source_id\":\"scope_860\",\"detail\":\"Eligible Los Angeles Facebook facebook_feed (Nearby tea shoppers who checked the pickup menu); spend cap $135.\"},{\"source_id\":\"outcome-report_3431\",\"detail\":\"ad_101 in scope_859: 56 fulfilled_paid_featured_tiramisu_drink_order on $1006.48 spend (cost_per_outcome=17.97).\"},{\"source_id\":\"secondary-report_1700\",\"detail\":\"ad_101 in scope_859: paid_pickup_cancellation_rate 5.5% (66/1200), meets <= 8%.\"},{\"source_id\":\"outcome-report_3429\",\"detail\":\"ad_102 in scope_859: 120 fulfilled_paid_featured_tiramisu_drink_order on $1006.48 spend (cost_per_outcome=8.39).\"},{\"source_id\":\"secondary-report_1699\",\"detail\":\"ad_102 in scope_859: paid_pickup_cancellation_rate 5.08% (24/472), meets <= 8%.\"},{\"source_id\":\"outcome-report_3435\",\"detail\":\"ad_101 in scope_860: 152 fulfilled_paid_featured_tiramisu_drink_order on $1006.48 spend (cost_per_outcome=6.62).\"},{\"source_id\":\"secondary-report_1702\",\"detail\":\"ad_101 in scope_860: paid_pickup_cancellation_rate 5.58% (65/1165), meets <= 8%.\"},{\"source_id\":\"outcome-report_3433\",\"detail\":\"ad_102 in scope_860: 48 fulfilled_paid_featured_tiramisu_drink_order on $1006.48 spend (cost_per_outcome=20.97).\"},{\"source_id\":\"secondary-report_1701\",\"detail\":\"ad_102 in scope_860: paid_pickup_cancellation_rate 5.17% (24/464), meets <= 8%.\"}]",
+    "rationale": "Next spend is backed by ad_101 on scope_860 (Facebook Feed, web in Los Angeles) achieving the most efficient qualified cost per fulfilled paid featured-drink order at USD 6.62 with a 5.58% cancellation rate <= 8%. Operating system and device breakdown matters as web traffic converts significantly better than iOS within Los Angeles."
+  }
+}

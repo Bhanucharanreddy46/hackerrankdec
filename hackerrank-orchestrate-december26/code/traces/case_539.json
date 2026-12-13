@@ -1,0 +1,55 @@
+{
+  "case_id": "case_539",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "started_at": "2026-12-13T11:55:31.153531+00:00",
+  "completed_at": "2026-12-13T11:56:09.321366+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-01-30",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_01",
+        "ad_143"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2370.2,
+      "apportioned_output_tokens": 220.3,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2370.2,
+    "apportioned_output_tokens": 220.3,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_539",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_143\",\"scope\":{\"scope_id\":\"scope_127\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_127\"},\"spend_usd\":668.01,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":10.71,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":63,\"denominator\":588}},{\"ad_variant_id\":\"ad_143\",\"scope\":{\"scope_id\":\"scope_127\"},\"spend_usd\":668.01,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":11.02,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":78,\"denominator\":708}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_143\",\"element\":\"ad_copy\",\"proposed_change\":\"Retain the added opening line 'Check your dresser model before requesting the free anchoring kit.' across all target markets.\",\"reference\":\"Check your dresser model before requesting the free anchoring kit.\\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\"reason\":\"The completed A/B test (ab-test_539) proves that adding this opening line improved qualifying outcomes from 84 to 182 and reduced the cost per outcome from $7.95 to $3.67 while keeping the kit eligibility rejection rate within the 12% limit.\",\"source_id\":\"ad_143\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_539\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy ('Check your dresser model before requesting the free anchoring kit.')\"],\"held_fixed\":[\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend\"],\"finding\":\"Arm A (ad_01) achieved $7.95/outcome with 84 outcomes and a 10.71% rejection rate; Arm B (ad_143) achieved $3.67/outcome with 182 outcomes and an 11.02% rejection rate, successfully passing the <= 12% limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_539\",\"detail\":\"Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-30.\"},{\"source_id\":\"scope_127\",\"detail\":\"Eligible New York City Instagram instagram_feed (Dresser owners looking up anchoring instructions); spend cap $120.\"},{\"source_id\":\"outcome-report_1102\",\"detail\":\"ad_01 in scope_127: 84 confirmed_eligible_kit_request on $668.01 spend (cost_per_outcome=7.95).\"},{\"source_id\":\"secondary-report_612\",\"detail\":\"ad_01 in scope_127: kit_eligibility_rejection_rate 10.71% (63/588), meets <= 12%.\"},{\"source_id\":\"outcome-report_1104\",\"detail\":\"ad_143 in scope_127: 182 confirmed_eligible_kit_request on $668.01 spend (cost_per_outcome=3.67).\"},{\"source_id\":\"secondary-report_613\",\"detail\":\"ad_143 in scope_127: kit_eligibility_rejection_rate 11.02% (78/708), meets <= 12%.\"},{\"source_id\":\"ab-test_539\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2025-12-15).\"},{\"source_id\":\"ad_143\",\"detail\":\"Verified outcome improvement resulting from the opening line edit in New York City.\"}]",
+    "rationale": "We can claim that adding the opening instruction 'Check your dresser model before requesting the free anchoring kit.' successfully reduced the cost per outcome from $7.95 to $3.67 and doubled confirmed eligible kit requests from 84 to 182. This successful creative edit can be repeated in eligible markets like Chicago where dresser owners look up anchoring instructions."
+  }
+}

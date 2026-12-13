@@ -1,0 +1,55 @@
+{
+  "case_id": "case_494",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "started_at": "2026-12-13T11:55:20.128273+00:00",
+  "completed_at": "2026-12-13T11:55:27.822672+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-20",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_09",
+        "ad_10"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 1977.0,
+      "apportioned_output_tokens": 225.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 1977.0,
+    "apportioned_output_tokens": 225.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_494",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1318\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1318\"},\"spend_usd\":1195.36,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":320,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":2.7,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":16,\"denominator\":592}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1318\"},\"spend_usd\":1195.36,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":256,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":4,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":32,\"denominator\":800}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"visual_and_copy\",\"proposed_change\":\"Incorporate prominent monetary savings callouts and holiday-themed gift tagging into Target's Apple product creatives.\",\"reference\":\"Best Buy ad_10 featuring 'Save $250' holiday price tags and festive blue background\",\"reason\":\"Best Buy's peer creative effectively drives holiday engagement and urgency through explicit dollar-value savings callouts and festive imagery, which can lift outbound clicks and net fulfilled units.\",\"source_id\":\"ad_10\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_494\",\"detail\":\"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20.\"},{\"source_id\":\"scope_1318\",\"detail\":\"Eligible Twin Cities Facebook facebook_feed (Gift buyers checking local pickup dates for Apple products); spend cap $125.\"},{\"source_id\":\"outcome-report_4803\",\"detail\":\"ad_09 in scope_1318: 320 net_fulfilled_featured_apple_unit on $1195.36 spend (max_confirmed_outcomes=320).\"},{\"source_id\":\"secondary-report_2308\",\"detail\":\"ad_09 in scope_1318: late_gift_fulfillment_rate 2.7% (16/592), meets <= 6%.\"},{\"source_id\":\"outcome-report_4805\",\"detail\":\"ad_11 in scope_1318: 256 net_fulfilled_featured_apple_unit on $1195.36 spend (max_confirmed_outcomes=256).\"},{\"source_id\":\"secondary-report_2309\",\"detail\":\"ad_11 in scope_1318: late_gift_fulfillment_rate 4% (32/800), meets <= 6%.\"}]",
+    "rationale": "Target can use Best Buy's peer creative approach—specifically highlighting clear dollar savings and holiday gift context—to set an engagement target for future creative tests. Client spend should continue on ad_09 in the Twin Cities, which verified 320 confirmed outcomes while maintaining a low late fulfillment rate of 2.7%."
+  }
+}

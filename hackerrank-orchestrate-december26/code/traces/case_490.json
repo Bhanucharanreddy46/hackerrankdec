@@ -1,0 +1,55 @@
+{
+  "case_id": "case_490",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "started_at": "2026-12-13T11:55:20.128273+00:00",
+  "completed_at": "2026-12-13T11:55:27.821582+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-04-22",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 2,
+      "unallocated_budget_usd": 41,
+      "completed_ab_tests": 0,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_75",
+        "ad_76"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 1977.0,
+      "apportioned_output_tokens": 225.6,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 1977.0,
+    "apportioned_output_tokens": 225.6,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_490",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_317\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_318\"},\"allocation_usd\":78}]",
+    "unallocated_budget_usd": "41",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_317\"},\"spend_usd\":104,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.52,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":16,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":8,\"denominator\":50}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_317\"},\"spend_usd\":104,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":20.69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":12,\"denominator\":58}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_318\"},\"spend_usd\":104,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.22,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":7,\"denominator\":46}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_76\",\"element\":\"cta\",\"proposed_change\":\"Test a clearer booking cue such as 'Reserve Your Free Test Drive Slot Now' to improve conversion efficiency while monitoring dealer no-show limits.\",\"reference\":\"Book Now\",\"reason\":\"Ad_76 provides a stronger cost per outcome in Greater London (USD 3.47 vs USD 4.52 for ad_75), but its no-show rate of 20.69% breaches the 18% secondary limit, indicating a need for clearer visitor alignment.\",\"source_id\":\"ad_76\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A: ad_75 with standard 'Learn More' CTA\",\"Arm B: ad_76 with clearer booking cue and slot reservation copy\"],\"varied\":[\"CTA and booking prompt clarity\"],\"held_fixed\":[\"Audience targeting\",\"Platform\",\"Daily budget per arm\"],\"decision_rule\":\"Select the variant that achieves a confirmed cost per outcome under USD 4.50 while keeping the dealer no-show rate at or below 18%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_490\",\"detail\":\"Budget $204, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, secondary limit dealer_no_show_rate <= 18%, cutoff 2026-04-22.\"},{\"source_id\":\"scope_317\",\"detail\":\"Eligible Greater London Facebook facebook_feed (eligible owner-operators and small fleets); spend cap $103.\"},{\"source_id\":\"scope_318\",\"detail\":\"Eligible West Midlands Facebook facebook_feed (eligible owner-operators and small fleets); spend cap $78.\"},{\"source_id\":\"outcome-report_1589\",\"detail\":\"ad_75 in scope_317: 23 attended_eligible_kangoo_e_tech_test_drive on $104 spend (cost_per_outcome=4.52).\"},{\"source_id\":\"secondary-report_864\",\"detail\":\"ad_75 in scope_317: dealer_no_show_rate 16% (8/50), meets <= 18%.\"},{\"source_id\":\"ad-limit_55\",\"detail\":\"ad_75 in scope_317: effective 2026-04-21, max spend $85. Signed placement clearance for the current rollout.\"},{\"source_id\":\"outcome-report_1593\",\"detail\":\"ad_76 in scope_317: 30 attended_eligible_kangoo_e_tech_test_drive on $104 spend (cost_per_outcome=3.47).\"},{\"source_id\":\"secondary-report_866\",\"detail\":\"ad_76 in scope_317: dealer_no_show_rate 20.69% (12/58), misses <= 18%.\"},{\"source_id\":\"outcome-report_1591\",\"detail\":\"ad_76 in scope_318: 16 attended_eligible_kangoo_e_tech_test_drive on $104 spend (cost_per_outcome=6.5).\"},{\"source_id\":\"secondary-report_865\",\"detail\":\"ad_76 in scope_318: dealer_no_show_rate 15.22% (7/46), meets <= 18%.\"},{\"source_id\":\"ad_75\",\"detail\":\"Signed placement clearance for Greater London rollouts is allocated at USD 85.\"}]",
+    "rationale": "Fund the approved rollout placements in Greater London and West Midlands up to their applicable caps using mature evidence. Assess a separate test slot in Greater London using the $41 unallocated balance, which satisfies the $28 minimum media per arm requirement. A/B testing a clearer booking cue will help address ad_76's elevated no-show rate before the 2026-04-26 decision deadline."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "case_415",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "started_at": "2026-12-13T11:54:13.533172+00:00",
+  "completed_at": "2026-12-13T11:55:15.684313+00:00",
+  "tool_steps": [
+    {
+      "tool": "sqlite_evidence_and_allocator",
+      "as_of": "2026-12-19",
+      "scopes_retrieved": 2,
+      "candidates_evaluated": 3,
+      "funded_placements": 1,
+      "unallocated_budget_usd": 0,
+      "completed_ab_tests": 1,
+      "video_segment_groups": 0
+    },
+    {
+      "tool": "multimodal_creative_inspector",
+      "ads_inspected": [
+        "ad_166",
+        "ad_67"
+      ]
+    },
+    {
+      "tool": "gemini_batched_decision_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "batch_size": 10,
+      "calls_share": 0.1,
+      "ok": true,
+      "apportioned_input_tokens": 2476.5,
+      "apportioned_output_tokens": 394.7,
+      "apportioned_thought_tokens": 0.0
+    }
+  ],
+  "llm_meta": {
+    "model": "gemini-3.5-flash-lite",
+    "batch_size": 10,
+    "calls_share": 0.1,
+    "ok": true,
+    "apportioned_input_tokens": 2476.5,
+    "apportioned_output_tokens": 394.7,
+    "apportioned_thought_tokens": 0.0
+  },
+  "output_row": {
+    "case_id": "case_415",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_185\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_185\"},\"spend_usd\":584.94,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":6.6,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":636}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_185\"},\"spend_usd\":584.94,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.96,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":7.29,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":576}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_166\",\"element\":\"ad copy opening line\",\"proposed_change\":\"Adopt the opening holiday context line across Greater London placements.\",\"reference\":\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\"reason\":\"ad_166 achieved $4.24 per outcome compared to $6.96 for the control ad_67, while keeping cancellations at 6.6%.\",\"source_id\":\"ad_166\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_415\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening holiday context line to the existing ad copy\"],\"held_fixed\":[\"Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, and total spend\"],\"finding\":\"arm_02 (ad_166) achieved $4.24 per outcome with a 6.6% cancellation rate, outperforming arm_01 (ad_67) at $6.96 per outcome.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_415\",\"detail\":\"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, cutoff 2026-12-19.\"},{\"source_id\":\"scope_185\",\"detail\":\"Eligible Greater London Instagram instagram_feed (Shoppers adding drinks to a festive grocery order); spend cap $145.\"},{\"source_id\":\"outcome-report_1280\",\"detail\":\"ad_166 in scope_185: 138 fulfilled_featured_multipack_order on $584.94 spend (cost_per_outcome=4.24).\"},{\"source_id\":\"secondary-report_704\",\"detail\":\"ad_166 in scope_185: stock_related_cancellation_rate 6.6% (42/636), meets <= 8%.\"},{\"source_id\":\"outcome-report_1278\",\"detail\":\"ad_67 in scope_185: 84 fulfilled_featured_multipack_order on $584.94 spend (cost_per_outcome=6.96).\"},{\"source_id\":\"secondary-report_703\",\"detail\":\"ad_67 in scope_185: stock_related_cancellation_rate 7.29% (42/576), meets <= 8%.\"},{\"source_id\":\"ab-test_415\",\"detail\":\"Completed A/B comparison across arm_01, arm_02 (reported 2026-12-08).\"}]",
+    "rationale": "The A/B report confirms that the proposed creative edit in ad_166 successfully reduced the cost per outcome to $4.24 (vs. $6.96 for ad_67) while maintaining a stock-related cancellation rate of 6.6% (below the 8% limit). The team can fully apply this creative edit in Greater London before the next flight."
+  }
+}
