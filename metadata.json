@@ -1,5 +1,6 @@
 {
   "name": "Proof & Pace",
   "description": "Local-first campaign decision studio and AI workroom for evaluating ad portfolios, budgets, and guardrails.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
