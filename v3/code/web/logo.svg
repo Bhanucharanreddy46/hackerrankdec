@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Proof &amp; Pace</title>
+  <desc id="desc">Three evidence streams converge into a verified decision.</desc>
+  <rect width="64" height="64" rx="18" fill="#173f31"/>
+  <path d="M17 14h5c9 0 9 11 18 17M17 32h23M17 50h5c9 0 9-11 18-17" fill="none" stroke="#c9e4cd" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="13" cy="14" r="3.2" fill="#83c79a"/>
+  <circle cx="13" cy="32" r="3.2" fill="#83c79a"/>
+  <circle cx="13" cy="50" r="3.2" fill="#83c79a"/>
+  <circle cx="48" cy="32" r="10.5" fill="#f2c66d"/>
+  <path d="m43 32 3.2 3.2 6.8-7" fill="none" stroke="#173f31" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
